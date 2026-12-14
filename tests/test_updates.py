@@ -34,9 +34,13 @@ class FakeSession(BaseSession):
         super().__init__()
         self.calls = []
         self.chats = {GROUP: ('supergroup', 'C++ Course', False), FORUM: ('supergroup', 'Forum Group', True)}
+        self.fail = {}  # method class -> list of exceptions to raise, one per call
 
     async def make_request(self, bot, method, timeout=None):
         self.calls.append(method)
+        queued = self.fail.get(type(method))
+        if queued:
+            raise queued.pop(0)(method)
         if isinstance(method, (SendMessage, SendPoll, EditMessageText)):
             chat_id = getattr(method, 'chat_id', None) or OWNER
             return Message(message_id=len(self.calls), date=datetime.now(timezone.utc),

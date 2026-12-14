@@ -7,6 +7,7 @@ Speed notes:
 - The bot runs these calls in background tasks, so Telegram updates keep flowing meanwhile.
 """
 import asyncio
+import html
 import json
 import re
 from dataclasses import dataclass
@@ -85,9 +86,19 @@ def clean_options(options):
     return options
 
 
-CODE_LINE = re.compile(r'^\s*(#\s*include|using\s|int\s|void\s|char\s|bool\s|double\s|float\s|long\s|auto\s|'
-                       r'const\s|class\s|struct\s|template|return\b|for\s*\(|while\s*\(|if\s*\(|else\b|'
-                       r'switch\s*\(|case\s|cout|cin|std::|[{}]|//)|[;{}]\s*$')
+CODE_LINE = re.compile(
+    # C / C++ / Java / C# / JS / Go / Rust / PHP
+    r'^\s*(#\s*include|using\s|int\s|void\s|char\s|bool\s|double\s|float\s|long\s|auto\s|'
+    r'const\s|class\s|struct\s|template|return\b|for\s*\(|while\s*\(|if\s*\(|else\b|'
+    r'switch\s*\(|case\s|cout|cin|std::|[{}]|//|/\*|\*/|printf|System\.|public\s|private\s|static\s|'
+    r'let\s|var\s|function\b|console\.|fn\s|func\s|package\s|import\s|<\?php|echo\s|\$[A-Za-z_]'
+    # Python
+    r'|def\s|elif\b|except\b|try\s*:|with\s|lambda\b|print\s*\(|from\s+[A-Za-z_.]+\s+import\s'
+    r'|for\s+[A-Za-z_][A-Za-z0-9_, ]*\s+in\s|while\s.*:\s*$|if\s.*:\s*$|else\s*:'
+    # assignment to an ASCII name, e.g. "x = 5" or "nums[0] += 1"
+    r'|[A-Za-z_][A-Za-z0-9_.\[\]]*\s*[-+*/%]?=\s*\S)'
+    r'|[;{}]\s*$'
+    r'|^(\t| {2,})\S')  # indented line
 
 
 def clean_code(value):
@@ -128,19 +139,74 @@ def split_code(text):
     return text, ''
 
 
+OPTION_LABELS = (('a', 'b', 'c'), ('1', '2', '3'), ('أ', 'ب', 'ج'))
+
+
+def split_options(text):
+    """Typed options: one per line. Blank lines are ignored, and labels like 'A)', '1.', 'أ-' are removed
+    when all three lines carry them in order, so the poll does not show 'A) A) ...'."""
+    lines = [line.strip() for line in text.replace('\r\n', '\n').split('\n') if line.strip()]
+    lines = [re.sub(r'^[-•*]\s+', '', line) for line in lines]
+    if len(lines) == 3:
+        found = [re.match(r'^\(?([A-Ca-c1-3أبج])\s*[).:\-]\s*(\S.*)$', line) for line in lines]
+        if all(found) and tuple(m.group(1).lower() for m in found) in OPTION_LABELS:
+            lines = [m.group(2) for m in found]
+    return lines
+
+
+def load_json(text):
+    """Parse a model reply that may be wrapped in ```json fences or have words around the object."""
+    text = (text or '').strip()
+    fence = re.fullmatch(r'```[a-zA-Z]*\s*(.*?)\s*```', text, re.S)
+    if fence:
+        text = fence.group(1)
+    try:
+        return json.loads(text)
+    except ValueError:
+        start, end = text.find('{'), text.rfind('}')
+        if 0 <= start < end:
+            return json.loads(text[start:end + 1])
+        raise
+
+
+def tidy_ai_text(value):
+    """Polls show text as typed: drop Markdown bold and turn `code` into "code"."""
+    if not isinstance(value, str):
+        return value
+    value = re.sub(r'\*\*(.+?)\*\*|__(.+?)__', lambda m: m.group(1) or m.group(2), value)
+    return re.sub(r'`([^`\n]+)`', r'"\1"', value)
+
+
+def tidy_ai_code(value):
+    """Undo the usual ways a model mangles code: ``` fences, literal \\n, and HTML entities."""
+    if not isinstance(value, str):
+        return value
+    value = value.strip('\n')
+    fence = re.fullmatch(r'\s*```[a-zA-Z+#]*[ \t]*\n?(.*?)\n?```\s*', value, re.S)
+    if fence:
+        value = fence.group(1)
+    if '\n' not in value and '\\n' in value:
+        value = value.replace('\\r\\n', '\n').replace('\\n', '\n').replace('\\t', '\t')
+    if re.search(r'&(lt|gt|amp|quot|#39);', value):
+        value = html.unescape(value)
+    return value
+
+
 def validate(value):
     if not isinstance(value, dict) or not set(SCHEMA['required']) - {'code'} <= set(value) <= set(SCHEMA['properties']):
         raise ValueError('Unexpected quiz shape')
     correct = value['correct']
     if type(correct) is not int or correct not in (0, 1, 2):
         raise ValueError('correct must be 0, 1 or 2')
-    question, code = value['question'], value.get('code') or ''
+    question, code = tidy_ai_text(value['question']), tidy_ai_code(value.get('code') or '')
     if isinstance(question, str) and not (isinstance(code, str) and code.strip()):
         question, code = split_code(question)  # code left inside the question would show on one line
     return dict(question=clean_text(question or '?', LIMITS['question'], field='question'),
                 code=clean_code(code),
-                options=clean_options(value['options']), correct=correct,
-                explanation=clean_text(value['explanation'], LIMITS['explanation'], 2, 'explanation'))
+                options=clean_options([tidy_ai_text(x) for x in value['options']]
+                                      if isinstance(value['options'], list) else value['options']),
+                correct=correct,
+                explanation=clean_text(tidy_ai_text(value['explanation']), LIMITS['explanation'], 2, 'explanation'))
 
 
 def system_prompt(language, course_context=''):
@@ -331,7 +397,7 @@ class Gemini:
         }
         text = self._text(await self._post(self.model, payload))
         try:
-            return validate(json.loads(text))
+            return validate(load_json(text))
         except (ValueError, TypeError) as exc:
             # One repair round: tell the model exactly what was wrong instead of failing.
             contents += [{'role': 'model', 'parts': [{'text': text[:4000] or '{}'}]},
@@ -339,7 +405,7 @@ class Gemini:
                                                              'Return the corrected quiz only.'}]}]
             text = self._text(await self._post(self.model, payload))
             try:
-                return validate(json.loads(text))
+                return validate(load_json(text))
             except (ValueError, TypeError) as exc2:
                 raise GenerationError('Invalid quiz from Gemini', 'invalid') from exc2
 
@@ -353,7 +419,7 @@ class Gemini:
         }
         text = self._text(await self._post(self.fast_model, payload))
         try:
-            value = json.loads(text)
+            value = load_json(text)
         except ValueError as exc:
             raise GenerationError('Unreadable time reply', 'unclear') from exc
         return check_times(value)
@@ -405,7 +471,7 @@ class Ollama:
                 if response.status != 200:
                     raise GenerationError('Local model unavailable', 'failed')
                 output = await _read_json(response)
-            return validate(json.loads(output['message']['content']))
+            return validate(load_json(output['message']['content']))
         except GenerationError:
             raise
         except (aiohttp.ClientError, asyncio.TimeoutError, OSError) as exc:
