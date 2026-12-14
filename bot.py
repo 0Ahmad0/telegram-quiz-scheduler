@@ -24,12 +24,46 @@ from quiz_schedule import (MAX_BATCH, REFUSED, SLOTS, code_html, display_time, f
 
 BASE_DIR = Path(__file__).resolve().parent
 SITE = 'https://ahmadalhariri.dev/'
+DEV_LINKS = {'github': 'https://github.com/0Ahmad0', 'linkedin': 'https://www.linkedin.com/in/ahmadhariri',
+             'telegram': 'https://t.me/Ahmad_Alhariri', 'channel': 'https://t.me/Hariri_3'}
 TEXT = {
     'welcome': ('بوت الكويزات', 'Quiz Bot'),
     'language': ('🌐 اللغة', '🌐 Language'),
     'developer': ('👨‍💻 المطوّر', '👨‍💻 Developer'),
-    'bio': ('أحمد الحريري، مهندس برمجيات ومطوّر تطبيقات موبايل. من مهاراته Flutter وC++.', 'Ahmad Alhariri, software engineer and mobile app developer. Skills include Flutter and C++.'),
-    'site': ('الموقع', 'Website'),
+    'bio': ((
+        '<b>👨‍💻 أحمد الحريري</b>\n'
+        'مهندس برمجيات · خبير Flutter\n'
+        '<i>Build once. Scale forever.</i>\n\n'
+        'أكثر من ٤ سنوات في بناء تطبيقات الموبايل والويب، وأكثر من ٢٠ مشروعاً لأكثر من ١٥ عميلاً، '
+        'بينهم عملاء في السعودية والكويت. قاد فرق تطوير في مركز التدريب والتوظيف بجامعة دمشق، '
+        'وعمل مطوّر تطبيقات أول لدى محافظة درعا.\n\n'
+        '<b>🛠 التقنيات</b>\n'
+        'Flutter · Dart · React · Next.js · TypeScript · Node.js · Python · C++ · Firebase · PostgreSQL\n\n'
+        '<b>🚀 من أعماله</b>\n'
+        '• <b>SandE Shop</b>: متجر إلكتروني للمنتجات الحلال في أوروبا، على Google Play وApp Store.\n'
+        '• <b>Vivafone</b>: منصة eSIM لشراء باقات الإنترنت وتفعيلها في أكثر من ١٤٠ دولة.\n'
+        '• <b>بوابة دوام محافظة درعا</b>: حضور إلكتروني برموز QR متجددة، يكمل المزامنة تلقائياً بعد انقطاع الإنترنت.\n'
+        '• <b>بوت وِرد</b>: يرسل وردك اليومي من القرآن على تيليغرام ويتابع تقدّمك حتى الختمة.\n\n'
+        'عندك فكرة تطبيق أو موقع؟ تواصل معه مباشرة 👇'
+    ), (
+        '<b>👨‍💻 Ahmad Alhariri</b>\n'
+        'Software Engineer · Flutter Expert\n'
+        '<i>Build once. Scale forever.</i>\n\n'
+        '4+ years building mobile and web apps, with 20+ projects for 15+ clients, '
+        'including clients in Saudi Arabia and Kuwait. He led development teams at the Damascus University Training and Employment Center '
+        'and worked as Senior Mobile Application Developer for Daraa Governorate.\n\n'
+        '<b>🛠 Stack</b>\n'
+        'Flutter · Dart · React · Next.js · TypeScript · Node.js · Python · C++ · Firebase · PostgreSQL\n\n'
+        '<b>🚀 Selected work</b>\n'
+        '• <b>SandE Shop</b>: halal e-commerce for Europe, live on Google Play and the App Store.\n'
+        '• <b>Vivafone</b>: eSIM platform to buy and activate data plans in 140+ countries.\n'
+        '• <b>Daraa Governorate Attendance Portal</b>: QR attendance with rotating codes that syncs on its own after an outage.\n'
+        '• <b>Ward Bot</b>: a Telegram bot that delivers your daily Quran portion and tracks progress to a full Khatma.\n\n'
+        'Have an app or website in mind? Reach him directly 👇'
+    )),
+    'site': ('🌐 الموقع والأعمال', '🌐 Website & portfolio'),
+    'dev_tg': ('💬 راسله على تيليغرام', '💬 Message on Telegram'),
+    'dev_channel': ('📢 قناته', '📢 Channel'),
     'student': ('الكويزات بينزلها صاحب البوت بالغروب. هون فيك تغيّر اللغة وتشوف معلومات المطوّر.', 'The bot owner posts quizzes in the group. Here you can switch language or view developer info.'),
     'new': ('✍️ اكتب سؤال جديد بإيدك', '✍️ Write a new quiz'),
     'draft': ('📝 شوف آخر سؤال جهّزته', '📝 View my current draft'),
@@ -966,9 +1000,12 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
             await menu(message, user)
         elif data == 'developer':
             await cb.answer()
-            await message.answer(say(user, 'bio'), reply_markup=InlineKeyboardMarkup(inline_keyboard=[
-                [InlineKeyboardButton(text=say(user, 'site'), url=SITE)],
-                [InlineKeyboardButton(text=say(user, 'back'), callback_data='menu')]]))
+            await message.answer(say(user, 'bio'), parse_mode='HTML', link_preview_options={'is_disabled': True},
+                                 reply_markup=keyboard([(say(user, 'site'), SITE)],
+                                                       [('GitHub', DEV_LINKS['github']), ('LinkedIn', DEV_LINKS['linkedin'])],
+                                                       [(say(user, 'dev_tg'), DEV_LINKS['telegram']),
+                                                        (say(user, 'dev_channel'), DEV_LINKS['channel'])],
+                                                       [(say(user, 'back'), 'menu')]))
         elif data in ('new', 'idea'):
             if data == 'idea' and ai.drafter is None:
                 await cb.answer(say(user, 'old'), show_alert=True)

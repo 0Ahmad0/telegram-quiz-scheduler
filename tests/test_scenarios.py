@@ -335,6 +335,16 @@ class PrivateChatNeverSilent(unittest.IsolatedAsyncioTestCase):
         await h.text('hi', uid=STRANGER)
         self.assertEqual(h.buttons(), ['language', 'developer'])
 
+    async def test_developer_card_has_html_and_links(self):
+        h = Harness()
+        await h.press('developer', uid=STRANGER)
+        call = h.session.sent()[-1]
+        self.assertEqual(call.parse_mode, 'HTML')
+        self.assertIn('<b>👨‍💻 أحمد الحريري</b>', call.text)
+        urls = [b.url for row in call.reply_markup.inline_keyboard for b in row if b.url]
+        self.assertEqual(urls, [B.SITE, *B.DEV_LINKS.values()])
+        self.assertEqual(h.buttons()[-1], 'menu')
+
     async def test_photo_during_question_asks_for_text(self):
         h = Harness()
         await h.press('new')

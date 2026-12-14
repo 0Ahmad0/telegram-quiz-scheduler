@@ -1,6 +1,12 @@
-test_bot_added_to_group_notifies_with_menu (test_scenarios.GroupCommands.test_bot_added_to_group_notifies_with_menu) ... ok
-test_here_and_register_reply_with_menu (test_scenarios.GroupCommands.test_here_and_register_reply_with_menu) ... ok
-test_start_in_group_opens_menu_in_private (test_scenarios.GroupCommands.test_start_in_group_opens_menu_in_private) ... ok
+test_bot_added_to_group_notifies_with_menu (test_scenarios.GroupCommands.test_bot_added_to_group_notifies_with_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpn03qhs38'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_here_and_register_reply_with_menu (test_scenarios.GroupCommands.test_here_and_register_reply_with_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpf9hlmm4a'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_start_in_group_opens_menu_in_private (test_scenarios.GroupCommands.test_start_in_group_opens_menu_in_private) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmppncmwgjt'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
 test_chunks_keep_every_character_and_the_limit (test_scenarios.Helpers.test_chunks_keep_every_character_and_the_limit) ... ok
 test_post_link (test_scenarios.Helpers.test_post_link) ... ok
 test_send_error_reasons (test_scenarios.Helpers.test_send_error_reasons) ... ok
@@ -8,65 +14,176 @@ test_split_options (test_scenarios.Helpers.test_split_options) ... ok
 test_code_message_escapes_html (test_scenarios.ModelOutputCleanup.test_code_message_escapes_html) ... ok
 test_json_in_fences_or_with_words (test_scenarios.ModelOutputCleanup.test_json_in_fences_or_with_words) ... ok
 test_markdown_and_mangled_code (test_scenarios.ModelOutputCleanup.test_markdown_and_mangled_code) ... ok
-test_cancel_command (test_scenarios.PrivateChatNeverSilent.test_cancel_command) ... ok
-test_free_text_and_unknown_command_show_menu (test_scenarios.PrivateChatNeverSilent.test_free_text_and_unknown_command_show_menu) ... ok
-test_photo_during_question_asks_for_text (test_scenarios.PrivateChatNeverSilent.test_photo_during_question_asks_for_text) ... ok
-test_stop_at_every_step_returns_to_menu (test_scenarios.PrivateChatNeverSilent.test_stop_at_every_step_returns_to_menu) ... ok
-test_student_gets_student_menu (test_scenarios.PrivateChatNeverSilent.test_student_gets_student_menu) ... ok
-test_text_while_ai_works_says_still_working (test_scenarios.PrivateChatNeverSilent.test_text_while_ai_works_says_still_working) ... ok
-test_text_while_choosing_group_points_to_buttons (test_scenarios.PrivateChatNeverSilent.test_text_while_choosing_group_points_to_buttons) ... ok
-test_unexpected_error_ends_on_menu (test_scenarios.PrivateChatNeverSilent.test_unexpected_error_ends_on_menu) ... ok
-test_general_topic_of_a_forum (test_scenarios.PublishNowEndsOnMenu.test_general_topic_of_a_forum) ... ok
-test_group_success_shows_result_and_menu (test_scenarios.PublishNowEndsOnMenu.test_group_success_shows_result_and_menu) ... ok
-test_no_state_left_after_send (test_scenarios.PublishNowEndsOnMenu.test_no_state_left_after_send) ... ok
-test_topic_success_has_link_to_the_post (test_scenarios.PublishNowEndsOnMenu.test_topic_success_has_link_to_the_post) ... ok
-test_bot_kicked (test_scenarios.PublishRefusals.test_bot_kicked) ... ok
-test_bot_left_between_preview_and_confirm (test_scenarios.PublishRefusals.test_bot_left_between_preview_and_confirm) ... ok
-test_code_message_removed_when_poll_is_refused (test_scenarios.PublishRefusals.test_code_message_removed_when_poll_is_refused) ... ok
-test_group_unreachable_before_sending (test_scenarios.PublishRefusals.test_group_unreachable_before_sending) ... ok
-test_group_upgraded_to_supergroup (test_scenarios.PublishRefusals.test_group_upgraded_to_supergroup) ... ok
-test_polls_not_allowed (test_scenarios.PublishRefusals.test_polls_not_allowed) ... ok
-test_short_flood_wait_is_retried (test_scenarios.PublishRefusals.test_short_flood_wait_is_retried) ... ok
-test_timeout_is_unconfirmed_and_ends_on_menu (test_scenarios.PublishRefusals.test_timeout_is_unconfirmed_and_ends_on_menu) ... ok
-test_topic_closed (test_scenarios.PublishRefusals.test_topic_closed) ... ok
-test_topic_deleted (test_scenarios.PublishRefusals.test_topic_deleted) ... ok
-test_missed_and_blocked_jobs_are_reported (test_scenarios.ScheduledJobs.test_missed_and_blocked_jobs_are_reported) ... ok
-test_one_failure_does_not_stop_the_queue (test_scenarios.ScheduledJobs.test_one_failure_does_not_stop_the_queue) ... ok
-test_refused_job_explains_why (test_scenarios.ScheduledJobs.test_refused_job_explains_why) ... ok
-test_restart_summary (test_scenarios.ScheduledJobs.test_restart_summary) ... ok
-test_sent_job_tells_owner_with_menu (test_scenarios.ScheduledJobs.test_sent_job_tells_owner_with_menu) ... ok
-test_settle_ends_on_menu (test_scenarios.ScheduledJobs.test_settle_ends_on_menu) ... ok
-test_ten_code_quizzes_plan_fits_telegram_limit (test_scenarios.ScheduledJobs.test_ten_code_quizzes_plan_fits_telegram_limit) ... ok
-test_code_marked_as_pre_in_telegram (test_scenarios.TypedQuizMistakes.test_code_marked_as_pre_in_telegram) ... ok
-test_long_explanation_is_explained (test_scenarios.TypedQuizMistakes.test_long_explanation_is_explained) ... ok
-test_long_question_is_explained (test_scenarios.TypedQuizMistakes.test_long_question_is_explained) ... ok
+test_cancel_command (test_scenarios.PrivateChatNeverSilent.test_cancel_command) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpzwguc69j'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_developer_card_has_html_and_links (test_scenarios.PrivateChatNeverSilent.test_developer_card_has_html_and_links) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp1u8w_at3'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_free_text_and_unknown_command_show_menu (test_scenarios.PrivateChatNeverSilent.test_free_text_and_unknown_command_show_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpuagmbahx'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_photo_during_question_asks_for_text (test_scenarios.PrivateChatNeverSilent.test_photo_during_question_asks_for_text) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpsli765_z'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_stop_at_every_step_returns_to_menu (test_scenarios.PrivateChatNeverSilent.test_stop_at_every_step_returns_to_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp6xtem935'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_student_gets_student_menu (test_scenarios.PrivateChatNeverSilent.test_student_gets_student_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpz_tt82fh'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_text_while_ai_works_says_still_working (test_scenarios.PrivateChatNeverSilent.test_text_while_ai_works_says_still_working) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpy4_6ivte'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_text_while_choosing_group_points_to_buttons (test_scenarios.PrivateChatNeverSilent.test_text_while_choosing_group_points_to_buttons) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp67ibxi4s'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_unexpected_error_ends_on_menu (test_scenarios.PrivateChatNeverSilent.test_unexpected_error_ends_on_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp6r9x5wdj'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_general_topic_of_a_forum (test_scenarios.PublishNowEndsOnMenu.test_general_topic_of_a_forum) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpv6dpwpqm'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_group_success_shows_result_and_menu (test_scenarios.PublishNowEndsOnMenu.test_group_success_shows_result_and_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp2gye5y3j'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_no_state_left_after_send (test_scenarios.PublishNowEndsOnMenu.test_no_state_left_after_send) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp_kox12fj'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_topic_success_has_link_to_the_post (test_scenarios.PublishNowEndsOnMenu.test_topic_success_has_link_to_the_post) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmplz7c2rcz'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_bot_kicked (test_scenarios.PublishRefusals.test_bot_kicked) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp8qk71924'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_bot_left_between_preview_and_confirm (test_scenarios.PublishRefusals.test_bot_left_between_preview_and_confirm) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpmem7rmr_'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_code_message_removed_when_poll_is_refused (test_scenarios.PublishRefusals.test_code_message_removed_when_poll_is_refused) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmppij1_39q'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_group_unreachable_before_sending (test_scenarios.PublishRefusals.test_group_unreachable_before_sending) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpb8vl0qfy'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_group_upgraded_to_supergroup (test_scenarios.PublishRefusals.test_group_upgraded_to_supergroup) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpuxhbpqqe'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_polls_not_allowed (test_scenarios.PublishRefusals.test_polls_not_allowed) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpwdkhmy3x'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_short_flood_wait_is_retried (test_scenarios.PublishRefusals.test_short_flood_wait_is_retried) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpqkt6edbs'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_timeout_is_unconfirmed_and_ends_on_menu (test_scenarios.PublishRefusals.test_timeout_is_unconfirmed_and_ends_on_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp1w6vxiyn'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_topic_closed (test_scenarios.PublishRefusals.test_topic_closed) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpzmgbm4gi'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_topic_deleted (test_scenarios.PublishRefusals.test_topic_deleted) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpmdweh5hl'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_missed_and_blocked_jobs_are_reported (test_scenarios.ScheduledJobs.test_missed_and_blocked_jobs_are_reported) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpbckwwifj'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpivmuuxrs'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_one_failure_does_not_stop_the_queue (test_scenarios.ScheduledJobs.test_one_failure_does_not_stop_the_queue) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp7_xe4xmr'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_refused_job_explains_why (test_scenarios.ScheduledJobs.test_refused_job_explains_why) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpzxole_bz'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_restart_summary (test_scenarios.ScheduledJobs.test_restart_summary) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmppb_r6d53'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_sent_job_tells_owner_with_menu (test_scenarios.ScheduledJobs.test_sent_job_tells_owner_with_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpiocjuu49'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_settle_ends_on_menu (test_scenarios.ScheduledJobs.test_settle_ends_on_menu) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpxw1wjllx'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_ten_code_quizzes_plan_fits_telegram_limit (test_scenarios.ScheduledJobs.test_ten_code_quizzes_plan_fits_telegram_limit) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpk4ckcu6m'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_code_marked_as_pre_in_telegram (test_scenarios.TypedQuizMistakes.test_code_marked_as_pre_in_telegram) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpkaj46uxu'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_long_explanation_is_explained (test_scenarios.TypedQuizMistakes.test_long_explanation_is_explained) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp_n7g7det'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_long_question_is_explained (test_scenarios.TypedQuizMistakes.test_long_question_is_explained) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpjk663fnx'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
 test_math_lines_stay_in_the_question (test_scenarios.TypedQuizMistakes.test_math_lines_stay_in_the_question) ... ok
-test_options_with_blank_lines_and_labels (test_scenarios.TypedQuizMistakes.test_options_with_blank_lines_and_labels) ... ok
-test_python_code_goes_in_its_own_message (test_scenarios.TypedQuizMistakes.test_python_code_goes_in_its_own_message) ... ok
-test_wrong_option_count_and_duplicates (test_scenarios.TypedQuizMistakes.test_wrong_option_count_and_duplicates) ... ok
-test_code_goes_first_then_poll_replies_to_it (test_updates.CodeAndResendTests.test_code_goes_first_then_poll_replies_to_it) ... ok
-test_edit_after_sending_is_allowed (test_updates.CodeAndResendTests.test_edit_after_sending_is_allowed) ... ok
-test_plan_with_already_sent_quiz_warns_and_saves (test_updates.CodeAndResendTests.test_plan_with_already_sent_quiz_warns_and_saves) ... ok
-test_resend_asks_then_sends_again (test_updates.CodeAndResendTests.test_resend_asks_then_sends_again) ... ok
-test_resend_button_cannot_double_post (test_updates.CodeAndResendTests.test_resend_button_cannot_double_post) ... ok
-test_scheduled_code_quiz (test_updates.CodeAndResendTests.test_scheduled_code_quiz) ... ok
+test_options_with_blank_lines_and_labels (test_scenarios.TypedQuizMistakes.test_options_with_blank_lines_and_labels) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp_d3ci_zm'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_python_code_goes_in_its_own_message (test_scenarios.TypedQuizMistakes.test_python_code_goes_in_its_own_message) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpm_e1t17n'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_wrong_option_count_and_duplicates (test_scenarios.TypedQuizMistakes.test_wrong_option_count_and_duplicates) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpv0dfp4we'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_code_goes_first_then_poll_replies_to_it (test_updates.CodeAndResendTests.test_code_goes_first_then_poll_replies_to_it) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpy4yoc1zu'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_edit_after_sending_is_allowed (test_updates.CodeAndResendTests.test_edit_after_sending_is_allowed) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmppbmj2qgz'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_plan_with_already_sent_quiz_warns_and_saves (test_updates.CodeAndResendTests.test_plan_with_already_sent_quiz_warns_and_saves) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpi54o8hgi'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_resend_asks_then_sends_again (test_updates.CodeAndResendTests.test_resend_asks_then_sends_again) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpnnzpdpll'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_resend_button_cannot_double_post (test_updates.CodeAndResendTests.test_resend_button_cannot_double_post) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp5djoe1e8'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_scheduled_code_quiz (test_updates.CodeAndResendTests.test_scheduled_code_quiz) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpyg1p53og'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
 test_code_html_is_escaped (test_updates.CodeTests.test_code_html_is_escaped) ... ok
 test_split_lines (test_updates.CodeTests.test_split_lines) ... ok
 test_split_one_line_paste (test_updates.CodeTests.test_split_one_line_paste) ... ok
 test_split_question_after_code_and_fence (test_updates.CodeTests.test_split_question_after_code_and_fence) ... ok
 test_validate_moves_code_out_of_question (test_updates.CodeTests.test_validate_moves_code_out_of_question) ... ok
-test_batch_with_buttons (test_updates.DispatcherTests.test_batch_with_buttons) ... ok
-test_gemini_time_button (test_updates.DispatcherTests.test_gemini_time_button) ... ok
-test_gemini_time_error_is_clear (test_updates.DispatcherTests.test_gemini_time_error_is_clear) ... ok
-test_group_tracking (test_updates.DispatcherTests.test_group_tracking) ... ok
-test_idea_runs_in_background_and_keeps_context (test_updates.DispatcherTests.test_idea_runs_in_background_and_keeps_context) ... ok
-test_max_four_times (test_updates.DispatcherTests.test_max_four_times) ... ok
-test_no_key_hides_time_button (test_updates.DispatcherTests.test_no_key_hides_time_button) ... ok
-test_publish_default_is_visible (test_updates.DispatcherTests.test_publish_default_is_visible) ... ok
-test_publish_now_visible_then_anonymous_toggle (test_updates.DispatcherTests.test_publish_now_visible_then_anonymous_toggle) ... ok
-test_quota_message (test_updates.DispatcherTests.test_quota_message) ... ok
-test_stranger_cannot_use_owner_buttons (test_updates.DispatcherTests.test_stranger_cannot_use_owner_buttons) ... ok
-test_topics_and_register (test_updates.DispatcherTests.test_topics_and_register) ... ok
+test_batch_with_buttons (test_updates.DispatcherTests.test_batch_with_buttons) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmprjxbzs35'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_gemini_time_button (test_updates.DispatcherTests.test_gemini_time_button) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpcgb8fina'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_gemini_time_error_is_clear (test_updates.DispatcherTests.test_gemini_time_error_is_clear) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpuye7q2kx'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_group_tracking (test_updates.DispatcherTests.test_group_tracking) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpyzw6nemo'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_idea_runs_in_background_and_keeps_context (test_updates.DispatcherTests.test_idea_runs_in_background_and_keeps_context) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp_4za551n'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_max_four_times (test_updates.DispatcherTests.test_max_four_times) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpbfe8b6p8'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_no_key_hides_time_button (test_updates.DispatcherTests.test_no_key_hides_time_button) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp0issyyd6'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_publish_default_is_visible (test_updates.DispatcherTests.test_publish_default_is_visible) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmphnz5hyn1'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_publish_now_visible_then_anonymous_toggle (test_updates.DispatcherTests.test_publish_now_visible_then_anonymous_toggle) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpq77qw_zh'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_quota_message (test_updates.DispatcherTests.test_quota_message) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpyvh8lrox'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_stranger_cannot_use_owner_buttons (test_updates.DispatcherTests.test_stranger_cannot_use_owner_buttons) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpiddh_5n7'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_topics_and_register (test_updates.DispatcherTests.test_topics_and_register) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpiqmm1mlz'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
 test_busy_retry_then_ok (test_updates.GeminiTests.test_busy_retry_then_ok) ... ok
 test_errors (test_updates.GeminiTests.test_errors) ... ok
 test_parse_times_uses_fast_model (test_updates.GeminiTests.test_parse_times_uses_fast_model) ... ok
@@ -82,11 +199,15 @@ test_slots (test_updates.PureTests.test_slots) ... ok
 test_spread_example (test_updates.PureTests.test_spread_example) ... ok
 test_thinking_config (test_updates.PureTests.test_thinking_config) ... ok
 test_wire_poll_visible_by_default (test_updates.PureTests.test_wire_poll_visible_by_default) ... ok
-test_blocked_when_group_left_and_anon_flag (test_updates.SendDueTests.test_blocked_when_group_left_and_anon_flag) ... ok
-test_old_job_stays_anonymous (test_updates.SendDueTests.test_old_job_stays_anonymous) ... ok
+test_blocked_when_group_left_and_anon_flag (test_updates.SendDueTests.test_blocked_when_group_left_and_anon_flag) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpel576x8p'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_old_job_stays_anonymous (test_updates.SendDueTests.test_old_job_stays_anonymous) ... /usr/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmprfgvmnlk'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
 test_seed_old_env (test_updates.SendDueTests.test_seed_old_env) ... ok
 
 ----------------------------------------------------------------------
-Ran 87 tests in 5.758s
+Ran 88 tests in 5.921s
 
 OK
