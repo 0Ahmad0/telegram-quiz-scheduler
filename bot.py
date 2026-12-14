@@ -1,4 +1,4 @@
-"""Telegram C++ quiz builder: drafts in private, native quiz polls in any group the bot is added to."""
+"""Telegram quiz builder for any subject: drafts in private, native quiz polls in any group the bot is added to."""
 import asyncio
 import json
 import logging
@@ -24,7 +24,7 @@ from quiz_schedule import (MAX_BATCH, SLOTS, code_html, display_time, group_ok, 
 BASE_DIR = Path(__file__).resolve().parent
 SITE = 'https://ahmadalhariri.dev/'
 TEXT = {
-    'welcome': ('اختبارات دورة C++', 'C++ Course Quizzes'),
+    'welcome': ('بوت الكويزات', 'Quiz Bot'),
     'language': ('🌐 اللغة', '🌐 Language'),
     'developer': ('👨‍💻 المطوّر', '👨‍💻 Developer'),
     'bio': ('أحمد الحريري، مهندس برمجيات ومطوّر تطبيقات موبايل. من مهاراته Flutter وC++.', 'Ahmad Alhariri, software engineer and mobile app developer. Skills include Flutter and C++.'),
@@ -39,13 +39,13 @@ TEXT = {
     'question': ('ابعت نص السؤال. إذا فيه كود، حطه تحت السؤال بأسطره متل ما هو. البوت بيبعت الكود برسالة لحاله مرتّبة فوق التصويت.\n(السؤال لحد ٣٠٠ حرف، والكود لحد ١٥٠٠)', 'Send the question. If it has code, put the code under it on its own lines. The bot sends the code as its own formatted message above the poll.\n(Question up to 300 characters, code up to 1500.)'),
     'options': ('ابعت ٣ خيارات مختلفة، كل خيار بسطر لحاله (١٠٠ حرف كحد أقصى لكل خيار).', 'Send 3 different options, one per line (up to 100 characters each).'),
     'correct': ('كبّس على حرف الجواب الصح:', 'Tap the letter of the correct answer:'),
-    'explanation': ('ابعت شرح قصير بيطلع للطلاب بعد ما يجاوبوا (٢٠٠ حرف وبحد أقصى نزولين للسطر)، أو كبّس «بلا شرح».', 'Send a short explanation students see after answering (up to 200 characters and two line breaks), or tap No explanation.'),
+    'explanation': ('ابعت شرح قصير بيطلع للأعضاء بعد ما يجاوبوا (٢٠٠ حرف وبحد أقصى نزولين للسطر)، أو كبّس «بلا شرح».', 'Send a short explanation members see after answering (up to 200 characters and two line breaks), or tap No explanation.'),
     'skip': ('⏭ بلا شرح', '⏭ No explanation'),
     'idea': ('✨ خلّي الذكاء الاصطناعي يكتب سؤال', '✨ Let AI write a quiz'),
-    'idea_input': ('ابعت فكرة سؤال C++ بحد أقصى ٦٠٠ حرف. اللغة حسب إعداد البوت. تيليغرام بينقل رسالتك متل أي رسالة للبوت؛ التوليد بيشتغل على كمبيوترك.', 'Send a C++ quiz idea in up to 600 characters. Output follows your selected language. Telegram carries your message as usual; generation runs on your computer.'),
+    'idea_input': ('ابعت فكرة سؤال بأي مادة بحد أقصى ٦٠٠ حرف. اللغة حسب إعداد البوت. تيليغرام بينقل رسالتك متل أي رسالة للبوت؛ التوليد بيشتغل على كمبيوترك.', 'Send a quiz idea on any subject in up to 600 characters. Output follows your selected language. Telegram carries your message as usual; generation runs on your computer.'),
     'idea_wait': ('عم جهّز مسودّة محلياً. ممكن تاخد شوي حسب جهازك.', 'Drafting on your computer. This may take a moment.'),
     'idea_error': ('ما طلع سؤال صالح. تأكّد إن Ollama والموديل شغّالين، وبعدها جرّب فكرة أوضح، أو اكتب السؤال بإيدك.', 'No valid draft came back. Check Ollama and the model, then try a clearer idea or write the quiz manually.'),
-    'idea_input_gemini': ('ابعت فكرة سؤال C++ بحد أقصى ٦٠٠ حرف. اللغة حسب إعداد البوت. تيليغرام بينقل رسالتك متل أي رسالة للبوت؛ الفكرة وتعليمات الصياغة بينبعتوا لـ Google (Gemini) لتحضير المسودّة.', 'Send a C++ quiz idea in up to 600 characters. Output follows your selected language. Telegram carries your message as usual; the idea and drafting instructions go to Google (Gemini) to prepare the draft.'),
+    'idea_input_gemini': ('ابعت فكرة سؤال بأي مادة بحد أقصى ٦٠٠ حرف. اللغة حسب إعداد البوت. تيليغرام بينقل رسالتك متل أي رسالة للبوت؛ الفكرة وتعليمات الصياغة بينبعتوا لـ Google (Gemini) لتحضير المسودّة.', 'Send a quiz idea on any subject in up to 600 characters. Output follows your selected language. Telegram carries your message as usual; the idea and drafting instructions go to Google (Gemini) to prepare the draft.'),
     'idea_wait_gemini': ('عم جهّز مسودّة عبر Gemini. ممكن تاخد لحظات.', 'Drafting with Gemini. This may take a few seconds.'),
     'idea_error_gemini': ('ما طلع سؤال صالح من Gemini. جرّب فكرة أوضح، أو راجع إعدادات المفتاح والموديل، أو اكتب السؤال بإيدك.', 'No valid draft came back from Gemini. Try a clearer idea, check the key and model settings, or write the quiz manually.'),
     'ai_review': ('اقتراح من الذكاء الاصطناعي. دقّق السؤال والجواب والشرح قبل النشر.', 'AI suggestion. Check the question, answer, and explanation before publishing.'),

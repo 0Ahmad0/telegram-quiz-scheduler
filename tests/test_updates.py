@@ -560,7 +560,8 @@ class CodeTests(unittest.TestCase):
             Q.clean_code('x' * 1501)
 
     def test_code_html_is_escaped(self):
-        self.assertEqual(S.code_html('cout << "<b>";'),
+        self.assertEqual(S.code_html('cout << "<b>";'), '<pre>cout &lt;&lt; "&lt;b&gt;";</pre>')
+        self.assertEqual(S.code_html('cout << "<b>";', 'cpp'),
                          '<pre><code class="language-cpp">cout &lt;&lt; "&lt;b&gt;";</code></pre>')
 
 

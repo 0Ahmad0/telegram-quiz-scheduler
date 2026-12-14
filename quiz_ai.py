@@ -17,7 +17,7 @@ import aiohttp
 URL = 'http://127.0.0.1:11434/api/chat'
 MODEL = 'qwen2.5:7b'
 GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-GEMINI_DEFAULT_MODEL = 'gemini-3.8-flash'           # quiz drafting: good C++ accuracy, fast with low thinking
+GEMINI_DEFAULT_MODEL = 'gemini-3.8-flash'           # quiz drafting: accurate, fast with low thinking
 GEMINI_DEFAULT_FAST_MODEL = 'gemini-3.5-flash-lite'  # time parsing: tiny task, fastest model
 HISTORY_TURNS = 6
 LIMITS = {'question': 300, 'option': 100, 'explanation': 200, 'code': 1500}  # poll limits; code goes in its own message
@@ -28,7 +28,7 @@ SCHEMA = {
     'properties': {
         'question': {'type': 'string', 'minLength': 1, 'maxLength': 300},
         'code': {'type': 'string', 'maxLength': 1500,
-                 'description': 'C++ code the question is about, with real line breaks and indentation; empty if none'},
+                 'description': 'Code the question is about (any programming language), with real line breaks and indentation; empty if none'},
         'options': {'type': 'array', 'minItems': 3, 'maxItems': 3,
                     'items': {'type': 'string', 'minLength': 1, 'maxLength': 100}},
         'correct': {'type': 'integer', 'enum': [0, 1, 2]},
@@ -145,33 +145,36 @@ def validate(value):
 
 def system_prompt(language, course_context=''):
     prompt = (
-        'You write educational C++ multiple-choice quiz questions for a Telegram course group. '
+        'You write educational multiple-choice quiz questions for a Telegram group, on any subject the user asks for '
+        '(for example languages, math, science, history, religion or programming). '
+        'Take the subject, level and style from the user\'s message and the context below. '
         'Return exactly one quiz as JSON matching the schema. '
         'The user writes in Arabic (often Syrian/Levantine dialect) or English. Read the whole message: '
-        'it may give a topic, a difficulty, a code snippet to ask about, a specific mistake to test, or refer to '
-        'earlier questions in this conversation (e.g. "same idea but harder", "another one about pointers"). '
+        'it may give a topic, a difficulty, a text or code snippet to ask about, a specific mistake to test, or refer to '
+        'earlier questions in this conversation (e.g. "same idea but harder", "another one on the same topic"). '
         'Follow those wishes; never repeat a question you already wrote in this conversation. '
         'Use three distinct options with exactly one correct answer; correct is the zero-based option index. '
-        'Make the wrong options plausible, typical student mistakes. '
-        'Put any C++ code in the code field, never in the question: write it as real multi-line code with '
+        'Make the wrong options plausible, typical learner mistakes. '
+        'Only a question about programming needs code. Put any code in the code field, never in the question: '
+        'write it as real multi-line code with '
         'normal indentation and line breaks, no Markdown fences. The bot sends the code as its own formatted '
         'message right above the poll, so the question should refer to it (e.g. "the code above"). '
         'Use an empty code field when the question has no code. '
         'Hard limits in characters: question 300, code 1500 (keep it short, about 15 lines), each option 100, '
         'explanation 200 with at most two line breaks. Plain text only, no links. '
-        'Verify the answer by tracing the code carefully. Avoid undefined or implementation-defined behavior '
-        'unless that is the tested concept. '
+        'Verify the answer carefully; for code, trace it step by step and avoid undefined or implementation-defined '
+        'behavior unless that is the tested concept. Use well-established facts only. '
         'Output language for question, options and explanation: '
-        + ('English.' if language == 'en' else 'Arabic (code stays in C++).')
+        + ('English.' if language == 'en' else 'Arabic (code stays in its programming language).')
     )
     if course_context:
-        prompt += ' Course context from the teacher: ' + course_context
+        prompt += ' Context from the quiz owner: ' + course_context
     return prompt
 
 
 def time_prompt(now, zone_key):
     return (
-        "Convert a teacher's scheduling request (Arabic, often Syrian dialect, or English) into one start date and "
+        "Convert the quiz owner's scheduling request (Arabic, often Syrian dialect, or English) into one start date and "
         '1 to 4 distinct daily clock times for posting quiz polls. '
         f'Now it is {now:%A} {now:%Y-%m-%d} {now:%H:%M} in {zone_key}. '
         'Return date as YYYY-MM-DD and times as 24-hour HH:MM. '
