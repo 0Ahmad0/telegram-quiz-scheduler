@@ -12,14 +12,15 @@ from time import monotonic, time
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from aiogram import Bot, Dispatcher, F, Router
-from aiogram.exceptions import TelegramAPIError, TelegramBadRequest, TelegramForbiddenError
+from aiogram.exceptions import TelegramAPIError, TelegramBadRequest, TelegramForbiddenError, TelegramNotFound
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import ChatMemberUpdated, ErrorEvent, InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.utils.token import TokenValidationError
 
-from quiz_ai import HISTORY_TURNS, AISetup, GenerationError, clean_code, clean_options, clean_text, make_ai, split_code
-from quiz_schedule import (MAX_BATCH, SLOTS, code_html, display_time, group_ok, make_plan, only_instance, post_quiz,
-                           reserved, restore, send_due, snapshot)
+from quiz_ai import (HISTORY_TURNS, LIMITS, AISetup, GenerationError, clean_code, clean_options, clean_text, make_ai,
+                     split_code, split_options, text_units)
+from quiz_schedule import (MAX_BATCH, REFUSED, SLOTS, code_html, display_time, forget_target, group_ok, make_plan, migrate,
+                           only_instance, post_link, post_quiz, reserved, restore, send_due, send_error, snapshot)
 
 BASE_DIR = Path(__file__).resolve().parent
 SITE = 'https://ahmadalhariri.dev/'
@@ -78,8 +79,36 @@ TEXT = {
     'old': ('هالزر انتهت صلاحيته. افتح القائمة من /start.', 'This button is stale. Open the menu with /start.'),
     'denied': ('هالزر لصاحب البوت بس.', 'This control is for the bot owner only.'),
     'sent': ('نزل الكويز بـ {title} ✅', 'Quiz posted to {title} ✅'),
-    'rejected': ('تيليغرام رفض النشر. شيّك إذن إرسال التصويتات.', 'Telegram rejected the poll. Check permission to send polls.'),
-    'uncertain': ('النشر ما تأكّد. شيّك الغروب؛ إذا ما نزل، فيك تبعته مرة تانية من «شوف آخر سؤال جهّزته».', 'The send could not be confirmed. Check the group; if it is not there, send it again from your draft.'),
+    'rejected': ('❌ ما نزل الكويز بـ {title}.', '❌ The quiz was not posted to {title}.'),
+    'uncertain': ('⚠️ ما قدرت أتأكد إذا نزل الكويز بـ {title} (الاتصال انقطع أو طوّل). شيّك الغروب؛ إذا ما نزل، ابعته مرة تانية من «شوف آخر سؤال جهّزته».', '⚠️ Could not confirm the post to {title} (connection dropped or timed out). Check the group; if it is not there, send it again from your draft.'),
+    'why_topic_gone': ('السبب: الموضوع انحذف من الغروب، فشلته من القائمة.', 'Reason: the topic was deleted, so it was removed from the list.'),
+    'why_topic_closed': ('السبب: الموضوع مسكّر. افتحه بالغروب وجرّب مرة تانية.', 'Reason: the topic is closed. Reopen it and try again.'),
+    'why_kicked': ('السبب: البوت مو بالغروب هلق (انطرد أو الغروب انحذف). ضيفه من جديد وبيرجع للقائمة.', 'Reason: the bot is no longer in the group. Add it again and it comes back to the list.'),
+    'why_no_polls': ('السبب: الغروب ما بيسمح للبوت يبعت تصويتات. فعّل «إرسال التصويتات» بصلاحيات الأعضاء، أو خلّي البوت مشرف.', 'Reason: the group does not let the bot send polls. Allow polls for members or make the bot an admin.'),
+    'why_no_rights': ('السبب: البوت ما عنده صلاحية يكتب بالغروب أو بهالموضوع.', 'Reason: the bot cannot write in this group or topic.'),
+    'why_too_long': ('السبب: تيليغرام رفض النص لأنه أطول أو مو مقبول. عدّل السؤال وقصّره.', 'Reason: Telegram refused the text as too long or invalid. Edit and shorten the quiz.'),
+    'why_flood': ('السبب: تيليغرام طلب نستنى قبل الإرسال. جرّب بعد دقيقة.', 'Reason: Telegram asked to wait before sending. Try again in a minute.'),
+    'why_other': ('السبب ما وضح. شيّك إن البوت بالغروب وإنه مسموح إرسال التصويتات.', 'Reason unclear. Check the bot is in the group and polls are allowed.'),
+    'see_post': ('👀 شوف الكويز بالغروب', '👀 Open the quiz in the group'),
+    'sched_sent': ('✅ نزل الكويز المجدول ({when}) بـ {title}.', '✅ Scheduled quiz ({when}) posted to {title}.'),
+    'sched_rejected': ('❌ الكويز المجدول ({when}) ما نزل بـ {title}.', '❌ Scheduled quiz ({when}) was not posted to {title}.'),
+    'sched_uncertain': ('⚠️ الكويز المجدول ({when}) بـ {title} ما تأكّد نزوله. شيّك الغروب.', '⚠️ Scheduled quiz ({when}) to {title} is unconfirmed. Check the group.'),
+    'sched_missed': ('⏰ فات موعد الكويز ({when}) بـ {title} وما انبعت. فيك ترجّعه للجدولة من «شو مجدول وإيمتى».', '⏰ The quiz time ({when}) for {title} passed without sending. You can reschedule it from What is scheduled.'),
+    'sched_blocked': ('⛔ ما انبعت الكويز ({when}) لأن البوت مو بغروب {title} أو الغروب انشال من القائمة.', '⛔ The quiz ({when}) was not sent: the bot is not in {title} or the group was unlisted.'),
+    'restart_missed': ('⏰ البوت كان طافي، وفات موعد {n} كويزات وما انبعتوا. شوفهم بـ «شو مجدول وإيمتى» وفيك ترجّعهم للجدولة.', '⏰ The bot was off and {n} quiz time(s) passed unsent. See What is scheduled to reschedule them.'),
+    'restart_uncertain': ('⚠️ {n} كويزات كانوا عم ينبعتوا لما طفي البوت. شيّك الغروب إذا نزلوا.', '⚠️ {n} quiz(zes) were being sent when the bot stopped. Check the group.'),
+    'menu_hint': ('اختار من القائمة 👇', 'Choose from the menu 👇'),
+    'need_text': ('هالخطوة بدها رسالة نصية.', 'This step needs a text message.'),
+    'use_buttons_hint': ('كمّل بالأزرار اللي بالرسالة الأخيرة، أو كبّس «وقّف وارجع».', 'Continue with the buttons in the last message, or tap Stop and go back.'),
+    'still_working': ('لسا عم جهّز، استنى لحظة.', 'Still working on it, one moment.'),
+    'err_question_long': ('السؤال طويل: {n} حرف والحد ٣٠٠. قصّره، وإذا فيه كود حطه تحت السؤال بأسطر لحاله.', 'The question is {n} characters; the limit is 300. Shorten it, and put any code on its own lines under it.'),
+    'err_code_long': ('الكود طويل: {n} حرف والحد ١٥٠٠.', 'The code is {n} characters; the limit is 1500.'),
+    'err_options_count': ('وصلني {n} خيارات. لازم ٣ بالضبط، كل خيار بسطر لحاله.', 'I got {n} options. Send exactly 3, one per line.'),
+    'err_option_long': ('الخيار {i} طويل: {n} حرف والحد ١٠٠.', 'Option {i} is {n} characters; the limit is 100.'),
+    'err_options_same': ('في خيارين متطابقين. لازم الثلاثة يكونوا مختلفين.', 'Two options are the same. All three must differ.'),
+    'err_explanation': ('الشرح لحد ٢٠٠ حرف وبحد أقصى نزولين للسطر. اللي وصلني {n} حرف و{lines} نزلات.', 'The explanation allows 200 characters and two line breaks; this one has {n} characters and {lines} breaks.'),
+    'err_idea_long': ('الفكرة طويلة: {n} حرف والحد ٦٠٠.', 'The idea is {n} characters; the limit is 600.'),
+    'err_hidden': ('بالنص رموز مخفية ما بيقبلها تيليغرام. انسخه كنص عادي وابعته.', 'The text has hidden control characters. Paste it as plain text.'),
     'topic': ('التوبيك', 'Topic'),
     'busy': ('في نشر شغّال. استنى شوي.', 'A publish is in progress. Wait a moment.'),
     'publish': ('📤 ابعته هلق لغروب', '📤 Send it now to a group'),
@@ -213,8 +242,42 @@ class Store:
         tmp.replace(self.path)
 
 
+def button(label, data):
+    if data.startswith('https://'):
+        return InlineKeyboardButton(text=label, url=data)
+    return InlineKeyboardButton(text=label, callback_data=data)
+
+
 def keyboard(*rows):
-    return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=label, callback_data=data) for label, data in row] for row in rows if row])
+    return InlineKeyboardMarkup(inline_keyboard=[[button(label, data) for label, data in row] for row in rows if row])
+
+
+TG_LIMIT = 4000  # Telegram allows 4096 per message; keep a margin
+
+
+def chunks(text, limit=TG_LIMIT):
+    """Split a long message at paragraph, then line, boundaries so Telegram never refuses it."""
+    out, current = [], ''
+    for para in text.split('\n\n'):
+        piece = para if not current else current + '\n\n' + para
+        if text_units(piece) <= limit:
+            current = piece
+            continue
+        if current:
+            out.append(current)
+        current = ''
+        while text_units(para) > limit:
+            cut = para[:limit]
+            at = cut.rfind('\n')
+            at = at if at > limit // 2 else len(cut)
+            while text_units(para[:at]) > limit:
+                at -= 1
+            out.append(para[:at])
+            para = para[at:].lstrip('\n')
+        current = para
+    if current or not out:
+        out.append(current)
+    return out
 
 
 async def keep_typing(bot, chat_id, work):
@@ -259,6 +322,17 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
     def stop_key(user):
         return keyboard([(say(user, 'stop'), 'stop')])
 
+    async def send_long(message, text, **kwargs):
+        """Like message.answer, but long text goes in several messages; buttons stay on the last."""
+        markup = kwargs.pop('reply_markup', None)
+        parts = chunks(text)
+        for i, part in enumerate(parts):
+            await message.answer(part, reply_markup=markup if i == len(parts) - 1 else None,
+                                 link_preview_options={'is_disabled': True}, **kwargs)
+
+    def reason_line(user, reason):
+        return say(user, f'why_{reason}' if f'why_{reason}' in TEXT else 'why_other')
+
     def reset(user):
         confirmations.pop(user, None)
         planning.pop(user, None)
@@ -295,7 +369,36 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
     async def notify_owners(sender, key, **args):
         for owner in owner_ids:
             with suppress(TelegramAPIError, OSError):
-                await sender.send_message(owner, say(owner, key, **args))
+                await tell(sender, owner, say(owner, key, **args))
+
+    async def report(sender, item):
+        """Tell the owner how a scheduled job ended, with the menu under it."""
+        user = item['owner']
+        title = item_title(user, item)
+        note = say(user, f'sched_{item["status"]}', when=item.get('when', ''), title=title)
+        top = ()
+        if item['status'] == 'rejected':
+            note += '\n' + reason_line(user, item.get('reason', 'other'))
+        elif item['status'] == 'sent':
+            link = post_link(item['chat_id'], item.get('message_id'), item.get('thread_id'))
+            top = ((say(user, 'see_post'), link),) if link else ()
+        with suppress(TelegramAPIError, OSError):
+            await tell(sender, user, note, top)
+
+    async def startup_report(sender, items):
+        """After a restart: one summary per owner for jobs missed or cut off while the bot was off."""
+        for owner in owner_ids:
+            mine = [x for x in items if x.get('owner') == owner]
+            lines = []
+            missed = sum(x['status'] == 'missed' for x in mine)
+            unsure = sum(x['status'] == 'uncertain' for x in mine)
+            if missed:
+                lines.append(say(owner, 'restart_missed', n=missed))
+            if unsure:
+                lines.append(say(owner, 'restart_uncertain', n=unsure))
+            if lines:
+                with suppress(TelegramAPIError, OSError):
+                    await tell(sender, owner, '\n\n'.join(lines))
 
     # ---------- group side: track where the bot is ----------
 
@@ -335,7 +438,16 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
             return
         entry = register(message.chat)
         with suppress(TelegramAPIError, OSError):
-            await bot.send_message(user, say(user, 'group_registered', title=entry['title'] or str(message.chat.id)))
+            await tell(bot, user, say(user, 'group_registered', title=entry['title'] or str(message.chat.id)))
+
+    @groups_router.message(Command('start', 'menu'))
+    async def group_menu(message, bot: Bot):
+        """/start@bot or /menu@bot in a group: the menu opens in the owner's private chat, the group stays clean."""
+        user = message.from_user.id if message.from_user else None
+        if user not in owner_ids:
+            return
+        with suppress(TelegramAPIError, OSError):
+            await tell(bot, user)
 
     @groups_router.message(Command('here'))
     async def here_cmd(message, bot: Bot, command: CommandObject):
@@ -345,7 +457,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         thread = message.message_thread_id if message.is_topic_message else None
         if not thread:
             with suppress(TelegramAPIError, OSError):
-                await bot.send_message(user, say(user, 'topic_outside'))
+                await tell(bot, user, say(user, 'topic_outside'))
             return
         entry = register(message.chat)
         name = plain(command.args, 48) or entry['topics'].get(str(thread)) or f'#{thread}'
@@ -353,7 +465,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         entry['forum'] = True
         store.save()
         with suppress(TelegramAPIError, OSError):
-            await bot.send_message(user, say(user, 'topic_registered', name=name, title=entry['title'] or str(message.chat.id)))
+            await tell(bot, user, say(user, 'topic_registered', name=name, title=entry['title'] or str(message.chat.id)))
 
     @groups_router.message(F.forum_topic_created | F.forum_topic_edited)
     async def topic_changed(message):
@@ -370,18 +482,15 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
 
     @groups_router.message(F.migrate_to_chat_id)
     async def migrated(message):
-        old = groups.pop(str(message.chat.id), None)
-        if old:
-            groups[str(message.migrate_to_chat_id)] = old
-            for item in store.data['queue'].values():
-                if item['chat_id'] == message.chat.id and item['status'] == 'queued':
-                    item['chat_id'] = message.migrate_to_chat_id
+        if str(message.chat.id) in groups:
+            migrate(store, message.chat.id, message.migrate_to_chat_id)
             store.save()
 
     # ---------- private side ----------
 
-    async def menu(message, user):
-        rows = []
+    def menu_view(user, note='', top=()):
+        """Main menu. With a note (a result or a hint) the note goes first and the help text is left out."""
+        rows = [list(top)] if top else []
         if user in owner_ids:
             rows.append([(say(user, 'new'), 'new')])
             if ai.drafter is not None:
@@ -390,8 +499,20 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
             if zone is not None or store.data['queue']:
                 rows += [[(say(user, 'batch'), 'batch')], [(say(user, 'queue'), 'queue:0')]]
         rows.append([(say(user, 'language'), 'language'), (say(user, 'developer'), 'developer')])
-        text = say(user, 'welcome') + '\n\n' + say(user, 'menu_help' if user in owner_ids else 'student')
-        await message.answer(text, reply_markup=keyboard(*rows))
+        if note:
+            text = note + '\n\n📋 ' + say(user, 'welcome')
+        else:
+            text = say(user, 'welcome') + '\n\n' + say(user, 'menu_help' if user in owner_ids else 'student')
+        return text, keyboard(*rows)
+
+    async def menu(message, user, note='', top=()):
+        text, markup = menu_view(user, note, top)
+        await message.answer(text, reply_markup=markup, link_preview_options={'is_disabled': True})
+
+    async def tell(sender, user, note='', top=()):
+        """Same menu, sent by the bot itself (no message to answer)."""
+        text, markup = menu_view(user, note, top)
+        await sender.send_message(user, text, reply_markup=markup, link_preview_options={'is_disabled': True})
 
     def quiz_text(d, user=None, inline_code=False):
         parts = [d['question']]
@@ -423,7 +544,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
                 rows.append([(say(user, 'add_batch'), f'add:{d["id"]}')])
             rows.append([(say(user, 'edit'), f'edit:{d["id"]}')])
         rows.append([(say(user, 'back'), 'menu')])
-        await message.answer(text, reply_markup=keyboard(*rows), link_preview_options={'is_disabled': True})
+        await send_long(message, text, reply_markup=keyboard(*rows))
 
     async def save_draft(message, user, entry, ai_made=False, prior=None):
         reset(user)
@@ -473,7 +594,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         text = (say(user, 'batch') + f' ({len(drafts)}/{MAX_BATCH})\n\n'
                 + '\n'.join(f'{i}. {draft["question"]}' + (' 💻' if draft.get('code') else '') for i, draft in enumerate(drafts.values(), 1))
                 + '\n\n' + say(user, 'batch_help'))
-        await message.answer(text, reply_markup=keyboard(*rows), link_preview_options={'is_disabled': True})
+        await send_long(message, text, reply_markup=keyboard(*rows))
 
     async def show_queue(message, user, page=0):
         items = sorted(((key, item) for key, item in store.data['queue'].items() if item['owner'] == user),
@@ -484,7 +605,10 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         page = min(page, (len(items) - 1) // 5)
         rows, lines = [], []
         for i, (key, item) in enumerate(items[page * 5:page * 5 + 5], page * 5 + 1):
-            lines.append(f'{i}. {item["when"]} | {item_title(user, item)}\n{item["draft"]["question"]}\n{say(user, "plan_status", status=status_text(item["status"], lang(user)))}')
+            status = say(user, "plan_status", status=status_text(item["status"], lang(user)))
+            if item['status'] == 'rejected' and item.get('reason'):
+                status += '\n' + reason_line(user, item['reason'])
+            lines.append(f'{i}. {item["when"]} | {item_title(user, item)}\n{item["draft"]["question"]}\n{status}')
             rows.append([(f'#{i}', f'job:{key}')])
         nav = []
         if page:
@@ -492,7 +616,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         if (page + 1) * 5 < len(items):
             nav.append((say(user, 'next_page'), f'queue:{page+1}'))
         rows += [nav, [(say(user, 'back'), 'menu')]]
-        await message.answer('\n\n'.join(lines), reply_markup=keyboard(*rows), link_preview_options={'is_disabled': True})
+        await send_long(message, '\n\n'.join(lines), reply_markup=keyboard(*rows))
 
     def state_conflict(user, draft, chat_id, thread_id=None):
         key = post_key(chat_id, thread_id)
@@ -520,14 +644,16 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
             chat = await bot.get_chat(chat_id)
             if chat.type not in ('group', 'supergroup') or chat.id != chat_id:
                 raise ValueError('not a group')
-        except (TelegramForbiddenError, TelegramBadRequest):
+        except (TelegramForbiddenError, TelegramBadRequest, TelegramNotFound):
             if str(chat_id) in groups:
                 groups[str(chat_id)]['active'] = False
                 store.save()
-            await message.answer(say(user, 'offline'))
+            reset(user)
+            await menu(message, user, say(user, 'offline'))
             return False
         except (ValueError, TelegramAPIError, OSError):
-            await message.answer(say(user, 'offline'))
+            reset(user)
+            await menu(message, user, say(user, 'offline'))
             return False
         register(chat)
         return True
@@ -554,7 +680,8 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         draft = store.data['drafts'].get(str(user), {})
         chat_id, thread_id = entry['chat_id'], entry['thread_id']
         if draft.get('id') != entry['draft_id']:
-            await message.answer(say(user, 'old'))
+            reset(user)
+            await menu(message, user, say(user, 'old'))
             return
         again = state_conflict(user, draft, chat_id, thread_id)
         author.pop(user, None)
@@ -563,8 +690,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         confirmations[user] = dict(nonce=nonce, draft_id=draft['id'], chat_id=chat_id, thread_id=thread_id,
                                    anonymous=False, resend=again, deadline=monotonic() + 180)
         await send_code(message, draft)
-        await message.answer(say(user, 'check', title=title) + '\n\n' + quiz_text(draft, user),
-                             link_preview_options={'is_disabled': True})
+        await send_long(message, say(user, 'check', title=title) + '\n\n' + quiz_text(draft, user))
         note = mode_line(user, False)
         if again:
             note = say(user, 'resend_warn', title=title) + '\n\n' + note
@@ -622,8 +748,8 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         lines = [say(user, 'plan_head', title=label_of(user, entry['chat_id'], entry['thread_id']))
                  + '\n' + say(user, 'plan_spread', n=len(times), k=len(slots), days=days)]
         lines += [f'{i}. {display_time(t, zone)}\n{quiz_text(d, user, inline_code=True)}' for i, (d, t) in enumerate(zip(entry['drafts'], times), 1)]
-        for i in range(0, len(lines), 3):
-            await message.answer('\n\n'.join(lines[i:i + 3]), link_preview_options={'is_disabled': True})
+        # Up to 10 quizzes with code can pass Telegram's 4096 limit: pack them into safe messages.
+        await send_long(message, '\n\n'.join(lines))
         note = mode_line(user, entry['anonymous'])
         if repeat:
             note = say(user, 'plan_repeat', n=repeat) + '\n\n' + note
@@ -644,7 +770,8 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         except Exception:  # never leave the user hanging
             if author.get(user) is entry:
                 entry['stage'] = 'idea'
-                await message.answer(say(user, 'unexpected'))
+                await message.answer(say(user, 'unexpected'), reply_markup=keyboard(
+                    [(say(user, 'new'), 'new'), (say(user, 'stop'), 'stop')]))
             return
         if author.get(user) is entry:
             turns = history(user)
@@ -682,24 +809,73 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
     @private.message(Command('cancel'))
     async def cancel(message):
         user = message.from_user.id
-        if user in owner_ids:
-            reset(user)
-            await message.answer(say(user, 'stopped'))
-            await menu(message, user)
+        reset(user)
+        await menu(message, user, say(user, 'stopped') if user in owner_ids else '')
+
+    @private.message(Command('menu', 'help'))
+    async def menu_cmd(message):
+        user = message.from_user.id
+        reset(user)
+        await menu(message, user)
+
+    def typed_code(message):
+        """Code the owner marked as code/pre in Telegram arrives as entities: take it exactly from there."""
+        raw = message.text or ''
+        blocks = [e for e in message.entities or () if e.type == 'pre' or (e.type == 'code' and '\n' in e.extract_from(raw))]
+        if not blocks:
+            return None
+        units = raw.encode('utf-16-le')
+        code, rest, at = [], [], 0
+        for e in sorted(blocks, key=lambda e: e.offset):
+            rest.append(units[at * 2:e.offset * 2].decode('utf-16-le'))
+            code.append(e.extract_from(raw))
+            at = e.offset + e.length
+        rest.append(units[at * 2:].decode('utf-16-le'))
+        return '\n'.join(x.strip() for x in rest if x.strip()), '\n'.join(code)
+
+    def input_problem(user, stage, text, code=''):
+        """Plain-words reason a typed step was refused, instead of silently asking again."""
+        if re.search(r'[\x00-\x08\x0b-\x1f\x7f-\x9f]', text + code):
+            return say(user, 'err_hidden')
+        if stage == 'question':
+            if text_units(text) > LIMITS['question']:
+                return say(user, 'err_question_long', n=text_units(text))
+            if text_units(code) > LIMITS['code']:
+                return say(user, 'err_code_long', n=text_units(code))
+        elif stage == 'options':
+            options = split_options(text)
+            if len(options) != 3:
+                return say(user, 'err_options_count', n=len(options))
+            for i, option in enumerate(options, 1):
+                if text_units(option) > LIMITS['option']:
+                    return say(user, 'err_option_long', i=i, n=text_units(option))
+            return say(user, 'err_options_same')
+        elif stage == 'explanation':
+            return say(user, 'err_explanation', n=text_units(text), lines=text.count('\n'))
+        return None
+
+    LETTERS = {'a': 0, 'b': 1, 'c': 2, '1': 0, '2': 1, '3': 2, 'أ': 0, 'ا': 0, 'ب': 1, 'ج': 2}
 
     @private.message(F.text)
     async def input_text(message):
         user = message.from_user.id
-        if user not in owner_ids or user not in author or message.text.startswith('/'):
+        text = message.text.strip()
+        if user not in owner_ids:
+            await menu(message, user)  # students: the menu instead of silence
+            return
+        if text.startswith('/') or user not in author:
+            # Unknown command, or text with no step waiting for it: show the menu rather than nothing.
+            reset(user)
+            await menu(message, user, say(user, 'menu_hint'))
             return
         entry = author[user]
-        text = message.text.strip()
         stage = entry['stage']
         if stage == 'idea':
             try:
                 text = clean_text(text, 600)
             except ValueError:
-                await message.answer(say(user, 'idea_input_gemini' if ai.provider == 'gemini' else 'idea_input'), reply_markup=stop_key(user))
+                note = say(user, 'err_idea_long', n=text_units(text)) if text_units(text) > 600 else say(user, 'err_hidden')
+                await message.answer(note, reply_markup=stop_key(user))
                 return
             entry['stage'] = 'generating'
             await message.answer(say(user, 'idea_wait_gemini' if ai.provider == 'gemini' else 'idea_wait'))
@@ -708,31 +884,59 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
             try:
                 text = clean_text(text, 300, 2)
             except ValueError:
-                await message.answer(say(user, 'time_unclear'))
+                await message.answer(say(user, 'time_unclear'), reply_markup=keyboard(
+                    [(say(user, 'use_buttons'), f'db:{entry["flow"]}')], [(say(user, 'stop'), 'stop')]))
                 return
             entry['stage'] = 'timing'
             await message.answer(say(user, 'ai_time_wait'))
             spawn(run_time(message, user, entry, text))
+        elif stage in ('generating', 'timing'):
+            await message.answer(say(user, 'still_working'))
         elif stage in ('when', 'times'):
             parts = text.split()
             if not 2 <= len(parts) <= 5:
                 await message.answer(say(user, 'plan_error'), reply_markup=stop_key(user))
                 return
             await show_plan(message, user, entry, parts[0], parts[1:])
+        elif stage == 'correct':
+            chosen = LETTERS.get(text.strip(' )().:-').lower()) if len(text) <= 3 else None
+            if chosen is None:
+                await prompt_step(message, user, entry)
+                return
+            entry.update(correct=chosen, stage='explanation')
+            await prompt_step(message, user, entry)
         elif stage in ('question', 'options', 'explanation'):
+            problem = None
             try:
                 if stage == 'question':
-                    question, code = split_code(text)
-                    entry.update(question=clean_text(question or say(user, 'code_question'), 300),
+                    marked = typed_code(message)
+                    question, code = marked if marked is not None else split_code(text)
+                    problem = input_problem(user, stage, question, code)
+                    entry.update(question=clean_text(question or say(user, 'code_question'), LIMITS['question']),
                                  code=clean_code(code), stage='options')
                 elif stage == 'options':
-                    entry.update(options=clean_options(text.splitlines()), stage='correct')
+                    problem = input_problem(user, stage, text)
+                    entry.update(options=clean_options(split_options(text)), stage='correct')
                 else:
-                    await finish(message, user, clean_text(text, 200, 2))
+                    problem = input_problem(user, stage, text)
+                    await finish(message, user, clean_text(text, LIMITS['explanation'], 2))
                     return
             except ValueError:
-                pass
+                await message.answer(problem or say(user, 'need_text'))
             await prompt_step(message, user, entry)
+        else:  # waiting on a button: group, topic, or plan review
+            await message.answer(say(user, 'use_buttons_hint'), reply_markup=stop_key(user))
+
+    @private.message()
+    async def other_message(message):
+        """Photos, stickers, voice…: say what is expected instead of staying silent."""
+        user = message.from_user.id
+        entry = author.get(user)
+        if user in owner_ids and entry and entry.get('stage') in ('question', 'options', 'explanation', 'idea', 'ai_time'):
+            await message.answer(say(user, 'need_text'), reply_markup=stop_key(user))
+            return
+        reset(user)
+        await menu(message, user, say(user, 'menu_hint') if user in owner_ids else '')
 
     def flow_entry(user, flow, *stages):
         entry = author.get(user)
@@ -812,8 +1016,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
                 await prompt_step(message, user, entry)
         elif data == 'stop':
             await cb.answer()
-            await message.answer(say(user, 'stopped'))
-            await menu(message, user)
+            await menu(message, user, say(user, 'stopped'))
         elif data == 'draft':
             await cb.answer()
             await preview(message, user)
@@ -832,7 +1035,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         elif data == 'batch':
             await cb.answer()
             if zone is None:
-                await message.answer(say(user, 'zone_error'))
+                await menu(message, user, say(user, 'zone_error'))
                 return
             await show_batch(message, user)
         elif result := re.fullmatch(r'add:([0-9a-f]{16})', data):
@@ -1005,8 +1208,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
             await cb.answer()
             with suppress(TelegramBadRequest):
                 await message.edit_reply_markup(reply_markup=None)
-            await message.answer(say(user, 'plan_done', n=len(times)), reply_markup=keyboard(
-                [(say(user, 'queue'), 'queue:0'), (say(user, 'back'), 'menu')]))
+            await menu(message, user, say(user, 'plan_done', n=len(times)))
         elif result := re.fullmatch(r'queue:([0-9]{1,6})', data):
             await cb.answer()
             await show_queue(message, user, int(result.group(1)))
@@ -1063,8 +1265,11 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
                     return
                 confirmations.pop(user)
                 chat_id, thread_id = pending['chat_id'], pending['thread_id']
+                title = label_of(user, chat_id, thread_id)
                 if not group_ok(store, chat_id):
-                    await cb.answer(say(user, 'offline'), show_alert=True)
+                    await cb.answer()
+                    reset(user)
+                    await menu(message, user, say(user, 'offline'))
                     return
                 if not pending['resend'] and state_conflict(user, entry, chat_id, thread_id):
                     # It got sent or scheduled meanwhile: ask again with the resend warning.
@@ -1079,23 +1284,33 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
                 before = (entry['posts'].get(key), history_.get(key))
                 entry['posts'][key] = history_[key] = 'pending'
                 store.save()
-                title = label_of(user, chat_id, thread_id)
+                top = ()
                 try:
                     posted = await post_quiz(bot, entry, chat_id, thread_id, pending['anonymous'], timeout=20)
-                except (TelegramBadRequest, TelegramForbiddenError):
+                except REFUSED as exc:
                     for record, old in zip((entry['posts'], history_), before):
                         if old is None:
                             record.pop(key, None)
                         else:
                             record[key] = old
+                    reason = send_error(exc)
+                    forget_target(store, chat_id, thread_id, reason)
                     store.save()
-                    await message.answer(say(user, 'rejected'))
+                    note = say(user, 'rejected', title=title) + '\n' + reason_line(user, reason)
                 except (TelegramAPIError, TimeoutError, OSError):
-                    await message.answer(say(user, 'uncertain'))
+                    note = say(user, 'uncertain', title=title)
                 else:
+                    if posted.chat.id != chat_id:  # the group became a supergroup on the way
+                        migrate(store, chat_id, posted.chat.id)
+                        key = post_key(posted.chat.id, thread_id)
                     entry['posts'][key] = history_[key] = posted.message_id
                     store.save()
-                    await message.answer(say(user, 'sent', title=title))
+                    note = say(user, 'sent', title=title)
+                    link = post_link(posted.chat.id, posted.message_id, thread_id)
+                    top = ((say(user, 'see_post'), link),) if link else ()
+            # Every send ends on the menu with a clear result line, so the next step is one tap away.
+            reset(user)
+            await menu(message, user, note, top)
         else:
             await cb.answer(say(user, 'old'), show_alert=True)
 
@@ -1113,12 +1328,14 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         if chat_id is not None:
             reset(chat_id)
             with suppress(TelegramAPIError, OSError):
-                await bot.send_message(chat_id, say(chat_id, 'unexpected'))
+                await tell(bot, chat_id, say(chat_id, 'unexpected'))
         return True
 
     dp.include_router(groups_router)
     dp.include_router(private)
     dp['background'] = background
+    dp['report'] = report
+    dp['startup_report'] = startup_report
     return dp
 
 
@@ -1165,13 +1382,15 @@ async def run(env):
                 lock = asyncio.Lock()
                 seed_groups(env, store)
                 await refresh_groups(bot, store)
-                restore(store, time())
+                changed = restore(store, time())
+                dp = build_dispatcher(owners, store, ai, zone, lock, bot_username=me.username or 'your_bot')
+                await dp['startup_report'](bot, changed)
 
                 async def run_queue():
                     while True:
-                        await send_due(bot, store, lock, owners=owners)
+                        await send_due(bot, store, lock, owners=owners,
+                                       report=lambda item: dp['report'](bot, item))
                         await asyncio.sleep(1)
-                dp = build_dispatcher(owners, store, ai, zone, lock, bot_username=me.username or 'your_bot')
                 print(f'@{me.username} is running. Press Ctrl+C to stop.', flush=True)
                 worker = asyncio.create_task(run_queue())
                 # handle_as_tasks stays False (ordered, simple state); slow AI calls run as background tasks instead.

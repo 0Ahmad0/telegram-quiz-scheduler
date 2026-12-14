@@ -187,6 +187,8 @@ Older versions used `TEST_GROUP_ID`, `COURSE_GROUP_ID` (with `ALLOW_COURSE_PUBLI
 |---|---|---|
 | Private chat | `/start` | Opens the main menu. Non-owners only see the language and developer buttons. |
 | Private chat | `/cancel` | Stops the current step. |
+| Private chat | `/menu` or `/help` | Opens the main menu with the help text. Any other text with no step waiting also brings the menu back. |
+| Group | `/start@your_bot` or `/menu@your_bot` | Opens the menu in the owner's private chat; nothing is posted in the group. |
 | Group | `/register@your_bot` | Adds a group the bot was already in before this version. Send it from an owner account. |
 | Forum topic | `/here@your_bot [name]` | Adds an existing topic to the list. Send it inside the topic. New topics are picked up on their own. |
 
@@ -228,6 +230,9 @@ Drafting runs on your machine against Ollama's local address. No API key and no 
    - send a line such as `2030-05-10 08:30 17:00`.
 4. Quizzes spread in order over the times: 5 quizzes at 08:30 and 17:00 means 2 on day one, 2 on day two, 1 on day three.
 5. Review every quiz, time and group, then **Save these times**. Cancel any single time from **What is scheduled**.
+6. When each scheduled quiz is posted (or refused, missed or blocked), the bot tells you in private, with the reason in plain words and the menu under it. After a restart it sends one summary of times missed while it was off.
+
+Every send, now or scheduled, ends on the main menu with a one-line result. If Telegram refuses a poll the result says why: the topic was deleted or closed, the bot was removed, the group does not allow polls, or the text is too long. A deleted topic or a group that removed the bot is taken off the list, and a code message is deleted again if its poll could not be posted.
 
 > [!IMPORTANT]
 > The computer must be awake, online and running the bot when a quiz is due. A time that passed while the bot was off, or a send more than 30 seconds late, is marked **Missed** and is not posted automatically; you can put it back on the list and pick a new time. An **Unconfirmed** send is never retried, so check the group yourself first.
@@ -267,6 +272,7 @@ telegram-quiz-scheduler/
 - **👥 أي غروب:** ضيف البوت لأي غروب من حسابك وبيطلع بالقائمة لحاله، ومع دعم المواضيع (Topics).
 - **🗓 جدولة:** لحد ١٠ أسئلة، من موعد لأربع مواعيد باليوم، بالأزرار أو بسطر أو بكلامك لـ Gemini.
 - **💻 الكود مرتّب:** أسئلة البرمجة بأي لغة، الكود بينبعت برسالة لحاله بصندوق كود، والتصويت تحته.
+- **📋 القائمة بترجع لحالها:** بعد كل إرسال لغروب أو موضوع، أو كويز مجدول نزل، بيوصلك سطر بالنتيجة (ومع السبب إذا تيليغرام رفض) والقائمة تحته. وإذا ابعتت `/start@البوت` بالغروب بتفتحلك القائمة بالخاص.
 - **🛡 أمان:** بس المالكين بـ `ADMIN_IDS` بيجهّزوا وبينشروا. التصويت ظاهر افتراضياً مع تنبيه وزر «خليه مجهول».
 
 ### التشغيل بسرعة
