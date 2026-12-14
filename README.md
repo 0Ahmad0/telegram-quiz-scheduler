@@ -61,7 +61,7 @@ Queue up to **10** quizzes, pick a start day and 1 to 4 times a day, and they po
 <td valign="top">
 
 ### 💻 Code-friendly
-If a question includes code, the bot sends it first as a formatted code block, then the poll as a reply, so the poll question stays short.
+If a question includes code in any language, the bot sends it first as a formatted code block, then the poll as a reply, so the poll question stays short.
 
 </td>
 <td valign="top">
@@ -73,7 +73,7 @@ Only owners in `ADMIN_IDS` can draft or post. Polls are visible by default with 
 </tr>
 </table>
 
-> **Works for any subject.** Manual quizzes can be about anything: languages, math, science, religion, programming. The AI drafting prompt in `quiz_ai.py` is currently tuned for programming (C++) questions, so for other subjects write the quiz yourself or adjust that prompt.
+> **Works for any subject.** Languages, math, science, history, religion or programming: write the quiz yourself, or describe the subject and level and let the AI draft it. Code questions in any programming language get their own code block.
 
 ## 🔄 How it works
 
@@ -172,7 +172,7 @@ All settings live in the local `.env` file. Restart the bot after changing it.
 | `GEMINI_FAST_MODEL` | | `gemini-3.5-flash-lite` | Model used to read typed times. |
 | `GEMINI_THINKING` | | `low` | `minimal`, `low`, `medium`, `high` or `default`. Higher is slower but more careful. |
 | `GEMINI_PROXY` | | | Optional `http(s)://` proxy for Gemini requests. |
-| `COURSE_CONTEXT` | | | Short note about your audience (up to 500 characters) added to the AI prompt, e.g. "beginners, we just covered pointers". |
+| `COURSE_CONTEXT` | | | Short note about your audience or subject (up to 500 characters) added to the AI prompt, e.g. "first-year students, biology chapter 3". |
 
 <details>
 <summary>Upgrading from the old fixed-group setup</summary>
@@ -247,7 +247,7 @@ telegram-quiz-scheduler/
 ├── quiz_schedule.py   # Scheduling queue and poll posting
 ├── setup_ids.py       # One-time owner ID setup
 ├── tests/             # Offline test suite
-├── assets/            # Bot avatar
+├── assets/            # Bot avatar (general, plus a C++ variant)
 ├── .env.example       # Settings template
 └── requirements.txt
 ```
@@ -263,10 +263,10 @@ telegram-quiz-scheduler/
 ### شو بيعمل
 
 - **✍️ سؤال بإيدك:** سؤال وتلات خيارات والجواب الصح وشرح اختياري، وبتراجعه وبتعدّله قبل النشر.
-- **✨ سؤال من فكرة:** بتكتب فكرة وGemini أو Ollama بيجهّز مسودّة، وبيتذكّر آخر ٦ أسئلة. (تعليمات التوليد حالياً مضبوطة على أسئلة البرمجة وC++، فلباقي المواد اكتب السؤال بإيدك أو عدّل التعليمات بـ `quiz_ai.py`.)
+- **✨ سؤال من فكرة:** بتكتب فكرة بأي مادة ومستوى، وGemini أو Ollama بيجهّز مسودّة بتراجعها، وبيتذكّر آخر ٦ أسئلة.
 - **👥 أي غروب:** ضيف البوت لأي غروب من حسابك وبيطلع بالقائمة لحاله، ومع دعم المواضيع (Topics).
 - **🗓 جدولة:** لحد ١٠ أسئلة، من موعد لأربع مواعيد باليوم، بالأزرار أو بسطر أو بكلامك لـ Gemini.
-- **💻 الكود مرتّب:** الكود بينبعت برسالة لحاله بصندوق كود، والتصويت تحته.
+- **💻 الكود مرتّب:** أسئلة البرمجة بأي لغة، الكود بينبعت برسالة لحاله بصندوق كود، والتصويت تحته.
 - **🛡 أمان:** بس المالكين بـ `ADMIN_IDS` بيجهّزوا وبينشروا. التصويت ظاهر افتراضياً مع تنبيه وزر «خليه مجهول».
 
 ### التشغيل بسرعة

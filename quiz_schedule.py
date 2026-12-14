@@ -83,9 +83,13 @@ def wire_poll(draft, chat_id, thread_id=None, anonymous=False, reply_to=None):
     return poll
 
 
-def code_html(code, language='cpp'):
-    """A poll question cannot show code formatting, so code goes in its own <pre> message."""
-    return f'<pre><code class="language-{language}">{html.escape(code, quote=False)}</code></pre>'
+def code_html(code, language=''):
+    """A poll question cannot show code formatting, so code goes in its own <pre> message.
+    No language by default, since quizzes can be about any programming language."""
+    body = html.escape(code, quote=False)
+    if language:
+        return f'<pre><code class="language-{language}">{body}</code></pre>'
+    return f'<pre>{body}</pre>'
 
 
 async def post_quiz(bot, draft, chat_id, thread_id=None, anonymous=False, timeout=20):
