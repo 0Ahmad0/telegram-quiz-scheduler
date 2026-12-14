@@ -5,10 +5,10 @@
 كويزات قصيرة بأي مادة | ahmadalhariri.dev
 
 الوصف بالعربي / Arabic Description
-اختبر فهمك بتصويتات كويز قصيرة بأي مادة، بيجهّزها صاحب البوت وبينشرها بالغروب. واجهة عربي وإنجليزي. المطوّر: أحمد الحريري، ahmadalhariri.dev
+اختبر فهمك بتصويتات كويز قصيرة بأي مادة، بيجهّزها صاحب البوت وبينشرها بالغروب. واجهة عربي وإنجليزي. المطوّر: أحمد الحريري، مهندس برمجيات وخبير Flutter · ahmadalhariri.dev
 
 English About
 Short quizzes on any subject | ahmadalhariri.dev
 
 English Description
-Test what you know with short quiz polls on any subject, prepared and posted by the bot owner. Arabic and English menus. Developer: Ahmad Alhariri, ahmadalhariri.dev
+Test what you know with short quiz polls on any subject, prepared and posted by the bot owner. Arabic and English menus. Developer: Ahmad Alhariri, Software Engineer & Flutter Expert · ahmadalhariri.dev
