@@ -1,0 +1,22 @@
+test_batch_four_slots_confirmation_permissions_and_cancel (test_bot.Flow) ... ok
+test_daily_calculation_shows_zone_and_rejects_ambiguous_dst (test_bot.Flow) ... ok
+test_draft_restart_explicit_confirm_and_wire (test_bot.Flow) ... ok
+test_gemini_error_kinds_keep_saved_draft (test_bot.Flow) ... ok
+test_gemini_http_transport_status_mapping_and_bounds (test_bot.Flow) ... ok
+test_gemini_real_handler_payload_review_and_no_secret_leak (test_bot.Flow) ... ok
+test_generated_real_handler_review_edit_and_confirm (test_bot.Flow) ... ok
+test_generation_failure_and_bad_json_leave_saved_draft (test_bot.Flow) ... ok
+test_local_http_transport_is_bounded_no_redirect_or_proxy (test_bot.Flow) ... ok
+test_no_unauthorized_drafts_previews_or_polls (test_bot.Flow) ... ok
+test_os_lock_prevents_two_pollers_sharing_state (test_bot.Flow) ... ok
+test_permanent_rejection_can_retry_but_unknown_not_resent (test_bot.Flow) ... ok
+test_provider_selection_rules (test_bot.Flow) ... ok
+test_restart_marks_due_missed_and_interrupted_uncertain (test_bot.Flow) ... ok
+test_setup_id_matching (test_bot.Flow) ... ok
+test_skip_and_enabled_course_require_fresh_confirmation (test_bot.Flow) ... ok
+test_target_rules (test_bot.Flow) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.817s
+
+OK

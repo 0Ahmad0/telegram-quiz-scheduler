@@ -1,0 +1,14 @@
+الاسم / Name
+اختبارات دورة C++
+
+النبذة بالعربي / Arabic About
+كويزات قصيرة لدورة C++ | ahmadalhariri.dev
+
+الوصف بالعربي / Arabic Description
+اختبر فهمك لدورة C++ بتصويتات قصيرة ومجهولة يجهّزها صاحب الدورة. واجهة عربي وإنجليزي. المطوّر: أحمد الحريري، ahmadalhariri.dev
+
+English About
+Quick C++ course quizzes | ahmadalhariri.dev
+
+English Description
+Test your C++ knowledge with short, anonymous quizzes written by the course owner. Arabic and English menus. Developer: Ahmad Alhariri, ahmadalhariri.dev
