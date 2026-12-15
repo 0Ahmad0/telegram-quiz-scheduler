@@ -1,0 +1,2273 @@
+[
+ {
+  "id": "algorithms-001",
+  "level": "easy",
+  "question": "What is the time complexity of linear search in an unsorted array of n elements (worst case)?",
+  "options": [
+   "O(log n)",
+   "O(1)",
+   "O(n log n)",
+   "O(n)"
+  ],
+  "correct": 3,
+  "explanation": "In the worst case every element is checked once."
+ },
+ {
+  "id": "algorithms-002",
+  "level": "easy",
+  "question": "Binary search requires the array to be:",
+  "options": [
+   "Of even length",
+   "Without duplicates",
+   "Sorted",
+   "Stored in a linked list"
+  ],
+  "correct": 2,
+  "explanation": "Binary search halves a sorted range at each step."
+ },
+ {
+  "id": "algorithms-003",
+  "level": "easy",
+  "question": "Which data structure follows Last In, First Out (LIFO)?",
+  "options": [
+   "Queue",
+   "Stack",
+   "Heap",
+   "Linked list"
+  ],
+  "correct": 1,
+  "explanation": "The last element pushed onto a stack is the first one popped."
+ },
+ {
+  "id": "algorithms-004",
+  "level": "easy",
+  "question": "Which data structure follows First In, First Out (FIFO)?",
+  "options": [
+   "Queue",
+   "Stack",
+   "Binary search tree",
+   "Hash table"
+  ],
+  "correct": 0,
+  "explanation": "A queue removes elements in the order they were added."
+ },
+ {
+  "id": "algorithms-005",
+  "level": "easy",
+  "question": "What is the time complexity of accessing arr[i] in an array?",
+  "options": [
+   "O(n)",
+   "O(log n)",
+   "O(1)",
+   "O(i)"
+  ],
+  "correct": 2,
+  "explanation": "The address is computed directly from the index."
+ },
+ {
+  "id": "algorithms-006",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "9",
+   "4",
+   "2",
+   "7",
+   "10",
+   "11"
+  ],
+  "correct": 0,
+  "explanation": "The loop keeps the largest value seen so far.",
+  "code": "def f(a):\n    best = a[0]\n    for x in a:\n        if x > best:\n            best = x\n    return best\nprint(f([4, 9, 2, 7]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-007",
+  "level": "easy",
+  "question": "The logical expression NOT (A AND B) is equivalent to:",
+  "options": [
+   "(NOT A) OR (NOT B)",
+   "(NOT A) AND (NOT B)",
+   "A OR B",
+   "NOT A AND B"
+  ],
+  "correct": 0,
+  "explanation": "This is De Morgan's law."
+ },
+ {
+  "id": "algorithms-008",
+  "level": "easy",
+  "question": "If A is true and B is false, what is A XOR B?",
+  "options": [
+   "false",
+   "true",
+   "undefined",
+   "same as A AND B"
+  ],
+  "correct": 1,
+  "explanation": "XOR is true when exactly one of the operands is true."
+ },
+ {
+  "id": "algorithms-009",
+  "level": "easy",
+  "question": "How many comparisons does binary search need at most on a sorted array of 16 elements?",
+  "options": [
+   "4",
+   "8",
+   "16",
+   "5"
+  ],
+  "correct": 3,
+  "explanation": "The range shrinks 16 -> 8 -> 4 -> 2 -> 1, so at most floor(log2 16) + 1 = 5 checks."
+ },
+ {
+  "id": "algorithms-010",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "10",
+   "21",
+   "5",
+   "15",
+   "14",
+   "16"
+  ],
+  "correct": 3,
+  "explanation": "1 + 2 + 3 + 4 + 5 = 15.",
+  "code": "s = 0\nfor i in range(1, 6):\n    s += i\nprint(s)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-011",
+  "level": "easy",
+  "question": "Which sorting algorithm repeatedly swaps adjacent elements that are out of order?",
+  "options": [
+   "Merge sort",
+   "Quick sort",
+   "Heap sort",
+   "Bubble sort"
+  ],
+  "correct": 3,
+  "explanation": "Bubble sort moves the largest remaining value to the end on each pass."
+ },
+ {
+  "id": "algorithms-012",
+  "level": "easy",
+  "question": "What is the decimal value of the binary number 1011?",
+  "options": [
+   "11",
+   "13",
+   "9",
+   "10"
+  ],
+  "correct": 0,
+  "explanation": "8 + 0 + 2 + 1 = 11."
+ },
+ {
+  "id": "algorithms-013",
+  "level": "easy",
+  "question": "What is the time complexity of this loop?",
+  "options": [
+   "O(n)",
+   "O(2n)",
+   "O(n^2)",
+   "O(n log n)"
+  ],
+  "correct": 2,
+  "explanation": "The inner body runs n times for each of the n outer iterations.",
+  "code": "for i in range(n):\n    for j in range(n):\n        total += 1",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-014",
+  "level": "easy",
+  "question": "In a recursive function, what stops the recursion?",
+  "options": [
+   "The return type",
+   "The base case",
+   "The loop counter",
+   "The call stack size"
+  ],
+  "correct": 1,
+  "explanation": "Without a reachable base case, the function calls itself forever (until the stack overflows)."
+ },
+ {
+  "id": "algorithms-015",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "algo",
+   "olga",
+   "gola",
+   "ogla",
+   "ogal"
+  ],
+  "correct": 3,
+  "explanation": "Slicing with step -1 reverses the string.",
+  "code": "def rev(s):\n    return s[::-1]\nprint(rev(\"algo\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-016",
+  "level": "easy",
+  "question": "Which value is the median of [7, 1, 5, 3, 9]?",
+  "options": [
+   "3",
+   "5",
+   "7",
+   "6"
+  ],
+  "correct": 1,
+  "explanation": "Sorted: 1 3 5 7 9; the middle value is 5."
+ },
+ {
+  "id": "algorithms-017",
+  "level": "easy",
+  "question": "Which of the following is an example of a linear data structure?",
+  "options": [
+   "Binary tree",
+   "Graph",
+   "Trie",
+   "Linked list"
+  ],
+  "correct": 3,
+  "explanation": "Elements of a linked list form a single sequence."
+ },
+ {
+  "id": "algorithms-018",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "6",
+   "5",
+   "12",
+   "7",
+   "8"
+  ],
+  "correct": 1,
+  "explanation": "The divisors of 12 are 1, 2, 3, 4, 6, 12.",
+  "code": "n = 12\ncount = 0\nfor d in range(1, n + 1):\n    if n % d == 0:\n        count += 1\nprint(count)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-019",
+  "level": "easy",
+  "question": "All cats are animals. Some animals are black. Which conclusion is certain?",
+  "options": [
+   "None of the listed conclusions is certain",
+   "Some cats are black",
+   "All black things are cats",
+   "No cats are black"
+  ],
+  "correct": 0,
+  "explanation": "The black animals might or might not include any cats."
+ },
+ {
+  "id": "algorithms-020",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "10",
+   "16",
+   "64",
+   "31",
+   "34",
+   "32"
+  ],
+  "correct": 5,
+  "explanation": "Doubling 1 five times gives 2^5 = 32.",
+  "code": "x = 1\nfor _ in range(5):\n    x *= 2\nprint(x)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-021",
+  "level": "medium",
+  "question": "What is the worst-case time complexity of quicksort?",
+  "options": [
+   "O(n log n)",
+   "O(n)",
+   "O(n^2)",
+   "O(log n)"
+  ],
+  "correct": 2,
+  "explanation": "Bad pivots (for example, always the smallest element) give n levels of partitioning."
+ },
+ {
+  "id": "algorithms-022",
+  "level": "medium",
+  "question": "Which sorting algorithm is guaranteed O(n log n) in the worst case and is stable?",
+  "options": [
+   "Quick sort",
+   "Merge sort",
+   "Heap sort",
+   "Selection sort",
+   "Shell sort"
+  ],
+  "correct": 1,
+  "explanation": "Merge sort is stable and always O(n log n); heap sort is O(n log n) but not stable."
+ },
+ {
+  "id": "algorithms-023",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "(5, 3)",
+   "(4, 2)",
+   "(6, 2)",
+   "(5, 1)",
+   "(5, 2)"
+  ],
+  "correct": 4,
+  "explanation": "First mid is index 3 (7 < 11), then index 5 holds 11.",
+  "code": "def bs(a, t):\n    lo, hi = 0, len(a) - 1\n    steps = 0\n    while lo <= hi:\n        steps += 1\n        mid = (lo + hi) // 2\n        if a[mid] == t:\n            return mid, steps\n        if a[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1, steps\nprint(bs([1, 3, 5, 7, 9, 11, 13], 11))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-024",
+  "level": "medium",
+  "question": "What is the average time complexity of search in a hash table with a good hash function?",
+  "options": [
+   "O(log n)",
+   "O(1)",
+   "O(n)",
+   "O(n log n)"
+  ],
+  "correct": 1,
+  "explanation": "Keys spread evenly across buckets, so each bucket stays short on average."
+ },
+ {
+  "id": "algorithms-025",
+  "level": "medium",
+  "question": "Which traversal of a binary search tree prints the keys in sorted order?",
+  "options": [
+   "Pre-order",
+   "Post-order",
+   "Level-order",
+   "In-order"
+  ],
+  "correct": 3,
+  "explanation": "In-order visits left subtree, node, then right subtree."
+ },
+ {
+  "id": "algorithms-026",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 4, 3]",
+   "[1, 3, 2, 4]",
+   "[1, 4, 2, 3]",
+   "[1, 3, 3, 4]",
+   "[1, 2, 3, 4]",
+   "[1, 2, 4, 4]"
+  ],
+  "correct": 4,
+  "explanation": "Breadth-first search visits nodes level by level.",
+  "code": "from collections import deque\ng = {1: [2, 3], 2: [4], 3: [4], 4: []}\nseen, order, q = {1}, [], deque([1])\nwhile q:\n    u = q.popleft()\n    order.append(u)\n    for v in g[u]:\n        if v not in seen:\n            seen.add(v)\n            q.append(v)\nprint(order)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-027",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 4, 3]",
+   "[1, 2, 3, 4]",
+   "[1, 3, 4, 2]",
+   "[1, 4, 2, 3]",
+   "[1, 3, 4, 3]"
+  ],
+  "correct": 0,
+  "explanation": "Depth-first search goes as deep as possible (1 -> 2 -> 4) before backtracking to 3.",
+  "code": "g = {1: [2, 3], 2: [4], 3: [4], 4: []}\norder = []\ndef dfs(u, seen=set()):\n    seen.add(u)\n    order.append(u)\n    for v in g[u]:\n        if v not in seen:\n            dfs(v)\ndfs(1)\nprint(order)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-028",
+  "level": "medium",
+  "question": "What is the time complexity of this code?",
+  "options": [
+   "O(log n)",
+   "O(n)",
+   "O(sqrt n)",
+   "O(n / 2)"
+  ],
+  "correct": 0,
+  "explanation": "i doubles each step, so the loop runs about log2(n) times.",
+  "code": "i = 1\nwhile i < n:\n    i *= 2",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-029",
+  "level": "medium",
+  "question": "A full binary tree of height 3 (root at height 0) has how many nodes?",
+  "options": [
+   "8",
+   "7",
+   "15",
+   "16"
+  ],
+  "correct": 2,
+  "explanation": "A perfect binary tree of height h has 2^(h+1) - 1 nodes: 2^4 - 1 = 15."
+ },
+ {
+  "id": "algorithms-030",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "12 3024",
+   "6 504",
+   "12 252",
+   "4 756",
+   "11 252"
+  ],
+  "correct": 2,
+  "explanation": "Euclid's algorithm gives gcd 12; lcm = a * b / gcd = 252.",
+  "code": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\nprint(gcd(84, 36), 84 * 36 // gcd(84, 36))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-031",
+  "level": "medium",
+  "question": "Which data structure is best for checking balanced parentheses?",
+  "options": [
+   "Queue",
+   "Stack",
+   "Hash set",
+   "Priority queue"
+  ],
+  "correct": 1,
+  "explanation": "Each closing bracket must match the most recent unmatched opening bracket."
+ },
+ {
+  "id": "algorithms-032",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 4, 1, 5]",
+   "[1, 2, 4, 5]",
+   "[2, 5, 4, 1]",
+   "[2, 4, 5, 1]",
+   "[2, 3, 1, 5]"
+  ],
+  "correct": 0,
+  "explanation": "After the first pass of bubble sort, the largest value (5) has moved to the end.",
+  "code": "a = [5, 2, 4, 1]\nfor i in range(len(a)):\n    for j in range(len(a) - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n    if i == 0:\n        print(a)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-033",
+  "level": "medium",
+  "question": "Which statement about a min-heap is true?",
+  "options": [
+   "It is always a sorted array",
+   "The largest element is at the root",
+   "Left children are always smaller than right children",
+   "Every parent is less than or equal to its children"
+  ],
+  "correct": 3,
+  "explanation": "The heap property only relates parents and children, not siblings."
+ },
+ {
+  "id": "algorithms-034",
+  "level": "medium",
+  "question": "What is the time complexity of inserting into a binary heap of n elements?",
+  "options": [
+   "O(log n)",
+   "O(1)",
+   "O(n)",
+   "O(n log n)"
+  ],
+  "correct": 0,
+  "explanation": "The new element bubbles up at most the height of the tree."
+ },
+ {
+  "id": "algorithms-035",
+  "level": "medium",
+  "question": "Proposition: \"If it rains, the ground is wet.\" Which statement is logically equivalent?",
+  "options": [
+   "If the ground is wet, it rained",
+   "If it does not rain, the ground is not wet",
+   "If the ground is not wet, it did not rain",
+   "It rains only if the ground is dry"
+  ],
+  "correct": 2,
+  "explanation": "A statement is equivalent to its contrapositive, not to its converse or inverse."
+ },
+ {
+  "id": "algorithms-036",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "5",
+   "13",
+   "10",
+   "8",
+   "9"
+  ],
+  "correct": 3,
+  "explanation": "Ways to climb n stairs with steps of 1 or 2 follow Fibonacci: 1, 1, 2, 3, 5, 8.",
+  "code": "memo = {}\ndef ways(n):\n    if n <= 1:\n        return 1\n    if n not in memo:\n        memo[n] = ways(n - 1) + ways(n - 2)\n    return memo[n]\nprint(ways(5))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-037",
+  "level": "medium",
+  "question": "Which algorithm finds shortest paths from one source in a graph with non-negative edge weights?",
+  "options": [
+   "Kruskal's algorithm",
+   "Dijkstra's algorithm",
+   "Depth-first search",
+   "Topological sort",
+   "Prim's algorithm"
+  ],
+  "correct": 1,
+  "explanation": "Kruskal and Prim build minimum spanning trees; Dijkstra computes shortest distances."
+ },
+ {
+  "id": "algorithms-038",
+  "level": "medium",
+  "question": "How many edges does a tree with n nodes have?",
+  "options": [
+   "n",
+   "n + 1",
+   "2n",
+   "n - 1"
+  ],
+  "correct": 3,
+  "explanation": "A tree is connected and has no cycles, which needs exactly n - 1 edges."
+ },
+ {
+  "id": "algorithms-039",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[21, 23, 29, 31, 37]",
+   "[23, 29, 31, 33, 37]",
+   "[23, 29, 31, 37]",
+   "[23, 29, 37]",
+   "[23, 31, 29, 37]",
+   "[22, 29, 31, 37]"
+  ],
+  "correct": 2,
+  "explanation": "Checking divisors up to sqrt(n) is enough.",
+  "code": "def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\nprint([x for x in range(20, 40) if is_prime(x)])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-040",
+  "level": "medium",
+  "question": "What is the space complexity of merge sort on an array (typical implementation)?",
+  "options": [
+   "O(n)",
+   "O(1)",
+   "O(log n)",
+   "O(n^2)"
+  ],
+  "correct": 0,
+  "explanation": "Merging needs a temporary array of the same size."
+ },
+ {
+  "id": "algorithms-041",
+  "level": "medium",
+  "question": "Which operation is O(n) for a singly linked list but O(1) for an array?",
+  "options": [
+   "Inserting at the head",
+   "Accessing the k-th element",
+   "Removing the head",
+   "Traversing all elements"
+  ],
+  "correct": 1,
+  "explanation": "A linked list must walk k nodes; an array computes the address directly."
+ },
+ {
+  "id": "algorithms-042",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "1011 144",
+   "1101 441",
+   "1101 144",
+   "1110 124",
+   "1100 144"
+  ],
+  "correct": 2,
+  "explanation": "Repeated division collects remainders from the least significant digit.",
+  "code": "def to_base(n, b):\n    digits = \"\"\n    while n:\n        digits = str(n % b) + digits\n        n //= b\n    return digits\nprint(to_base(13, 2), to_base(100, 8))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-043",
+  "level": "medium",
+  "question": "Five people each shake hands once with every other person. How many handshakes are there?",
+  "options": [
+   "20",
+   "25",
+   "10",
+   "5"
+  ],
+  "correct": 2,
+  "explanation": "Each pair shakes once: C(5, 2) = 5 * 4 / 2 = 10."
+ },
+ {
+  "id": "algorithms-044",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "(0, 3)",
+   "(3, 1)",
+   "(1, 3)",
+   "(3, 4)",
+   "(1, 4)"
+  ],
+  "correct": 4,
+  "explanation": "When 2 arrives at index 4, its complement 8 was seen at index 1.",
+  "code": "def two_sum(a, t):\n    seen = {}\n    for i, x in enumerate(a):\n        if t - x in seen:\n            return seen[t - x], i\n        seen[x] = i\nprint(two_sum([3, 8, 11, 5, 2], 10))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-045",
+  "level": "medium",
+  "question": "Which is the correct order of growth from slowest to fastest?",
+  "options": [
+   "O(1) < O(n) < O(log n) < O(n log n) < O(n^2) < O(2^n)",
+   "O(log n) < O(1) < O(n) < O(n^2) < O(n log n) < O(2^n)",
+   "O(1) < O(log n) < O(n log n) < O(n) < O(n^2) < O(2^n)",
+   "O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n)"
+  ],
+  "correct": 3,
+  "explanation": "Logarithmic growth is slower than linear, and exponential is the fastest growing here."
+ },
+ {
+  "id": "algorithms-046",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "bad at ]",
+   "bad at [",
+   "bad at )",
+   "Nothing is printed",
+   "bad ) at"
+  ],
+  "correct": 2,
+  "explanation": "At the second \")\" the top of the stack is \"[\", which does not match.",
+  "code": "stack = []\nfor ch in \"(()[)]\":\n    if ch in \"([\":\n        stack.append(ch)\n    elif stack and {\")\": \"(\", \"]\": \"[\"}[ch] == stack[-1]:\n        stack.pop()\n    else:\n        print(\"bad at\", ch)\n        break",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-047",
+  "level": "medium",
+  "question": "Which problem-solving technique solves overlapping subproblems once and stores their results?",
+  "options": [
+   "Dynamic programming",
+   "Greedy algorithm",
+   "Divide and conquer without caching",
+   "Brute force"
+  ],
+  "correct": 0,
+  "explanation": "Storing subproblem answers (memoization or tabulation) avoids repeated work."
+ },
+ {
+  "id": "algorithms-048",
+  "level": "medium",
+  "question": "A greedy algorithm:",
+  "options": [
+   "Always finds the optimal solution",
+   "Tries every possible combination",
+   "Makes the locally best choice at each step",
+   "Must use recursion"
+  ],
+  "correct": 2,
+  "explanation": "Greedy choices are optimal only for problems with the right structure, such as some coin systems."
+ },
+ {
+  "id": "algorithms-049",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "correct": 1,
+  "explanation": "The ways are 5, 2+2+1, 2+1+1+1, 1+1+1+1+1.",
+  "code": "def count(coins, amount):\n    dp = [1] + [0] * amount\n    for c in coins:\n        for v in range(c, amount + 1):\n            dp[v] += dp[v - c]\n    return dp[amount]\nprint(count([1, 2, 5], 5))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-050",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 3, 4, 2]",
+   "[1, 2, 3, 4]",
+   "[3, 4, 1, 2]",
+   "[1, 2, 4, 3]",
+   "2, [1, 4, 3]",
+   "[1, 2, 4, 5]"
+  ],
+  "correct": 3,
+  "explanation": "Selection sort puts the smallest remaining item at position i on each pass: after two passes 1 and 2 are in place.",
+  "code": "def sel(a):\n    a = a[:]\n    for i in range(len(a)):\n        m = min(range(i, len(a)), key=a.__getitem__)\n        a[i], a[m] = a[m], a[i]\n        if i == 1:\n            return a\nprint(sel([4, 3, 1, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-051",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4 5",
+   "3 8",
+   "4 8",
+   "3 4",
+   "3 3"
+  ],
+  "correct": 3,
+  "explanation": "A->C->B costs 1+2 = 3, and then B->D adds 1, for 4.",
+  "code": "import heapq\ng = {\"A\": [(\"B\", 4), (\"C\", 1)], \"C\": [(\"B\", 2), (\"D\", 7)], \"B\": [(\"D\", 1)], \"D\": []}\ndist = {\"A\": 0}\npq = [(0, \"A\")]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]:\n        continue\n    for v, w in g[u]:\n        if d + w < dist.get(v, float(\"inf\")):\n            dist[v] = d + w\n            heapq.heappush(pq, (d + w, v))\nprint(dist[\"B\"], dist[\"D\"])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-052",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "correct": 1,
+  "explanation": "One longest increasing subsequence is 2, 3, 7, 18.",
+  "code": "def lis(a):\n    dp = [1] * len(a)\n    for i in range(len(a)):\n        for j in range(i):\n            if a[j] < a[i]:\n                dp[i] = max(dp[i], dp[j] + 1)\n    return max(dp)\nprint(lis([10, 9, 2, 5, 3, 7, 101, 18]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-053",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "5",
+   "4",
+   "6"
+  ],
+  "correct": 2,
+  "explanation": "One longest common subsequence is BCBA.",
+  "code": "def lcs(a, b):\n    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[-1][-1]\nprint(lcs(\"ABCBDAB\", \"BDCABA\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-054",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  "correct": 0,
+  "explanation": "Substitute k->s, e->i, and insert g: three edits.",
+  "code": "def edit(a, b):\n    dp = list(range(len(b) + 1))\n    for i in range(1, len(a) + 1):\n        prev, dp[0] = dp[0], i\n        for j in range(1, len(b) + 1):\n            cur = dp[j]\n            dp[j] = prev if a[i - 1] == b[j - 1] else 1 + min(prev, dp[j], dp[j - 1])\n            prev = cur\n    return dp[-1]\nprint(edit(\"kitten\", \"sitting\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-055",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "9",
+   "8",
+   "11",
+   "12",
+   "10"
+  ],
+  "correct": 0,
+  "explanation": "The best choice is weights 3 + 4 (values 4 + 5 = 9); 5 + 1 gives only 8.",
+  "code": "def knap(items, cap):\n    dp = [0] * (cap + 1)\n    for w, v in items:\n        for c in range(cap, w - 1, -1):\n            dp[c] = max(dp[c], dp[c - w] + v)\n    return dp[cap]\nprint(knap([(1, 1), (3, 4), (4, 5), (5, 7)], 7))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-056",
+  "level": "hard",
+  "question": "Why does the inner loop of the 0/1 knapsack (one-dimensional dp) run capacity downward?",
+  "options": [
+   "To make the algorithm faster",
+   "To allow unlimited copies of each item",
+   "Because Python ranges must go downward",
+   "So each item is used at most once in a given row update"
+  ],
+  "correct": 3,
+  "explanation": "Going upward would reuse an item already added in the same pass, which solves the unbounded version."
+ },
+ {
+  "id": "algorithms-057",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "acbd",
+   "abcd",
+   "abdc",
+   "adbc"
+  ],
+  "correct": 1,
+  "explanation": "Kahn's algorithm removes nodes with no remaining incoming edges, in queue order.",
+  "code": "from collections import deque\nindeg = {\"a\": 0, \"b\": 1, \"c\": 1, \"d\": 2}\ng = {\"a\": [\"b\", \"c\"], \"b\": [\"d\"], \"c\": [\"d\"], \"d\": []}\nq = deque([v for v in indeg if indeg[v] == 0])\nout = []\nwhile q:\n    u = q.popleft()\n    out.append(u)\n    for v in g[u]:\n        indeg[v] -= 1\n        if indeg[v] == 0:\n            q.append(v)\nprint(\"\".join(out))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-058",
+  "level": "hard",
+  "question": "A topological order exists for a directed graph if and only if:",
+  "options": [
+   "The graph has no directed cycle",
+   "The graph is connected",
+   "Every node has an outgoing edge",
+   "The graph is a tree"
+  ],
+  "correct": 0,
+  "explanation": "A cycle would require a node to come before itself."
+ },
+ {
+  "id": "algorithms-059",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 True",
+   "2 True",
+   "2 False",
+   "3 False",
+   "4 True"
+  ],
+  "correct": 1,
+  "explanation": "The unions join {0, 1, 2, 3} and {4, 5}: two components.",
+  "code": "parent = list(range(6))\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\ndef union(a, b):\n    parent[find(a)] = find(b)\nfor a, b in [(0, 1), (2, 3), (1, 3), (4, 5)]:\n    union(a, b)\nprint(len({find(i) for i in range(6)}), find(0) == find(2))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-060",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "7",
+   "10",
+   "15",
+   "8",
+   "6"
+  ],
+  "correct": 4,
+  "explanation": "Kruskal takes edges 1, 2, 3 and skips 4 and 5, which would form cycles.",
+  "code": "edges = sorted([(4, 0, 1), (1, 1, 2), (3, 0, 2), (2, 2, 3), (5, 1, 3)])\nparent = list(range(4))\ndef find(x):\n    while parent[x] != x:\n        x = parent[x]\n    return x\ntotal = 0\nfor w, a, b in edges:\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[ra] = rb\n        total += w\nprint(total)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-061",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 5, 6, 9]",
+   "[9, 6, 5, 5, 2, 1]",
+   "[2, 5, 9, 1, 5, 6]",
+   "[1, 2, 5, 5, 9], 6",
+   "[1, 2, 5, 5, 6, 9]",
+   "[1, 2, 5, 7, 6, 9]"
+  ],
+  "correct": 4,
+  "explanation": "Merge sort keeps duplicates and returns the sorted list.",
+  "code": "def merge(a, b):\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i]); i += 1\n        else:\n            out.append(b[j]); j += 1\n    return out + a[i:] + b[j:]\ndef msort(x):\n    if len(x) <= 1:\n        return x\n    m = len(x) // 2\n    return merge(msort(x[:m]), msort(x[m:]))\nprint(msort([5, 2, 9, 1, 5, 6]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-062",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 [2, 4, 5, 7, 9]",
+   "2 [2, 4, 5, 9, 7]",
+   "3 [2, 4, 7, 5, 9]",
+   "2 [4, 2, 5, 7, 9]",
+   "2 [4, 4, 5, 7, 9]"
+  ],
+  "correct": 0,
+  "explanation": "Lomuto partition with pivot 5 moves 2 and 4 left; the pivot lands at index 2.",
+  "code": "def part(a, lo, hi):\n    p = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        if a[j] < p:\n            a[i], a[j] = a[j], a[i]\n            i += 1\n    a[i], a[hi] = a[hi], a[i]\n    return i\na = [7, 2, 9, 4, 5]\nprint(part(a, 0, 4), a)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-063",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "5"
+  ],
+  "correct": 2,
+  "explanation": "The inversions are (3,1), (3,2) and (5,4).",
+  "code": "def count_inv(a):\n    return sum(1 for i in range(len(a)) for j in range(i + 1, len(a)) if a[i] > a[j])\nprint(count_inv([3, 1, 2, 5, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-064",
+  "level": "hard",
+  "question": "What is the recurrence for merge sort's running time, and its solution?",
+  "options": [
+   "T(n) = T(n/2) + O(1), which is O(log n)",
+   "T(n) = 2T(n/2) + O(1), which is O(n)",
+   "T(n) = T(n - 1) + O(n), which is O(n^2)",
+   "T(n) = 2T(n/2) + O(n), which is O(n log n)"
+  ],
+  "correct": 3,
+  "explanation": "Two half-size subproblems plus a linear merge: case 2 of the master theorem."
+ },
+ {
+  "id": "algorithms-065",
+  "level": "hard",
+  "question": "What is the solution of T(n) = T(n/2) + O(1)?",
+  "options": [
+   "O(log n)",
+   "O(n)",
+   "O(1)",
+   "O(n log n)"
+  ],
+  "correct": 0,
+  "explanation": "The problem halves each step with constant extra work, like binary search."
+ },
+ {
+  "id": "algorithms-066",
+  "level": "hard",
+  "question": "What is the time complexity of building a binary heap from n unsorted elements with bottom-up heapify?",
+  "options": [
+   "O(n log n)",
+   "O(n)",
+   "O(log n)",
+   "O(n^2)"
+  ],
+  "correct": 1,
+  "explanation": "Most nodes are near the leaves and sift down only a short distance; the sum is linear."
+ },
+ {
+  "id": "algorithms-067",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "23",
+   "83",
+   "3",
+   "69",
+   "25",
+   "24"
+  ],
+  "correct": 0,
+  "explanation": "3^13 = 1594323, and 1594323 mod 100 = 23; the loop needs only O(log e) steps.",
+  "code": "def fast_pow(b, e, m):\n    r = 1\n    b %= m\n    while e:\n        if e & 1:\n            r = r * b % m\n        b = b * b % m\n        e >>= 1\n    return r\nprint(fast_pow(3, 13, 100))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-068",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "16",
+   "14",
+   "15",
+   "25",
+   "17"
+  ],
+  "correct": 2,
+  "explanation": "There are 15 primes up to 50.",
+  "code": "def sieve(n):\n    p = [True] * (n + 1)\n    p[0] = p[1] = False\n    for i in range(2, int(n ** 0.5) + 1):\n        if p[i]:\n            for j in range(i * i, n + 1, i):\n                p[j] = False\n    return sum(p)\nprint(sieve(50))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-069",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8 [2, 3]",
+   "6 [1, 3]",
+   "8 [1, 2, 3]",
+   "7 [1, 3]",
+   "8 [1, 2]",
+   "8 [1, 3]"
+  ],
+  "correct": 5,
+  "explanation": "Order of building: [], [1], [2], [1,2], [3], [1,3], [2,3], [1,2,3].",
+  "code": "def subsets(a):\n    out = [[]]\n    for x in a:\n        out += [s + [x] for s in out]\n    return out\nr = subsets([1, 2, 3])\nprint(len(r), r[5])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-070",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "6 bac",
+   "6 cab",
+   "3 bca",
+   "7 bca",
+   "6 bca"
+  ],
+  "correct": 4,
+  "explanation": "Permutations starting with b come after the two starting with a: abc, acb, bac, bca.",
+  "code": "def perms(s):\n    if len(s) <= 1:\n        return [s]\n    return [c + p for i, c in enumerate(s) for p in perms(s[:i] + s[i + 1:])]\nr = perms(\"abc\")\nprint(len(r), r[3])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-071",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "7",
+   "5",
+   "4",
+   "6",
+   "8"
+  ],
+  "correct": 3,
+  "explanation": "Kadane's algorithm finds the subarray 4, -1, 2, 1 with sum 6.",
+  "code": "def max_sub(a):\n    best = cur = a[0]\n    for x in a[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best\nprint(max_sub([-2, 1, -3, 4, -1, 2, 1, -5, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-072",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8",
+   "10",
+   "11",
+   "9"
+  ],
+  "correct": 3,
+  "explanation": "The window 5, 1, 3 has the largest sum of three consecutive items.",
+  "code": "def window(a, k):\n    s = best = sum(a[:k])\n    for i in range(k, len(a)):\n        s += a[i] - a[i - k]\n        best = max(best, s)\n    return best\nprint(window([2, 1, 5, 1, 3, 2], 3))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-073",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "(1, 14)",
+   "(4, 11)",
+   "(2, 13)",
+   "None",
+   "(4, 12)"
+  ],
+  "correct": 1,
+  "explanation": "On a sorted array, moving two pointers inward finds 4 + 11 in linear time.",
+  "code": "def pair(a, t):\n    i, j = 0, len(a) - 1\n    while i < j:\n        s = a[i] + a[j]\n        if s == t:\n            return a[i], a[j]\n        if s < t:\n            i += 1\n        else:\n            j -= 1\nprint(pair([1, 2, 4, 7, 11, 15], 15))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-074",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "5",
+   "-1",
+   "4",
+   "6"
+  ],
+  "correct": 3,
+  "explanation": "In an unweighted grid BFS gives the shortest path: right, down, right, down.",
+  "code": "from collections import deque\ndef bfs_grid(grid):\n    R, C = len(grid), len(grid[0])\n    dist = {(0, 0): 0}\n    q = deque([(0, 0)])\n    while q:\n        r, c = q.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == \".\" and (nr, nc) not in dist:\n                dist[(nr, nc)] = dist[(r, c)] + 1\n                q.append((nr, nc))\n    return dist.get((R - 1, C - 1), -1)\nprint(bfs_grid([\"..#\", \"#..\", \"...\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-075",
+  "level": "hard",
+  "question": "Why does Dijkstra's algorithm fail with negative edge weights?",
+  "options": [
+   "It cannot handle directed graphs",
+   "It runs forever on any negative edge",
+   "A node's distance may still decrease after it has been finalized",
+   "Priority queues cannot store negative numbers"
+  ],
+  "correct": 2,
+  "explanation": "Dijkstra assumes a popped node already has its final distance; Bellman-Ford handles negative weights."
+ },
+ {
+  "id": "algorithms-076",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 4, 5, 9]",
+   "[0, 4, 1, 5]",
+   "[0, 4, 1, 9]",
+   "[0, 1, 4, 5]",
+   "[0, 5, 1, 5]",
+   "[0, 4, 1, 7]"
+  ],
+  "correct": 1,
+  "explanation": "Bellman-Ford handles the negative edge: 0->1->2 costs 4 - 3 = 1, then 2->3 gives 5.",
+  "code": "INF = float(\"inf\")\nedges = [(0, 1, 4), (0, 2, 5), (1, 2, -3), (2, 3, 4)]\nd = [0, INF, INF, INF]\nfor _ in range(3):\n    for u, v, w in edges:\n        if d[u] + w < d[v]:\n            d[v] = d[u] + w\nprint(d)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-077",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 5",
+   "4 3",
+   "4 5",
+   "4 INF",
+   "4 7"
+  ],
+  "correct": 2,
+  "explanation": "Floyd-Warshall finds 0->1->2 = 3 + 1 and 2->0->1 = 2 + 3.",
+  "code": "INF = 10 ** 9\nd = [[0, 3, INF], [INF, 0, 1], [2, INF, 0]]\nn = 3\nfor k in range(n):\n    for i in range(n):\n        for j in range(n):\n            d[i][j] = min(d[i][j], d[i][k] + d[k][j])\nprint(d[0][2], d[2][1])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-078",
+  "level": "hard",
+  "question": "Which algorithm detects a cycle in a linked list using O(1) extra memory?",
+  "options": [
+   "Breadth-first search",
+   "Floyd's tortoise and hare (fast and slow pointers)",
+   "Storing visited nodes in a hash set",
+   "Sorting the nodes"
+  ],
+  "correct": 1,
+  "explanation": "If there is a cycle, the fast pointer eventually meets the slow one."
+ },
+ {
+  "id": "algorithms-079",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[[2, 4], [1, 3]]",
+   "[[4, 3], [2, 1]]",
+   "[[3, 1], [4, 2]]",
+   "[[1, 3], [2, 4]]",
+   "[[3, 1], 2]], [4",
+   "[[3, [4, 1], 2]]"
+  ],
+  "correct": 2,
+  "explanation": "Reversing the rows and then transposing rotates the matrix 90 degrees clockwise.",
+  "code": "def rotate(m):\n    return [list(r) for r in zip(*m[::-1])]\nprint(rotate([[1, 2], [3, 4]]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-080",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+   "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+   "[1, 2, 3, 6, 9, 8, 7, 5, 4]",
+   "[1, 4, 7, 8, 9, 6, 3, 2, 5]",
+   "[1, 4, 3, 6, 9, 8, 7, 4, 5]"
+  ],
+  "correct": 1,
+  "explanation": "Take the top row, then rotate the rest counter-clockwise and repeat.",
+  "code": "def spiral(m):\n    out = []\n    while m:\n        out += m.pop(0)\n        m = [list(r) for r in zip(*m)][::-1]\n    return out\nprint(spiral([[1, 2, 3], [4, 5, 6], [7, 8, 9]]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-081",
+  "level": "hard",
+  "question": "How many distinct binary search trees can be built from the keys 1, 2, 3, 4?",
+  "options": [
+   "24",
+   "16",
+   "10",
+   "14"
+  ],
+  "correct": 3,
+  "explanation": "The count is the Catalan number C4 = 14."
+ },
+ {
+  "id": "algorithms-082",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "14",
+   "132",
+   "120",
+   "41",
+   "44",
+   "42"
+  ],
+  "correct": 5,
+  "explanation": "Catalan numbers: 1, 1, 2, 5, 14, 42.",
+  "code": "def catalan(n):\n    c = [1] + [0] * n\n    for i in range(1, n + 1):\n        c[i] = sum(c[j] * c[i - 1 - j] for j in range(i))\n    return c[n]\nprint(catalan(5))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-083",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "7 AB",
+   "8 AC",
+   "7 AC",
+   "7 BC",
+   "AC 7",
+   "6 AC"
+  ],
+  "correct": 2,
+  "explanation": "n disks need 2^n - 1 moves; the middle move takes the largest disk from A to C.",
+  "code": "def hanoi(n, a=\"A\", b=\"B\", c=\"C\", moves=None):\n    moves = [] if moves is None else moves\n    if n:\n        hanoi(n - 1, a, c, b, moves)\n        moves.append(a + c)\n        hanoi(n - 1, b, a, c, moves)\n    return moves\nm = hanoi(3)\nprint(len(m), m[3])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-084",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8",
+   "11",
+   "15",
+   "14",
+   "13",
+   "12"
+  ],
+  "correct": 4,
+  "explanation": "With steps of 1, 2 or 3 (tribonacci): 1, 1, 2, 4, 7, 13.",
+  "code": "def climb(n, k):\n    dp = [1] + [0] * n\n    for i in range(1, n + 1):\n        dp[i] = sum(dp[max(0, i - k):i])\n    return dp[n]\nprint(climb(5, 3))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-085",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "10",
+   "12",
+   "7",
+   "6",
+   "11",
+   "9"
+  ],
+  "correct": 0,
+  "explanation": "Moving only right or down: C(2 + 3, 2) = 10 paths.",
+  "code": "def grid_paths(r, c):\n    dp = [[1] * c for _ in range(r)]\n    for i in range(1, r):\n        for j in range(1, c):\n            dp[i][j] = dp[i - 1][j] + dp[i][j - 1]\n    return dp[-1][-1]\nprint(grid_paths(3, 4))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-086",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "4",
+   "6",
+   "1",
+   "2"
+  ],
+  "correct": 4,
+  "explanation": "3 + 3 uses two coins; greedy (4 + 1 + 1) would use three.",
+  "code": "def min_coins(coins, t):\n    INF = float(\"inf\")\n    dp = [0] + [INF] * t\n    for v in range(1, t + 1):\n        for c in coins:\n            if c <= v:\n                dp[v] = min(dp[v], dp[v - c] + 1)\n    return dp[t]\nprint(min_coins([1, 3, 4], 6))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-087",
+  "level": "hard",
+  "question": "With coins {1, 3, 4}, what does the greedy method (take the largest coin first) give for amount 6?",
+  "options": [
+   "3 coins, which is not optimal",
+   "2 coins, which is optimal",
+   "3 coins, which is optimal",
+   "It cannot make 6"
+  ],
+  "correct": 0,
+  "explanation": "Greedy picks 4 + 1 + 1; the optimum is 3 + 3."
+ },
+ {
+  "id": "algorithms-088",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 0",
+   "1 0",
+   "1 2",
+   "2 4",
+   "1 -1",
+   "3 0"
+  ],
+  "correct": 1,
+  "explanation": "\"aab\" splits once into \"aa\" | \"b\"; \"abcba\" is already a palindrome.",
+  "code": "def palin_parts(s):\n    n = len(s)\n    cuts = list(range(-1, n))\n    for i in range(n):\n        for j in range(i + 1):\n            sub = s[j:i + 1]\n            if sub == sub[::-1]:\n                cuts[i + 1] = min(cuts[i + 1], cuts[j] + 1)\n    return cuts[n]\nprint(palin_parts(\"aab\"), palin_parts(\"abcba\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-089",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 0, 1, 0, 1, 2]",
+   "[0, 0, 1, 0, 1, 1]",
+   "[0, 1, 0, 1, 0, 1]",
+   "[0, 0, 1, 1, 2, 3]",
+   "[0, 0, 1, 0, 0, 2]"
+  ],
+  "correct": 0,
+  "explanation": "Each entry is the length of the longest proper prefix that is also a suffix ending there.",
+  "code": "def kmp_table(p):\n    t = [0] * len(p)\n    k = 0\n    for i in range(1, len(p)):\n        while k and p[i] != p[k]:\n            k = t[k - 1]\n        if p[i] == p[k]:\n            k += 1\n        t[i] = k\n    return t\nprint(kmp_table(\"abacab\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-090",
+  "level": "hard",
+  "question": "What is the time complexity of the KMP string search for text length n and pattern length m?",
+  "options": [
+   "O(n * m)",
+   "O(n log m)",
+   "O(n + m)",
+   "O(m^2 + n)"
+  ],
+  "correct": 2,
+  "explanation": "The prefix table lets the search never move backwards in the text."
+ },
+ {
+  "id": "algorithms-091",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 2, 2]",
+   "[3, 3]",
+   "[1, 1, 4]",
+   "[1, 2, 3]",
+   "[1, 3], 2",
+   "[1, 2, 2]"
+  ],
+  "correct": 3,
+  "explanation": "Groups: eat/tea/ate, tan/nat and bat.",
+  "code": "def anagram_groups(words):\n    g = {}\n    for w in words:\n        g.setdefault(\"\".join(sorted(w)), []).append(w)\n    return sorted(len(v) for v in g.values())\nprint(anagram_groups([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-092",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 3",
+   "3 4",
+   "2 3",
+   "4 3",
+   "3 5"
+  ],
+  "correct": 0,
+  "explanation": "The longest substrings without repeats are \"abc\" and \"wke\".",
+  "code": "def longest_unique(s):\n    last, start, best = {}, 0, 0\n    for i, ch in enumerate(s):\n        if last.get(ch, -1) >= start:\n            start = last[ch] + 1\n        last[ch] = i\n        best = max(best, i - start + 1)\n    return best\nprint(longest_unique(\"abcabcbb\"), longest_unique(\"pwwkew\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-093",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[7, 8, 5, 6, 6, 8, 8]",
+   "[7, 8, 5, 6, 6, 8, -1]",
+   "[7, -1, 5, 6, 6, 8, -1]",
+   "[7, 8, 4, 6, 6, 8, -1]",
+   "[7, 8, 5, 6, 6, 8, 1]"
+  ],
+  "correct": 1,
+  "explanation": "A monotonic stack finds the next larger value for every element in linear time.",
+  "code": "def next_greater(a):\n    res, st = [-1] * len(a), []\n    for i, x in enumerate(a):\n        while st and a[st[-1]] < x:\n            res[st.pop()] = x\n        st.append(i)\n    return res\nprint(next_greater([2, 7, 3, 5, 4, 6, 8]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-094",
+  "level": "hard",
+  "question": "What is the amortized time complexity of append on a dynamic array that doubles its capacity when full?",
+  "options": [
+   "O(n)",
+   "O(1)",
+   "O(log n)",
+   "O(n log n)"
+  ],
+  "correct": 1,
+  "explanation": "The rare O(n) copies are spread over many cheap appends."
+ },
+ {
+  "id": "algorithms-095",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False False",
+   "False True",
+   "Ture False",
+   "True False"
+  ],
+  "correct": 4,
+  "explanation": "In t2 the root's left subtree is empty while the right subtree has height 3.",
+  "code": "def balanced(root):\n    def h(node):\n        if node is None:\n            return 0\n        l, r = h(node[0]), h(node[1])\n        if l < 0 or r < 0 or abs(l - r) > 1:\n            return -1\n        return 1 + max(l, r)\n    return h(root) >= 0\nt1 = ((None, None), ((None, None), None))\nt2 = (None, ((None, (None, None)), None))\nprint(balanced(t1), balanced(t2))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-096",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[4, 2, 1, 3, 6, 7] [1, 2, 3, 4, 6, 7]",
+   "[1, 2, 3, 4, 6, 7] [1, 3, 2, 7, 6, 4]",
+   "[4, 2, 6, 1, 3, 7] [1, 3, 2, 7, 6, 4]",
+   "[4, 2, 1, 3, 6, 7] [1, 3, 1, 7, 6, 4]",
+   "[4, 2, 1, 3, 6, 7] [1, 3, 2, 7, 6, 4]",
+   "[4, 2, 1, 3, 6, 7] [1, 3, 2, 6, 7, 4]"
+  ],
+  "correct": 4,
+  "explanation": "Pre-order visits the node first; post-order visits it last.",
+  "code": "class N:\n    def __init__(self, v, l=None, r=None): self.v, self.l, self.r = v, l, r\nt = N(4, N(2, N(1), N(3)), N(6, None, N(7)))\ndef post(n):\n    return post(n.l) + post(n.r) + [n.v] if n else []\ndef pre(n):\n    return [n.v] + pre(n.l) + pre(n.r) if n else []\nprint(pre(t), post(t))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-097",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4 6 4",
+   "5 6 2",
+   "4 2 2",
+   "4 6 2",
+   "6 4 2"
+  ],
+  "correct": 3,
+  "explanation": "In a BST, the lowest common ancestor is the first node whose value lies between the two keys.",
+  "code": "class N:\n    def __init__(self, v, l=None, r=None): self.v, self.l, self.r = v, l, r\ndef lca(n, a, b):\n    if n.v > a and n.v > b:\n        return lca(n.l, a, b)\n    if n.v < a and n.v < b:\n        return lca(n.r, a, b)\n    return n.v\nt = N(6, N(2, N(0), N(4, N(3), N(5))), N(8, N(7), N(9)))\nprint(lca(t, 3, 5), lca(t, 2, 8), lca(t, 0, 5))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-098",
+  "level": "hard",
+  "question": "A hash table with chaining has n keys and m buckets. What is the expected length of a chain?",
+  "options": [
+   "m / n",
+   "log n",
+   "n / m (the load factor)",
+   "1, always"
+  ],
+  "correct": 2,
+  "explanation": "With uniform hashing, keys spread evenly so each bucket holds about n/m keys."
+ },
+ {
+  "id": "algorithms-099",
+  "level": "hard",
+  "question": "Which statement about a trie is true?",
+  "options": [
+   "Looking up a word takes time proportional to the word's length, not the number of stored words",
+   "It stores whole words in each node",
+   "It cannot store words with a shared prefix",
+   "Lookup is always O(log n) in the number of words"
+  ],
+  "correct": 0,
+  "explanation": "A trie walks one node per character of the key."
+ },
+ {
+  "id": "algorithms-100",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 0",
+   "3 1",
+   "4 0",
+   "3 0",
+   "5 0",
+   "3 2"
+  ],
+  "correct": 3,
+  "explanation": "Each node counts the words that pass through it; three words start with \"ca\".",
+  "code": "def trie_count(words, prefix):\n    root = {}\n    for w in words:\n        node = root\n        for ch in w:\n            node = node.setdefault(ch, {\"#\": 0})\n            node[\"#\"] += 1\n    node = root\n    for ch in prefix:\n        if ch not in node:\n            return 0\n        node = node[ch]\n    return node[\"#\"]\nprint(trie_count([\"car\", \"cart\", \"cat\", \"dog\"], \"ca\"), trie_count([\"car\"], \"cb\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-101",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "1 4 6",
+   "3 5 6",
+   "1 5 6",
+   "1 5 5",
+   "1 6 6",
+   "1 5 8"
+  ],
+  "correct": 2,
+  "explanation": "This finds the first index whose value is >= t; 9 goes past the end.",
+  "code": "def lower(a, t):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\na = [1, 2, 2, 2, 5, 7]\nprint(lower(a, 2), lower(a, 6), lower(a, 9))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-102",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "10 10 1",
+   "9 9 1",
+   "9 10 1",
+   "9 10 0",
+   "9 11 1"
+  ],
+  "correct": 2,
+  "explanation": "Binary search on the answer finds the largest x with x*x <= n.",
+  "code": "def isqrt(n):\n    lo, hi = 0, n\n    while lo < hi:\n        mid = (lo + hi + 1) // 2\n        if mid * mid <= n:\n            lo = mid\n        else:\n            hi = mid - 1\n    return lo\nprint(isqrt(99), isqrt(100), isqrt(1))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-103",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8 9 4",
+   "8 1 4",
+   "7 1 4",
+   "8 1 3",
+   "10 1 4",
+   "8 1 5"
+  ],
+  "correct": 1,
+  "explanation": "n &= n - 1 clears the lowest set bit, so the loop runs once per 1-bit.",
+  "code": "def bits(n):\n    c = 0\n    while n:\n        n &= n - 1\n        c += 1\n    return c\nprint(bits(255), bits(256), bits(0b101101))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-104",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "0",
+   "10",
+   "2",
+   "4",
+   "6"
+  ],
+  "correct": 3,
+  "explanation": "XOR cancels pairs of equal values, leaving the one that appears once.",
+  "code": "a = [4, 1, 2, 1, 2]\nx = 0\nfor v in a:\n    x ^= v\nprint(x)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-105",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 4, 8, 16, 32]",
+   "[2, 4, 8, 16, 32]",
+   "[1, 2, 4, 8, 16]",
+   "[2, 4, 6, 8, 16, 32]",
+   "[1, 2, 4, 16, 8, 32]"
+  ],
+  "correct": 0,
+  "explanation": "A power of two has exactly one set bit, so n & (n - 1) is 0.",
+  "code": "def is_pow2(n):\n    return n > 0 and n & (n - 1) == 0\nprint([n for n in range(1, 40) if is_pow2(n)])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-106",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[3, 3, 2]",
+   "[2, 2, 3, 3]",
+   "[2, 3, 3]",
+   "[1, 2, 3, 3]",
+   "[2, 3] 3,"
+  ],
+  "correct": 2,
+  "explanation": "There are three islands of sizes 3, 2 and 3 (diagonal cells are not connected).",
+  "code": "def flood(g, r, c):\n    if not (0 <= r < len(g) and 0 <= c < len(g[0])) or g[r][c] != 1:\n        return 0\n    g[r][c] = 0\n    return 1 + flood(g, r + 1, c) + flood(g, r - 1, c) + flood(g, r, c + 1) + flood(g, r, c - 1)\ng = [[1, 1, 0, 0], [0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 0]]\nsizes = sorted(s for s in (flood(g, r, c) for r in range(4) for c in range(4)) if s)\nprint(sizes)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-107",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "23",
+   "25",
+   "35",
+   "22",
+   "21"
+  ],
+  "correct": 4,
+  "explanation": "Brute force over all tours finds 0->2->3->1->0 = 9 + 8 + 3 + 1 = 21.",
+  "code": "from itertools import permutations\nd = [[0, 2, 9, 10], [1, 0, 6, 4], [15, 7, 0, 8], [6, 3, 12, 0]]\nbest = min(d[0][p[0]] + d[p[0]][p[1]] + d[p[1]][p[2]] + d[p[2]][0] for p in permutations([1, 2, 3]))\nprint(best)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-108",
+  "level": "hard",
+  "question": "The travelling salesman problem solved by trying all permutations of n cities has which complexity?",
+  "options": [
+   "O(2^n)",
+   "O(n^2 * 2^n)",
+   "O(n^3)",
+   "O(n!)"
+  ],
+  "correct": 3,
+  "explanation": "There are (n-1)! tours; the Held-Karp DP improves this to O(n^2 * 2^n)."
+ },
+ {
+  "id": "algorithms-109",
+  "level": "hard",
+  "question": "Which problem is NP-complete?",
+  "options": [
+   "Sorting an array",
+   "Boolean satisfiability (SAT)",
+   "Shortest path with non-negative weights",
+   "Minimum spanning tree",
+   "Finding the maximum in an array"
+  ],
+  "correct": 1,
+  "explanation": "SAT was the first problem proven NP-complete; the others have known polynomial algorithms."
+ },
+ {
+  "id": "algorithms-110",
+  "level": "hard",
+  "question": "Twelve coins look the same, but one is heavier. With a balance scale, what is the minimum number of weighings that always finds it?",
+  "options": [
+   "2",
+   "4",
+   "6",
+   "3"
+  ],
+  "correct": 3,
+  "explanation": "Each weighing has 3 outcomes; 2 weighings separate at most 9 coins, so 12 need 3."
+ },
+ {
+  "id": "algorithms-111",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "(4, [2, 4, 6, 7])",
+   "(3, [1, 4, 6])",
+   "(4, [3, 4, 6, 7])",
+   "(4, [1, 4, 6, 7])",
+   "[1, (4, 4, 6, 7])"
+  ],
+  "correct": 3,
+  "explanation": "tails[i] is the smallest possible end of an increasing run of length i+1; it is not itself the subsequence.",
+  "code": "def lis_fast(a):\n    import bisect\n    tails = []\n    for x in a:\n        i = bisect.bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails), tails\nprint(lis_fast([3, 10, 2, 1, 20, 4, 6, 7]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-112",
+  "level": "expert",
+  "question": "In the O(n log n) longest increasing subsequence algorithm, what does the array tails hold?",
+  "options": [
+   "tails is always a valid longest increasing subsequence",
+   "tails[i] is the i-th element of the answer",
+   "tails[i] is the smallest tail of any increasing subsequence of length i + 1",
+   "tails holds the indices of the answer in order",
+   "tails is the input sorted in increasing order"
+  ],
+  "correct": 2,
+  "explanation": "Keeping the smallest tail for each length leaves the most room to extend later."
+ },
+ {
+  "id": "algorithms-113",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4 6",
+   "5 8",
+   "3 6",
+   "4 7",
+   "8 4",
+   "4 8"
+  ],
+  "correct": 5,
+  "explanation": "With two eggs, t drops cover t(t+1)/2 floors: 4 drops cover 10, and 8 drops cover 36.",
+  "code": "from functools import lru_cache\n@lru_cache(None)\ndef egg(e, f):\n    if f <= 1 or e == 1:\n        return f\n    return 1 + min(max(egg(e - 1, k - 1), egg(e, f - k)) for k in range(1, f + 1))\nprint(egg(2, 10), egg(2, 36))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-114",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4500",
+   "27000",
+   "9000",
+   "3000",
+   "4501",
+   "4502"
+  ],
+  "correct": 0,
+  "explanation": "(A*B)*C costs 10*30*5 + 10*5*60 = 1500 + 3000 = 4500; A*(B*C) costs 27000.",
+  "code": "def mcm(d):\n    n = len(d) - 1\n    dp = [[0] * n for _ in range(n)]\n    for L in range(2, n + 1):\n        for i in range(n - L + 1):\n            j = i + L - 1\n            dp[i][j] = min(dp[i][k] + dp[k + 1][j] + d[i] * d[k + 1] * d[j + 1] for k in range(i, j))\n    return dp[0][n - 1]\nprint(mcm([10, 30, 5, 60]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-115",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "80",
+   "75",
+   "85",
+   "95",
+   "82"
+  ],
+  "correct": 0,
+  "explanation": "Held-Karp bitmask DP finds the tour 0-1-3-2-0 = 10 + 25 + 30 + 15.",
+  "code": "def tsp(d):\n    n = len(d)\n    INF = float(\"inf\")\n    dp = [[INF] * n for _ in range(1 << n)]\n    dp[1][0] = 0\n    for m in range(1 << n):\n        for u in range(n):\n            if dp[m][u] == INF:\n                continue\n            for v in range(n):\n                if not m >> v & 1:\n                    nm = m | 1 << v\n                    dp[nm][v] = min(dp[nm][v], dp[m][u] + d[u][v])\n    return min(dp[(1 << n) - 1][u] + d[u][0] for u in range(1, n))\nprint(tsp([[0, 10, 15, 20], [10, 0, 35, 25], [15, 35, 0, 30], [20, 25, 30, 0]]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-116",
+  "level": "expert",
+  "question": "What is the time complexity of the Held-Karp bitmask DP for the travelling salesman problem on n cities?",
+  "options": [
+   "O(n!)",
+   "O(2^n)",
+   "O(n^3)",
+   "O(n * 2^n)",
+   "O(n^2 * 2^n)"
+  ],
+  "correct": 4,
+  "explanation": "There are n * 2^n states and each tries n next cities."
+ },
+ {
+  "id": "algorithms-117",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[[1, 2, 3, 4, 5, 6], [7]]",
+   "[[1, 2, 3], [4, 5, 6, 7]]",
+   "[[1, 2, 3], [4, 5, 6], [7]]",
+   "[[1], [2], [3], [4, 5, 6], [7]]",
+   "[[1, 1, 3], [4, 5, 6], [7]]",
+   "[[1, 2, [4, 3], 5, 6], [7]]"
+  ],
+  "correct": 2,
+  "explanation": "Tarjan's algorithm finds the strongly connected components; 7 reaches the cycle 4-5-6 but nothing reaches back.",
+  "code": "def tarjan(g):\n    idx, low, on, st, res, c = {}, {}, set(), [], [], [0]\n    def dfs(u):\n        idx[u] = low[u] = c[0]; c[0] += 1\n        st.append(u); on.add(u)\n        for v in g[u]:\n            if v not in idx:\n                dfs(v); low[u] = min(low[u], low[v])\n            elif v in on:\n                low[u] = min(low[u], idx[v])\n        if low[u] == idx[u]:\n            comp = []\n            while True:\n                w = st.pop(); on.discard(w); comp.append(w)\n                if w == u:\n                    break\n            res.append(sorted(comp))\n    for u in g:\n        if u not in idx:\n            dfs(u)\n    return sorted(res)\ng = {1: [2], 2: [3], 3: [1, 4], 4: [5], 5: [6], 6: [4], 7: [6]}\nprint(tarjan(g))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-118",
+  "level": "expert",
+  "question": "In an undirected graph, a DFS tree edge (u, v) with v the child is a bridge exactly when:",
+  "options": [
+   "low[v] >= disc[u]",
+   "low[v] > disc[u]",
+   "low[v] < disc[u]",
+   "disc[v] > disc[u]",
+   "low[u] == low[v]"
+  ],
+  "correct": 1,
+  "explanation": "If v's subtree cannot reach u or anything above it, removing the edge disconnects it; >= is the test for articulation points."
+ },
+ {
+  "id": "algorithms-119",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[(3, 4)]",
+   "[(1, 3), (3, 4)]",
+   "[(0, 1), (1, 3), (3, 4)]",
+   "[(1, 3)]",
+   "[(1, 2), (3, 4)]"
+  ],
+  "correct": 1,
+  "explanation": "The triangle 0-1-2 has no bridges; both edges leading out to 3 and 4 are bridges.",
+  "code": "def bridges(n, edges):\n    g = [[] for _ in range(n)]\n    for i, (a, b) in enumerate(edges):\n        g[a].append((b, i)); g[b].append((a, i))\n    disc, low, out, t = [-1] * n, [0] * n, [], [0]\n    def dfs(u, pe):\n        disc[u] = low[u] = t[0]; t[0] += 1\n        for v, i in g[u]:\n            if i == pe:\n                continue\n            if disc[v] == -1:\n                dfs(v, i)\n                low[u] = min(low[u], low[v])\n                if low[v] > disc[u]:\n                    out.append(tuple(sorted(edges[i])))\n            else:\n                low[u] = min(low[u], disc[v])\n    dfs(0, -1)\n    return sorted(out)\nprint(bridges(5, [(0, 1), (1, 2), (2, 0), (1, 3), (3, 4)]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-120",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "14",
+   "20",
+   "11",
+   "15",
+   "12",
+   "13"
+  ],
+  "correct": 5,
+  "explanation": "The cut into node 3 has capacity 4 + 9 = 13, and Edmonds-Karp reaches it.",
+  "code": "from collections import deque\ndef maxflow(cap, s, t):\n    n = len(cap)\n    flow = 0\n    while True:\n        par = [-1] * n\n        par[s] = s\n        q = deque([s])\n        while q and par[t] == -1:\n            u = q.popleft()\n            for v in range(n):\n                if par[v] == -1 and cap[u][v] > 0:\n                    par[v] = u\n                    q.append(v)\n        if par[t] == -1:\n            return flow\n        f, v = float(\"inf\"), t\n        while v != s:\n            f = min(f, cap[par[v]][v]); v = par[v]\n        v = t\n        while v != s:\n            cap[par[v]][v] -= f; cap[v][par[v]] += f; v = par[v]\n        flow += f\ncap = [[0, 10, 10, 0], [0, 0, 2, 4], [0, 0, 0, 9], [0, 0, 0, 0]]\nprint(maxflow(cap, 0, 3))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-121",
+  "level": "expert",
+  "question": "The max-flow min-cut theorem says that the maximum flow from s to t equals:",
+  "options": [
+   "The number of edges on the shortest s-t path",
+   "The largest single edge capacity in the graph",
+   "The sum of all capacities leaving s",
+   "The smallest total capacity of edges whose removal separates s from t",
+   "The number of edge-disjoint paths, always"
+  ],
+  "correct": 3,
+  "explanation": "Every flow passes through each s-t cut, and the max flow saturates some cut."
+ },
+ {
+  "id": "algorithms-122",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "1",
+   "5"
+  ],
+  "correct": 2,
+  "explanation": "Only 3 right-side vertices exist, and augmenting paths find a matching that uses all of them.",
+  "code": "def kuhn(adj, nl, nr):\n    match = [-1] * nr\n    def try_k(u, seen):\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                if match[v] == -1 or try_k(match[v], seen):\n                    match[v] = u\n                    return True\n        return False\n    return sum(try_k(u, [False] * nr) for u in range(nl))\nprint(kuhn([[0, 1], [0], [1, 2], [2]], 4, 3))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-123",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 1, 0, 0, 3, 2, 1]",
+   "[7, 1, 0, 0, 3, 1, 0]",
+   "[0, 1, 0, 0, 2, 1, 0]",
+   "[0, 1, 0, 0, 3, 1, 0]",
+   "[0, 2, 0, 0, 3, 1, 0]",
+   "[0, 1, 0, 0, 3, 3, 0]"
+  ],
+  "correct": 3,
+  "explanation": "z[i] is the length of the longest prefix of s that starts at position i; at index 4 \"aab\" matches.",
+  "code": "def zfunc(s):\n    n = len(s)\n    z = [0] * n\n    l = r = 0\n    for i in range(1, n):\n        if i < r:\n            z[i] = min(r - i, z[i - l])\n        while i + z[i] < n and s[z[i]] == s[i + z[i]]:\n            z[i] += 1\n        if i + z[i] > r:\n            l, r = i, i + z[i]\n    return z\nprint(zfunc(\"aabxaab\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-124",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[0]",
+   "[0, 5, 7]",
+   "[7]",
+   "7] [0,",
+   "[0, 7]"
+  ],
+  "correct": 4,
+  "explanation": "Rabin-Karp rolls the hash one character at a time and checks the text on a match.",
+  "code": "def rk(text, pat, B=256, M=101):\n    m = len(pat)\n    h = pow(B, m - 1, M)\n    hp = ht = 0\n    for i in range(m):\n        hp = (hp * B + ord(pat[i])) % M\n        ht = (ht * B + ord(text[i])) % M\n    out = []\n    for i in range(len(text) - m + 1):\n        if hp == ht and text[i:i + m] == pat:\n            out.append(i)\n        if i + m < len(text):\n            ht = ((ht - ord(text[i]) * h) * B + ord(text[i + m])) % M\n    return out\nprint(rk(\"abracadabra\", \"abra\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-125",
+  "level": "expert",
+  "question": "Why does Rabin-Karp compare the actual substring after the hashes match?",
+  "options": [
+   "Different strings can share a hash value (a collision)",
+   "Hashes are only computed for the first window",
+   "The rolling hash is approximate and drifts over time",
+   "Python compares integers slowly",
+   "To count how many times the pattern appears"
+  ],
+  "correct": 0,
+  "explanation": "Matching hashes only suggest a match; the comparison confirms it."
+ },
+ {
+  "id": "algorithms-126",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "eeksskee",
+   "forgeeksskeegfor",
+   "ksk",
+   "geeksskege",
+   "geeksskeeg",
+   "geekssekeg"
+  ],
+  "correct": 4,
+  "explanation": "Manacher's algorithm finds the longest palindromic substring in linear time.",
+  "code": "def manacher_longest(s):\n    t = \"#\" + \"#\".join(s) + \"#\"\n    p = [0] * len(t)\n    c = r = 0\n    for i in range(len(t)):\n        if i < r:\n            p[i] = min(r - i, p[2 * c - i])\n        while i - p[i] - 1 >= 0 and i + p[i] + 1 < len(t) and t[i - p[i] - 1] == t[i + p[i] + 1]:\n            p[i] += 1\n        if i + p[i] > r:\n            c, r = i, i + p[i]\n    k = max(range(len(t)), key=p.__getitem__)\n    return s[(k - p[k]) // 2:(k + p[k]) // 2]\nprint(manacher_longest(\"forgeeksskeegfor\"))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-127",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "10 19",
+   "10 16",
+   "13 19",
+   "11 19",
+   "10 20",
+   "19 10"
+  ],
+  "correct": 0,
+  "explanation": "Positions 3..5 sum to -1 + 6 + 5 = 10; t[8] stores the sum of all eight values.",
+  "code": "class BIT:\n    def __init__(self, n): self.t = [0] * (n + 1)\n    def add(self, i, v):\n        while i < len(self.t):\n            self.t[i] += v; i += i & -i\n    def sum(self, i):\n        s = 0\n        while i:\n            s += self.t[i]; i -= i & -i\n        return s\nb = BIT(8)\nfor i, v in enumerate([3, 2, -1, 6, 5, 4, -3, 3], 1):\n    b.add(i, v)\nprint(b.sum(5) - b.sum(2), b.t[8])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-128",
+  "level": "expert",
+  "question": "In a Fenwick tree, what does i & -i compute?",
+  "options": [
+   "The highest set bit of i",
+   "The number of set bits in i",
+   "The value of the lowest set bit of i",
+   "i rounded down to a power of two",
+   "The parent index in a binary heap"
+  ],
+  "correct": 2,
+  "explanation": "In two's complement, -i flips every bit above the lowest 1, so the AND keeps only that bit."
+ },
+ {
+  "id": "algorithms-129",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 2 4",
+   "3 2 1",
+   "6 2 1",
+   "2 2 1",
+   "3 4 1",
+   "4 2 1"
+  ],
+  "correct": 1,
+  "explanation": "The ranges are half-open: [8, 6, 3, 7], [5, 2, 8] and [7, 4, 1].",
+  "code": "class Seg:\n    def __init__(self, a):\n        self.n = len(a)\n        self.t = [0] * self.n + a\n        for i in range(self.n - 1, 0, -1):\n            self.t[i] = min(self.t[2 * i], self.t[2 * i + 1])\n    def query(self, l, r):\n        res = float(\"inf\")\n        l += self.n; r += self.n\n        while l < r:\n            if l & 1:\n                res = min(res, self.t[l]); l += 1\n            if r & 1:\n                r -= 1; res = min(res, self.t[r])\n            l //= 2; r //= 2\n        return res\ns = Seg([5, 2, 8, 6, 3, 7, 4, 1])\nprint(s.query(2, 6), s.query(0, 3), s.query(5, 8))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-130",
+  "level": "expert",
+  "question": "A segment tree with lazy propagation supports which pair of operations in O(log n) each?",
+  "options": [
+   "Inserting at any position, and sorting",
+   "Finding the k-th smallest of the whole array only",
+   "Deleting any element, and reversing the array",
+   "Only single-point updates and single-point reads",
+   "Adding a value to a whole range, and querying a range sum"
+  ],
+  "correct": 4,
+  "explanation": "Lazy tags postpone range updates until a query or update needs that node."
+ },
+ {
+  "id": "algorithms-131",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "2 3 3 3",
+   "2 3 3 4",
+   "2 5 3 4",
+   "0 3 3 4",
+   "3 3 3 4"
+  ],
+  "correct": 1,
+  "explanation": "A sparse table answers range-minimum queries in O(1) with two overlapping power-of-two blocks.",
+  "code": "import math\ndef build(a):\n    k = int(math.log2(len(a))) + 1\n    sp = [a[:]]\n    j = 1\n    while (1 << j) <= len(a):\n        prev = sp[-1]\n        sp.append([min(prev[i], prev[i + (1 << (j - 1))]) for i in range(len(a) - (1 << j) + 1)])\n        j += 1\n    return sp\ndef q(sp, l, r):\n    j = (r - l + 1).bit_length() - 1\n    return min(sp[j][l], sp[j][r - (1 << j) + 1])\nsp = build([7, 2, 3, 0, 5, 10, 3, 12, 18])\nprint(q(sp, 0, 2), q(sp, 4, 8), q(sp, 5, 7), len(sp))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-132",
+  "level": "expert",
+  "question": "Why can a sparse table answer range-minimum queries with two overlapping blocks, but not range-sum queries?",
+  "options": [
+   "Sums need more memory than the table has",
+   "Range sums require sorting first",
+   "Overlapping blocks only work on even-length ranges",
+   "min is idempotent: counting an element twice does not change the result",
+   "Sums overflow in a sparse table"
+  ],
+  "correct": 3,
+  "explanation": "min(x, x) = x, but x + x counts the overlap twice."
+ },
+ {
+  "id": "algorithms-133",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 1 2",
+   "1 1 0",
+   "0 0 0",
+   "1 0 -1",
+   "1 -1 0",
+   "1 0 0"
+  ],
+  "correct": 5,
+  "explanation": "Binary lifting stores the 2^k-th ancestor: 6 -> 3 -> 1 is up[1][6], and four steps up reach the root 0.",
+  "code": "def lca_prep(parent, n):\n    LOG = 3\n    up = [parent[:]]\n    for k in range(1, LOG):\n        up.append([up[k - 1][up[k - 1][v]] for v in range(n)])\n    return up\nparent = [0, 0, 0, 1, 1, 2, 3]\nup = lca_prep(parent, 7)\nprint(up[1][6], up[2][6], up[1][5])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-134",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "2 2 15",
+   "2 0 15",
+   "2 2 11",
+   "46 2 15",
+   "2 15 2"
+  ],
+  "correct": 0,
+  "explanation": "Bezout's identity gives 240x + 46y = gcd = 2; 7 * 15 = 105 = 4 * 26 + 1.",
+  "code": "def ext_gcd(a, b):\n    if b == 0:\n        return a, 1, 0\n    g, x, y = ext_gcd(b, a % b)\n    return g, y, x - (a // b) * y\ng, x, y = ext_gcd(240, 46)\nprint(g, 240 * x + 46 * y, pow(7, -1, 26))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-135",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "8",
+   "53",
+   "128",
+   "25",
+   "23"
+  ],
+  "correct": 4,
+  "explanation": "23 leaves remainders 2, 3 and 2 when divided by 3, 5 and 7 (the Chinese remainder theorem).",
+  "code": "def crt(rs, ms):\n    x, m = 0, 1\n    for r, mi in zip(rs, ms):\n        while x % mi != r:\n            x += m\n        m *= mi\n    return x\nprint(crt([2, 3, 2], [3, 5, 7]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-136",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "12 96 0",
+   "24 96 1",
+   "12 96 1",
+   "12 97 1",
+   "12 1 96",
+   "96 12 1"
+  ],
+  "correct": 2,
+  "explanation": "phi(36) = 36 * (1 - 1/2) * (1 - 1/3) = 12; a prime p has phi(p) = p - 1.",
+  "code": "def phi(n):\n    r, p = n, 2\n    while p * p <= n:\n        if n % p == 0:\n            while n % p == 0:\n                n //= p\n            r -= r // p\n        p += 1\n    if n > 1:\n        r -= r // n\n    return r\nprint(phi(36), phi(97), phi(1))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-137",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "55 50",
+   "55 25",
+   "89 25",
+   "34 25",
+   "55 27",
+   "55 26"
+  ],
+  "correct": 1,
+  "explanation": "[[1,1],[1,0]]^n holds F(n) off the diagonal; F(50) = 12586269025 ends in 025.",
+  "code": "def mat_mul(A, B, m):\n    return [[sum(A[i][k] * B[k][j] for k in range(2)) % m for j in range(2)] for i in range(2)]\ndef fib(n, m=10 ** 9 + 7):\n    R, M = [[1, 0], [0, 1]], [[1, 1], [1, 0]]\n    while n:\n        if n & 1:\n            R = mat_mul(R, M, m)\n        M = mat_mul(M, M, m)\n        n >>= 1\n    return R[0][1]\nprint(fib(10), fib(50, 10 ** 12) % 1000)",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-138",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 184756",
+   "120 184756",
+   "3 18475",
+   "4 184756",
+   "3 184755",
+   "3 184757"
+  ],
+  "correct": 0,
+  "explanation": "C(10,3) = 120 = 9 * 13 + 3; Fermat's little theorem gives the modular inverse of the denominator.",
+  "code": "def ncr_mod(n, r, p):\n    num = den = 1\n    for i in range(r):\n        num = num * (n - i) % p\n        den = den * (i + 1) % p\n    return num * pow(den, p - 2, p) % p\nprint(ncr_mod(10, 3, 13), ncr_mod(20, 10, 1000000007))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-139",
+  "level": "expert",
+  "question": "Using Fermat's little theorem, the modular inverse of a modulo a prime p is:",
+  "options": [
+   "a^(p-1) mod p",
+   "a^(p+1) mod p",
+   "a^(p-2) mod p",
+   "(p - a) mod p",
+   "a^2 mod p"
+  ],
+  "correct": 2,
+  "explanation": "a^(p-1) = 1 (mod p), so a * a^(p-2) = 1."
+ },
+ {
+  "id": "algorithms-140",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "(4, 7)",
+   "(7, 7)",
+   "(6, 4)",
+   "(7, 4)",
+   "(9, 4)",
+   "(7, 6)"
+  ],
+  "correct": 3,
+  "explanation": "With the target loop outside, order matters (sequences); with the coin loop outside, it counts sets.",
+  "code": "def count_ways(target, nums):\n    dp = [1] + [0] * target\n    for t in range(1, target + 1):\n        dp[t] = sum(dp[t - x] for x in nums if x <= t)\n    combo = [1] + [0] * target\n    for x in nums:\n        for t in range(x, target + 1):\n            combo[t] += combo[t - x]\n    return dp[target], combo[target]\nprint(count_ways(4, [1, 2, 3]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-141",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 3, 6, 10, 15, 21, 28, 36]",
+   "[1, 2, 3, 10, 5, 14, 16, 36]",
+   "[36, 20, 22, 12, 26, 14, 15, 8]",
+   "[1, 3, 4, 10, 6, 14, 17, 36]",
+   "[1, 3, 4, 10, 6, 14, 16, 36]",
+   "[1, 3, 3, 10, 6, 14, 16, 36]"
+  ],
+  "correct": 4,
+  "explanation": "Sum over subsets: g[m] adds f over every submask of m, e.g. g[5] = f[0] + f[1] + f[4] + f[5].",
+  "code": "def sos(f):\n    n = len(f).bit_length() - 1\n    g = f[:]\n    for b in range(n):\n        for m in range(len(g)):\n            if m >> b & 1:\n                g[m] += g[m ^ 1 << b]\n    return g\nprint(sos([1, 2, 3, 4, 5, 6, 7, 8]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-142",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "8 [11, 10, 9, 8]",
+   "7 [11, 9, 3, 2]",
+   "7 [11, 10, 9, 8]",
+   "7 [1, 2, 3, 8]",
+   "7 [11, 10, 9, 9]",
+   "7 [12, 10, 9, 8]"
+  ],
+  "correct": 2,
+  "explanation": "(s - 1) & m walks every non-empty submask in decreasing order: 2^3 - 1 = 7 of them.",
+  "code": "def submasks(m):\n    out, s = [], m\n    while s:\n        out.append(s)\n        s = (s - 1) & m\n    return out\nr = submasks(0b1011)\nprint(len(r), r[:4])",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-143",
+  "level": "expert",
+  "question": "Iterating over every submask of every mask of n bits takes how many steps in total?",
+  "options": [
+   "O(4^n)",
+   "O(2^n)",
+   "O(n * 2^n)",
+   "O(3^n)",
+   "O(n^2 * 2^n)"
+  ],
+  "correct": 3,
+  "explanation": "Each bit is in neither, only the mask, or both mask and submask: 3 choices per bit."
+ },
+ {
+  "id": "algorithms-144",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "correct": 1,
+  "explanation": "The hull is (0,0), (2,0), (2,2), (1,3), (0,2); collinear (1,0) and inner (1,1) are dropped.",
+  "code": "def convex_hull(pts):\n    pts = sorted(set(pts))\n    def cross(o, a, b):\n        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])\n    lo, hi = [], []\n    for p in pts:\n        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:\n            lo.pop()\n        lo.append(p)\n    for p in reversed(pts):\n        while len(hi) >= 2 and cross(hi[-2], hi[-1], p) <= 0:\n            hi.pop()\n        hi.append(p)\n    return lo[:-1] + hi[:-1]\nprint(len(convex_hull([(0, 0), (2, 0), (1, 1), (2, 2), (0, 2), (1, 0), (1, 3)])))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-145",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "24.0 12.0",
+   "12.0 12.0",
+   "14.0 6.0",
+   "12.0 7.0",
+   "12.0 6.0",
+   "11.5 6.0"
+  ],
+  "correct": 4,
+  "explanation": "The shoelace formula gives polygon area from its vertices in order.",
+  "code": "def shoelace(p):\n    s = sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p)))\n    return abs(s) / 2\nprint(shoelace([(0, 0), (4, 0), (4, 3), (0, 3)]), shoelace([(0, 0), (4, 0), (0, 3)]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-146",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[4, 2, 0, 1, 3]",
+   "[0, 1, 2, 3, 4]",
+   "[2, 4, 0, 3, 1]",
+   "[4, 2, 3, 0, 1]",
+   "[4, 2, 1, 3, 1]",
+   "[4, 2, 0, 3, 1]"
+  ],
+  "correct": 5,
+  "explanation": "Mo's algorithm sorts queries by block of the left end, then by right end.",
+  "code": "def mo_order(queries, block):\n    return sorted(range(len(queries)), key=lambda i: (queries[i][0] // block, queries[i][1]))\nprint(mo_order([(0, 5), (7, 9), (2, 3), (4, 8), (1, 1)], 3))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-147",
+  "level": "expert",
+  "question": "Which technique answers offline range queries in O((n + q) * sqrt(n)) by reordering them?",
+  "options": [
+   "Mo's algorithm",
+   "Kadane's algorithm",
+   "Dijkstra's algorithm",
+   "Kruskal's algorithm",
+   "Floyd-Warshall"
+  ],
+  "correct": 0,
+  "explanation": "Sorting queries by block keeps the total movement of both window ends small."
+ },
+ {
+  "id": "algorithms-148",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[3, 3, 5, 5, 6, 6]",
+   "[3, -1, 5, 5, 6, 7]",
+   "[1, 3, 5, 5, 6, 7]",
+   "[3, 3, 5, 5, 6, 7]",
+   "[3, 3, 5, 5, 7] 6,",
+   "[3, 3, 7, 5, 6, 7]"
+  ],
+  "correct": 3,
+  "explanation": "A monotonic deque keeps candidate maxima, giving O(n) for all windows.",
+  "code": "from collections import deque\ndef sliding_max(a, k):\n    dq, out = deque(), []\n    for i, x in enumerate(a):\n        while dq and a[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if dq[0] <= i - k:\n            dq.popleft()\n        if i >= k - 1:\n            out.append(a[dq[0]])\n    return out\nprint(sliding_max([1, 3, -1, -3, 5, 3, 6, 7], 3))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-149",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "12",
+   "10",
+   "8",
+   "6",
+   "11"
+  ],
+  "correct": 1,
+  "explanation": "Bars 5 and 6 give a rectangle of height 5 and width 2; a stack finds it in O(n).",
+  "code": "def largest_rect(h):\n    st, best = [], 0\n    for i, x in enumerate(h + [0]):\n        start = i\n        while st and st[-1][1] >= x:\n            j, y = st.pop()\n            best = max(best, y * (i - j))\n            start = j\n        st.append((start, x))\n    return best\nprint(largest_rect([2, 1, 5, 6, 2, 3]))",
+  "lang": "python"
+ },
+ {
+  "id": "algorithms-150",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[5, 10.0, 1, 4.0]",
+   "[5, 10.0, 5, 4.0]",
+   "[5, 10.0, 5, 3.0]",
+   "[5, 15, 5, 4.0]",
+   "[4, 10.0, 5, 4.0]",
+   "[5, 10.0, 7, 4.0]"
+  ],
+  "correct": 1,
+  "explanation": "A max-heap of the lower half and a min-heap of the upper half keep the median at the tops.",
+  "code": "import heapq\ndef median_stream(xs):\n    lo, hi, out = [], [], []\n    for x in xs:\n        heapq.heappush(lo, -x)\n        heapq.heappush(hi, -heapq.heappop(lo))\n        if len(hi) > len(lo):\n            heapq.heappush(lo, -heapq.heappop(hi))\n        out.append(-lo[0] if len(lo) > len(hi) else (-lo[0] + hi[0]) / 2)\n    return out\nprint(median_stream([5, 15, 1, 3]))",
+  "lang": "python"
+ }
+]

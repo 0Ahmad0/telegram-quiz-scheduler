@@ -173,6 +173,9 @@ All settings live in the local `.env` file. Restart the bot after changing it.
 | `GEMINI_THINKING` | | `low` | `minimal`, `low`, `medium`, `high` or `default`. Higher is slower but more careful. |
 | `GEMINI_PROXY` | | | Optional `http(s)://` proxy for Gemini requests. |
 | `COURSE_CONTEXT` | | | Short note about your audience or subject (up to 500 characters) added to the AI prompt, e.g. "first-year students, biology chapter 3". |
+| `STARS_PRICE` | | `100` | Price in Telegram Stars to unlock the quiz bank after the free 50 questions. |
+| `PAY_CONTACT` | | developer's Telegram | `https://` link students open to ask you for manual activation. |
+| `EMOJI_<NAME>` | | | Optional premium (custom) emoji id for a button or title, e.g. `EMOJI_BANK=5368324170671202286`. Get ids with `/emoji`. Names: `BANK`, `CPP`, `JAVA`, `PYTHON`, `ALGORITHMS`, `PROBLEM_SOLVING`, `NEXT`, `START`, `SECTIONS`, `RESTART`, `STAR`, `CONTACT`, `REQUEST`, `STATS`, `LOCK`, `TROPHY`, `CHECK`, `BACK`, `GIFT`, `CHART`, `USERS`, `NEW`, `FIRE`. |
 
 <details>
 <summary>Upgrading from the old fixed-group setup</summary>
@@ -191,6 +194,11 @@ Older versions used `TEST_GROUP_ID`, `COURSE_GROUP_ID` (with `ALLOW_COURSE_PUBLI
 | Group | `/start@your_bot` or `/menu@your_bot` | Opens the menu in the owner's private chat; nothing is posted in the group. |
 | Group | `/register@your_bot` | Adds a group the bot was already in before this version. Send it from an owner account. |
 | Forum topic | `/here@your_bot [name]` | Adds an existing topic to the list. Send it inside the topic. New topics are picked up on their own. |
+| Private chat | `/quiz` | Opens the programming quiz bank (everyone). |
+| Private chat | `/stats` | Visitor numbers (owners only). |
+| Private chat | `/activate <user id>` / `/deactivate <user id>` | Unlocks or locks the quiz bank for a student (owners only). |
+| Private chat | `/emoji` + premium emoji | Lists the ids of the custom emoji in your message, for `EMOJI_<NAME>` (owners only). |
+| Private chat | `/paysupport`, `/terms` | Payment help and terms, as Telegram asks of bots that sell with Stars. |
 
 ## 🤖 AI drafting (optional)
 
@@ -237,6 +245,21 @@ Every send, now or scheduled, ends on the main menu with a one-line result. If T
 > [!IMPORTANT]
 > The computer must be awake, online and running the bot when a quiz is due. A time that passed while the bot was off, or a send more than 30 seconds late, is marked **Missed** and is not posted automatically; you can put it back on the list and pick a new time. An **Unconfirmed** send is never retried, so check the group yourself first.
 
+## 🎓 Programming quiz bank
+
+Everyone who opens the bot in private gets **Programming quizzes** on the menu: C++, Java, Python, Algorithms & logic, and Problem solving, 150 questions each (20 easy, 30 medium, 60 hard, 40 expert).
+
+- Each student gets their own random order. The first 50 questions of a section mix 10 easy, 20 medium, 10 hard and 10 expert; after that the levels climb from easy to expert.
+- Questions come as quiz polls with 4 to 6 close options and the right answer in a different place each time. Code goes first in its own code block. Progress per section and level is saved.
+- **Free limit:** 50 questions in total across all sections. Then the student can pay with **Telegram Stars** (`STARS_PRICE`, unlocked at once) or tap **Ask the developer to activate**, which sends you their id with an **Activate** button. Owners are never limited.
+- **Visitors:** owners see a **Statistics** button with total users, active today and this week, and new today and this week.
+- **Premium look:** buttons use Telegram's colored styles. Set `EMOJI_<NAME>` ids to show premium emoji (the bot's owner account needs Telegram Premium); if Telegram refuses them, the bot falls back to normal emoji by itself.
+
+The questions live in `question_bank/*.json`. Every code question was run with the real compiler or interpreter and its printed output matched the right option. Read through the concept questions before going live.
+
+> [!WARNING]
+> If a group sees the bot repeat members' messages, another program is running with the same bot token. This bot never answers ordinary group messages. Revoke the token in @BotFather, put the new one in `.env`, and start only this bot. The bot also stops at start-up if the token is connected to a webhook somewhere else.
+
 ## 🔐 Privacy and data
 
 - Drafts, the scheduling queue, the group list and language choice are stored locally in `data/` (git-ignored).
@@ -250,6 +273,8 @@ telegram-quiz-scheduler/
 ├── bot.py             # Bot, menus, drafts, groups and publishing
 ├── quiz_ai.py         # Gemini and Ollama drafting, time parsing
 ├── quiz_schedule.py   # Scheduling queue and poll posting
+├── quiz_bank.py       # Programming quiz bank, paywall, Stars and visitor stats
+├── question_bank/     # 150 questions per section (JSON)
 ├── setup_ids.py       # One-time owner ID setup
 ├── tests/             # Offline test suite
 ├── assets/            # Bot avatar (general, plus a C++ variant)
@@ -274,6 +299,8 @@ telegram-quiz-scheduler/
 - **💻 الكود مرتّب:** أسئلة البرمجة بأي لغة، الكود بينبعت برسالة لحاله بصندوق كود، والتصويت تحته.
 - **📋 القائمة بترجع لحالها:** بعد كل إرسال لغروب أو موضوع، أو كويز مجدول نزل، بيوصلك سطر بالنتيجة (ومع السبب إذا تيليغرام رفض) والقائمة تحته. وإذا ابعتت `/start@البوت` بالغروب بتفتحلك القائمة بالخاص.
 - **🛡 أمان:** بس المالكين بـ `ADMIN_IDS` بيجهّزوا وبينشروا. التصويت ظاهر افتراضياً مع تنبيه وزر «خليه مجهول».
+- **🎓 اختبارات البرمجة للكل:** C++ وJava وPython والخوارزميات والمنطق وحل المشكلات، ١٥٠ سؤال لكل قسم بترتيب عشوائي ومتدرّج. أول ٥٠ سؤال مجاناً (١٠ سهل، ٢٠ جيد، ١٠ صعب، ١٠ صعب جداً)، وبعدها الدفع بنجوم تيليغرام أو طلب تفعيل منك (`/activate`).
+- **📊 عدد الزوار:** زر للمالكين فيه كل المستخدمين، واللي فاتوا اليوم وهالأسبوع، والجداد.
 
 ### التشغيل بسرعة
 

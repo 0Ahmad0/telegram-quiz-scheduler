@@ -1,0 +1,2433 @@
+[
+ {
+  "id": "problem_solving-001",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "eulb si yks eht",
+   "blue is the sky",
+   "the sky is blue",
+   "blue sky is the",
+   "blue is sky the"
+  ],
+  "correct": 4,
+  "explanation": "split() with no argument drops extra spaces, then the word order is reversed.",
+  "code": "def reverse_words(s):\n    return \" \".join(s.split()[::-1])\nprint(reverse_words(\"  the sky   is blue \"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-002",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "False False",
+   "True True",
+   "False True",
+   "True Fales",
+   "Treu False",
+   "True False"
+  ],
+  "correct": 5,
+  "explanation": "After keeping only letters and digits in lower case, the first is a palindrome and the second is not.",
+  "code": "def is_pal(s):\n    t = [c.lower() for c in s if c.isalnum()]\n    return t == t[::-1]\nprint(is_pal(\"A man, a plan, a canal: Panama\"), is_pal(\"race a car\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-003",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "12F4B6",
+   "12FB4BF",
+   "123456",
+   "12F4BF",
+   "12F6BF"
+  ],
+  "correct": 3,
+  "explanation": "Multiples of 3 give F and multiples of 5 give B; other numbers are printed as digits.",
+  "code": "def fizz(n):\n    return \"\".join(\"FB\"[0:(i % 3 == 0)] + \"FB\"[1:1 + (i % 5 == 0)] or str(i) for i in range(1, n + 1))\nprint(fizz(6))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-004",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "6",
+   "0",
+   "2",
+   "1",
+   "3"
+  ],
+  "correct": 2,
+  "explanation": "The numbers 0..5 sum to 15, and the list sums to 13.",
+  "code": "def missing(a):\n    n = len(a)\n    return n * (n + 1) // 2 - sum(a)\nprint(missing([3, 0, 1, 4, 5]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-005",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "0 -1",
+   "2 -1",
+   "2 0",
+   "3 -1",
+   "2 -2"
+  ],
+  "correct": 1,
+  "explanation": "\"v\" at index 2 is the first character that appears only once.",
+  "code": "def first_unique(s):\n    from collections import Counter\n    c = Counter(s)\n    for i, ch in enumerate(s):\n        if c[ch] == 1:\n            return i\n    return -1\nprint(first_unique(\"loveleetcode\"), first_unique(\"aabb\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-006",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "True False",
+   "False True",
+   "True True",
+   "False False",
+   "True Flase",
+   "True Fales"
+  ],
+  "correct": 0,
+  "explanation": "A set removes duplicates, so a shorter set means a repeated value.",
+  "code": "def has_dup(a):\n    return len(set(a)) != len(a)\nprint(has_dup([1, 2, 3, 1]), has_dup([1, 2, 3, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-007",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 3, 12, 0, 0]",
+   "[0, 0, 1, 3, 12]",
+   "[1, 3, 12]",
+   "[12, 3, 1, 0, 0]",
+   "[1, 3, 12, 1, 0]"
+  ],
+  "correct": 0,
+  "explanation": "Non-zero values keep their order at the front; zeros fill the rest.",
+  "code": "def move_zeros(a):\n    k = 0\n    for x in a:\n        if x:\n            a[k] = x\n            k += 1\n    for i in range(k, len(a)):\n        a[i] = 0\n    return a\nprint(move_zeros([0, 1, 0, 3, 12]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-008",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "6",
+   "3",
+   "7",
+   "5"
+  ],
+  "correct": 4,
+  "explanation": "The vowels are o, a, i, I and u.",
+  "code": "def count_vowels(s):\n    return sum(ch in \"aeiou\" for ch in s.lower())\nprint(count_vowels(\"Programming Is Fun\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-009",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "29",
+   "11",
+   "9",
+   "3",
+   "2",
+   "4"
+  ],
+  "correct": 4,
+  "explanation": "9+8+7+5 = 29, then 2+9 = 11, then 1+1 = 2.",
+  "code": "def digits_sum(n):\n    while n >= 10:\n        n = sum(map(int, str(n)))\n    return n\nprint(digits_sum(9875))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-010",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "False False",
+   "True True",
+   "False True",
+   "True False",
+   "Treu False",
+   "True Fasle"
+  ],
+  "correct": 3,
+  "explanation": "Two words are anagrams when their sorted letters are equal.",
+  "code": "def anagram(a, b):\n    return sorted(a) == sorted(b)\nprint(anagram(\"listen\", \"silent\"), anagram(\"rat\", \"car\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-011",
+  "level": "easy",
+  "question": "You need to check many times whether a number is in a large list. Which structure makes each check fastest on average?",
+  "options": [
+   "The list itself",
+   "A set (hash table)",
+   "A list sorted once and scanned from the start",
+   "A string with all the numbers joined"
+  ],
+  "correct": 1,
+  "explanation": "Looking up a value in a hash set is O(1) on average, compared with O(n) in a list."
+ },
+ {
+  "id": "problem_solving-012",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "5",
+   "6",
+   "4",
+   "7"
+  ],
+  "correct": 0,
+  "explanation": "Buy at 1 and sell at 6; you must buy before you sell.",
+  "code": "def max_profit(prices):\n    low, best = float(\"inf\"), 0\n    for p in prices:\n        low = min(low, p)\n        best = max(best, p - low)\n    return best\nprint(max_profit([7, 1, 5, 3, 6, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-013",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "Hello World",
+   "Hello WORLD",
+   "HELLO WORLD",
+   "hello wORLD",
+   "Hlelo WORLD",
+   "Hello WROLD"
+  ],
+  "correct": 1,
+  "explanation": "Only the first letter of each word changes; the rest stays as it was.",
+  "code": "def capitalize(s):\n    return \" \".join(w[:1].upper() + w[1:] for w in s.split(\" \"))\nprint(capitalize(\"hello wORLD\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-014",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 10] [1, 0, 0]",
+   "[1, 3, 0] [0, 0]",
+   "[1, 3, 0] [1, 0, 0]",
+   "[1, 3, 9] [1, 0, 0]",
+   "3, [1, 0] [1, 0, 0]",
+   "[1, 3, 0] [1, 2, 0]"
+  ],
+  "correct": 2,
+  "explanation": "Carry moves left through the nines; an all-nines number grows by one digit.",
+  "code": "def plus_one(d):\n    for i in range(len(d) - 1, -1, -1):\n        if d[i] < 9:\n            d[i] += 1\n            return d\n        d[i] = 0\n    return [1] + d\nprint(plus_one([1, 2, 9]), plus_one([9, 9]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-015",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "[4, 9, 9]",
+   "[4, 9]",
+   "[9, 4]",
+   "[4, 5, 8, 9]",
+   "[3, 9]",
+   "[4, 8]"
+  ],
+  "correct": 1,
+  "explanation": "The set intersection keeps each common value once.",
+  "code": "def intersect(a, b):\n    return sorted(set(a) & set(b))\nprint(intersect([4, 9, 5, 9], [9, 4, 9, 8, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-016",
+  "level": "easy",
+  "question": "A shop has a 3-litre jug and a 5-litre jug. What is the fewest number of pours (filling, emptying or pouring between jugs) to measure exactly 4 litres?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "correct": 2,
+  "explanation": "Fill 5, pour into 3, empty 3, pour the 2 into 3, fill 5, pour into 3 until full: 4 stays in the 5-litre jug."
+ },
+ {
+  "id": "problem_solving-017",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "a3b1c2d4",
+   "a3bc2d4",
+   "abcd",
+   "a3b1c2d3",
+   "a3b2c2d4",
+   "a3b1c4d4"
+  ],
+  "correct": 0,
+  "explanation": "Run-length encoding writes each character with the length of its run.",
+  "code": "def compress(s):\n    out, i = \"\", 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        out += s[i] + str(j - i)\n        i = j\n    return out\nprint(compress(\"aaabccdddd\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-018",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "9",
+   "5",
+   "None",
+   "8",
+   "7",
+   "6"
+  ],
+  "correct": 4,
+  "explanation": "Removing duplicates first means the repeated 9 does not count twice.",
+  "code": "def second_largest(a):\n    u = sorted(set(a))\n    return u[-2] if len(u) > 1 else None\nprint(second_largest([5, 9, 9, 2, 7]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-019",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "True True False",
+   "True False True",
+   "True False False",
+   "False False False",
+   "True Flase False",
+   "Ture False False"
+  ],
+  "correct": 2,
+  "explanation": "A stack checks that each closing bracket matches the most recent open one, and that none remain open.",
+  "code": "def valid_parens(s):\n    st, pairs = [], {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for ch in s:\n        if ch in pairs:\n            if not st or st.pop() != pairs[ch]:\n                return False\n        else:\n            st.append(ch)\n    return not st\nprint(valid_parens(\"{[]()}\"), valid_parens(\"([)]\"), valid_parens(\"((\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-020",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 3, 4, 7, 8, 9]",
+   "[1, 4, 7, 2, 3, 8, 9]",
+   "[1, 2, 3, 4, 7]",
+   "[1, 2, 3, 4, 8, 9]",
+   "[1, 2, 3, 6, 7, 8, 9]"
+  ],
+  "correct": 0,
+  "explanation": "Two pointers merge sorted lists in linear time, then the leftovers are added.",
+  "code": "def merge_sorted(a, b):\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            out.append(a[i]); i += 1\n        else:\n            out.append(b[j]); j += 1\n    return out + a[i:] + b[j:]\nprint(merge_sorted([1, 4, 7], [2, 3, 8, 9]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-021",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "(0, 0) (0, 1)",
+   "(0, 2) (0, 1)",
+   "(1, 2) (0, 1)",
+   "(1, 2) None",
+   "(1, 2) 1) (0,"
+  ],
+  "correct": 2,
+  "explanation": "A dictionary of seen values finds the partner in one pass, and never pairs an element with itself.",
+  "code": "def two_sum(a, t):\n    seen = {}\n    for i, x in enumerate(a):\n        if t - x in seen:\n            return seen[t - x], i\n        seen[x] = i\nprint(two_sum([3, 2, 4], 6), two_sum([3, 3], 6))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-022",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "3",
+   "12",
+   "5",
+   "7",
+   "6"
+  ],
+  "correct": 3,
+  "explanation": "The longest run of one repeated character is the five d's.",
+  "code": "def group_count(s):\n    best, cur = 1, 1\n    for i in range(1, len(s)):\n        cur = cur + 1 if s[i] == s[i - 1] else 1\n        best = max(best, cur)\n    return best\nprint(group_count(\"aabbbcddddde\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-023",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[24, 12, 6, 8]",
+   "[1, 2, 6, 24]",
+   "[24, 24, 24, 24]",
+   "[24, 12, 6], 8",
+   "[23, 12, 8, 6]",
+   "[24, 12, 8, 6]"
+  ],
+  "correct": 5,
+  "explanation": "Each position gets the product of everything to its left times everything to its right, without division.",
+  "code": "def product_except(a):\n    n = len(a)\n    out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left\n        left *= a[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right\n        right *= a[i]\n    return out\nprint(product_except([1, 2, 3, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-024",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[4, 5, 6, 7, 1, 2, 3] [2, 1]",
+   "[5, 6, 7, 1, 2, 3, 4] [2, 1]",
+   "[5, 6, 7, 1, 2, 3, 4] [1, 2]",
+   "[3, 4, 5, 6, 7, 1, 2] [2, 1]",
+   "[5, 6, 8, 1, 2, 3, 4] [2, 1]"
+  ],
+  "correct": 1,
+  "explanation": "Rotating right by k moves the last k items to the front; 5 mod 2 is 1.",
+  "code": "def rotate(a, k):\n    k %= len(a)\n    return a[-k:] + a[:-k]\nprint(rotate([1, 2, 3, 4, 5, 6, 7], 3), rotate([1, 2], 5))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-025",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "1",
+   "None",
+   "2",
+   "7",
+   "3",
+   "4"
+  ],
+  "correct": 2,
+  "explanation": "The Boyer-Moore vote cancels pairs of different values; the majority value survives.",
+  "code": "def majority(a):\n    cand, cnt = None, 0\n    for x in a:\n        if cnt == 0:\n            cand = x\n        cnt += 1 if x == cand else -1\n    return cand\nprint(majority([2, 2, 1, 1, 1, 2, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-026",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "2194",
+   "1996",
+   "1904",
+   "1994",
+   "1995",
+   "1993"
+  ],
+  "correct": 3,
+  "explanation": "M + CM + XC + IV = 1000 + 900 + 90 + 4.",
+  "code": "def roman(s):\n    v = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n    total = 0\n    for i, ch in enumerate(s):\n        if i + 1 < len(s) and v[ch] < v[s[i + 1]]:\n            total -= v[ch]\n        else:\n            total += v[ch]\n    return total\nprint(roman(\"MCMXCIV\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-027",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "MMXXIIII XLIX",
+   "MMXXIV IL",
+   "MMXXIV XXXXIX",
+   "MMXXIV XLIX",
+   "XLIX MMXXIV"
+  ],
+  "correct": 3,
+  "explanation": "Greedy from the largest value works because the table includes the subtractive pairs.",
+  "code": "def to_roman(n):\n    vals = [(1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"), (100, \"C\"), (90, \"XC\"),\n            (50, \"L\"), (40, \"XL\"), (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\")]\n    out = \"\"\n    for v, s in vals:\n        while n >= v:\n            out += s\n            n -= v\n    return out\nprint(to_roman(2024), to_roman(49))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-028",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[[1, 6], [6, 7], [8, 10], [15, 18]]",
+   "[[1, 6], [8, 10], [15, 18]]",
+   "[[1, 10], [15, 18]]",
+   "[[1, 7], [8, 10], 18]] [15,",
+   "[[1, 7], [9, 10], [15, 18]]",
+   "[[1, 7], [8, 10], [15, 18]]"
+  ],
+  "correct": 5,
+  "explanation": "After sorting by start, an interval that starts before the last one ends is merged into it.",
+  "code": "def merge_intervals(iv):\n    iv.sort()\n    out = [iv[0]]\n    for s, e in iv[1:]:\n        if s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\nprint(merge_intervals([[8, 10], [1, 3], [2, 6], [15, 18], [6, 7]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-029",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "1",
+   "5"
+  ],
+  "correct": 1,
+  "explanation": "Each new land cell starts an island, and the search sinks all land connected to it.",
+  "code": "def count_islands(g):\n    g = [list(r) for r in g]\n    def sink(r, c):\n        if 0 <= r < len(g) and 0 <= c < len(g[0]) and g[r][c] == \"1\":\n            g[r][c] = \"0\"\n            sink(r + 1, c); sink(r - 1, c); sink(r, c + 1); sink(r, c - 1)\n            return 1\n        return 0\n    return sum(sink(r, c) for r in range(len(g)) for c in range(len(g[0])))\nprint(count_islands([\"11000\", \"11000\", \"00100\", \"00011\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-030",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "'fl' ''",
+   "'flo' ''",
+   "'fl' 'd'",
+   "'f' ''",
+   "'' 'fl'"
+  ],
+  "correct": 0,
+  "explanation": "The prefix shrinks until every word starts with it.",
+  "code": "def longest_prefix(words):\n    p = words[0]\n    for w in words[1:]:\n        while not w.startswith(p):\n            p = p[:-1]\n    return p\nprint(repr(longest_prefix([\"flower\", \"flow\", \"flight\"])), repr(longest_prefix([\"dog\", \"car\"])))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-031",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "5 55",
+   "8 55",
+   "13 89",
+   "8 89",
+   "8 90"
+  ],
+  "correct": 3,
+  "explanation": "Ways to climb with steps of 1 or 2 follow the Fibonacci numbers.",
+  "code": "def climb(n):\n    a, b = 1, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\nprint(climb(5), climb(10))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-032",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "4 3",
+   "0 -1",
+   "4 -1",
+   "3 -1",
+   "4 1"
+  ],
+  "correct": 2,
+  "explanation": "One half of a rotated sorted array is always sorted, so binary search still works.",
+  "code": "def search_rotated(a, t):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        m = (lo + hi) // 2\n        if a[m] == t:\n            return m\n        if a[lo] <= a[m]:\n            if a[lo] <= t < a[m]:\n                hi = m - 1\n            else:\n                lo = m + 1\n        else:\n            if a[m] < t <= a[hi]:\n                lo = m + 1\n            else:\n                hi = m - 1\n    return -1\nprint(search_rotated([4, 5, 6, 7, 0, 1, 2], 0), search_rotated([4, 5, 6, 7, 0, 1, 2], 3))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-033",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "False True",
+   "True True",
+   "False False",
+   "True Fales",
+   "True False"
+  ],
+  "correct": 4,
+  "explanation": "19 -> 82 -> 68 -> 100 -> 1, while 2 falls into a cycle that never reaches 1.",
+  "code": "def happy(n):\n    seen = set()\n    while n != 1 and n not in seen:\n        seen.add(n)\n        n = sum(int(d) ** 2 for d in str(n))\n    return n == 1\nprint(happy(19), happy(2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-034",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "PAYPALISHIRING",
+   "PINALSIGYAHRPI",
+   "PAHNAPLSIIGYRI",
+   "PAHNAPLSIIGYIR",
+   "PAHNALPSIIGYIR"
+  ],
+  "correct": 3,
+  "explanation": "Characters are written down and up across three rows, then the rows are read in order.",
+  "code": "def zigzag(s, rows):\n    if rows == 1:\n        return s\n    out = [\"\"] * rows\n    r, step = 0, 1\n    for ch in s:\n        out[r] += ch\n        if r == 0:\n            step = 1\n        elif r == rows - 1:\n            step = -1\n        r += step\n    return \"\".join(out)\nprint(zigzag(\"PAYPALISHIRING\", 3))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-035",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "5",
+   "6"
+  ],
+  "correct": 2,
+  "explanation": "Prefix sums find [1, 2], [3], [2, 3, -2] and [3, -2, 2] in one pass.",
+  "code": "def subarray_sum(a, k):\n    from collections import defaultdict\n    seen = defaultdict(int)\n    seen[0] = 1\n    s = cnt = 0\n    for x in a:\n        s += x\n        cnt += seen[s - k]\n        seen[s] += 1\n    return cnt\nprint(subarray_sum([1, 2, 3, -2, 2], 3))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-036",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "['i', 'love']",
+   "['love', 'i']",
+   "['i', 'code']",
+   "['code', 'coding']",
+   "'love'] ['i',",
+   "['i', 'loev']"
+  ],
+  "correct": 0,
+  "explanation": "Sort by count descending, then alphabetically to break ties.",
+  "code": "def top_k(words, k):\n    from collections import Counter\n    c = Counter(words)\n    return sorted(c, key=lambda w: (-c[w], w))[:k]\nprint(top_k([\"i\", \"love\", \"code\", \"i\", \"love\", \"coding\"], 2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-037",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[4, 5, 6]",
+   "[8, 9, 6]",
+   "[2, 9, 4]",
+   "[8, 8, 4]",
+   "[8, 9, 4]"
+  ],
+  "correct": 4,
+  "explanation": "Filling a 3x3 grid in a clockwise spiral puts 8, 9, 4 in the middle row.",
+  "code": "def spiral_len(n):\n    m = [[0] * n for _ in range(n)]\n    r = c = d = 0\n    dirs = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    for k in range(1, n * n + 1):\n        m[r][c] = k\n        nr, nc = r + dirs[d][0], c + dirs[d][1]\n        if not (0 <= nr < n and 0 <= nc < n) or m[nr][nc]:\n            d = (d + 1) % 4\n            nr, nc = r + dirs[d][0], c + dirs[d][1]\n        r, c = nr, nc\n    return m[1]\nprint(spiral_len(3))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-038",
+  "level": "medium",
+  "question": "You have 8 identical-looking balls and one is heavier. What is the fewest weighings on a balance scale that always finds it?",
+  "options": [
+   "3",
+   "1",
+   "4",
+   "2"
+  ],
+  "correct": 3,
+  "explanation": "Weigh 3 against 3: either side holds it, or it is among the 2 left; one more weighing settles it."
+ },
+ {
+  "id": "problem_solving-039",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "True False",
+   "True True",
+   "False False",
+   "False True",
+   "True Fasle"
+  ],
+  "correct": 0,
+  "explanation": "\"in\" on an iterator consumes it, so letters must appear in order.",
+  "code": "def is_subseq(s, t):\n    it = iter(t)\n    return all(ch in it for ch in s)\nprint(is_subseq(\"ace\", \"abcde\"), is_subseq(\"aec\", \"abcde\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-040",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "1A2B",
+   "1A3B",
+   "0A4B",
+   "2A2B",
+   "1A5B"
+  ],
+  "correct": 1,
+  "explanation": "Only the 8 is in place; 1, 0 and 7 are present in other positions.",
+  "code": "def bulls_cows(secret, guess):\n    bulls = sum(s == g for s, g in zip(secret, guess))\n    from collections import Counter\n    common = sum((Counter(secret) & Counter(guess)).values())\n    return f\"{bulls}A{common - bulls}B\"\nprint(bulls_cows(\"1807\", \"7810\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-041",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "(9, 'bd')",
+   "(6, 'be')",
+   "(9, 'ae')",
+   "'be') (9,",
+   "(9, 'be')",
+   "(10, 'be')"
+  ],
+  "correct": 4,
+  "explanation": "The combinations come in order ad, ae, af, bd, be ...",
+  "code": "def letter_combos(digits):\n    m = {\"2\": \"abc\", \"3\": \"def\"}\n    out = [\"\"]\n    for d in digits:\n        out = [p + ch for p in out for ch in m[d]]\n    return len(out), out[4]\nprint(letter_combos(\"23\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-042",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "5 ((()))",
+   "5 (()())",
+   "6 (()())",
+   "5 ()(())",
+   "7 (()())",
+   "4 (()())"
+  ],
+  "correct": 1,
+  "explanation": "There are Catalan(3) = 5 balanced strings; the search tries \"(\" before \")\".",
+  "code": "def gen_parens(n):\n    out = []\n    def go(s, o, c):\n        if len(s) == 2 * n:\n            out.append(s)\n            return\n        if o < n:\n            go(s + \"(\", o + 1, c)\n        if c < o:\n            go(s + \")\", o, c + 1)\n    go(\"\", 0, 0)\n    return out\nr = gen_parens(3)\nprint(len(r), r[1])",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-043",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False False",
+   "False True",
+   "True Fasle",
+   "True False"
+  ],
+  "correct": 4,
+  "explanation": "Track the farthest reachable index; the second array gets stuck at the 0.",
+  "code": "def jump(a):\n    reach = 0\n    for i, x in enumerate(a):\n        if i > reach:\n            return False\n        reach = max(reach, i + x)\n    return True\nprint(jump([2, 3, 1, 1, 4]), jump([3, 2, 1, 0, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-044",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "True False",
+   "True True",
+   "False False",
+   "False True",
+   "True Flase",
+   "Ture False"
+  ],
+  "correct": 0,
+  "explanation": "The mapping is one-to-one only if letters, words and letter-word pairs all have the same count.",
+  "code": "def word_pattern(p, s):\n    w = s.split()\n    return len(p) == len(w) and len(set(p)) == len(set(w)) == len(set(zip(p, w)))\nprint(word_pattern(\"abba\", \"dog cat cat dog\"), word_pattern(\"abba\", \"dog dog dog dog\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-045",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "(1, 1) None",
+   "(1, 1) (3, 3)",
+   "(0, 1) None",
+   "(1, 2) None",
+   "(1, 3) None"
+  ],
+  "correct": 0,
+  "explanation": "Starting at the top-right corner, each step removes a row or a column.",
+  "code": "def mat_search(m, t):\n    r, c = 0, len(m[0]) - 1\n    while r < len(m) and c >= 0:\n        if m[r][c] == t:\n            return (r, c)\n        if m[r][c] > t:\n            c -= 1\n        else:\n            r += 1\n    return None\nm = [[1, 4, 7, 11], [2, 5, 8, 12], [3, 6, 9, 16], [10, 13, 14, 17]]\nprint(mat_search(m, 5), mat_search(m, 15))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-046",
+  "level": "medium",
+  "question": "A frog is at the bottom of a 10 m well. Each day it climbs 3 m and each night it slides back 2 m. On which day does it get out?",
+  "options": [
+   "Day 10",
+   "Day 7",
+   "Day 9",
+   "Day 8",
+   "Day 5"
+  ],
+  "correct": 3,
+  "explanation": "After 7 days and nights it is at 7 m; on day 8 it climbs 3 m and reaches the top before sliding."
+ },
+ {
+  "id": "problem_solving-047",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  "correct": 0,
+  "explanation": "Three papers have at least 3 citations each, but not four with at least 4.",
+  "code": "def h_index(c):\n    c.sort(reverse=True)\n    return sum(1 for i, x in enumerate(c) if x >= i + 1)\nprint(h_index([3, 0, 6, 1, 5]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-048",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "True False",
+   "False False",
+   "False True",
+   "True Flase"
+  ],
+  "correct": 1,
+  "explanation": "Courses can be finished unless the prerequisite graph has a cycle.",
+  "code": "def can_finish(n, pre):\n    g = [[] for _ in range(n)]\n    for a, b in pre:\n        g[b].append(a)\n    state = [0] * n\n    def cyc(u):\n        if state[u] == 1:\n            return True\n        if state[u] == 2:\n            return False\n        state[u] = 1\n        if any(cyc(v) for v in g[u]):\n            return True\n        state[u] = 2\n        return False\n    return not any(cyc(u) for u in range(n))\nprint(can_finish(2, [[1, 0]]), can_finish(2, [[1, 0], [0, 1]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-049",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 1, 4, 2, 1, 1, 0, 1]",
+   "[1, 1, 3, 2, 1, 1, 0, 0]",
+   "[1, 1, 4, 2, 1, 1, 0, 0]",
+   "[1, 1, 4, 1, 1, 1, 0, 0]",
+   "1, [1, 4, 2, 1, 1, 0, 0]",
+   "[1, 1, 2, 4, 1, 1, 0, 0]"
+  ],
+  "correct": 2,
+  "explanation": "A stack holds days still waiting for a warmer day; each answer is the gap in days.",
+  "code": "def daily_temps(t):\n    res, st = [0] * len(t), []\n    for i, x in enumerate(t):\n        while st and t[st[-1]] < x:\n            j = st.pop()\n            res[j] = i - j\n        st.append(i)\n    return res\nprint(daily_temps([73, 74, 75, 71, 69, 72, 76, 73]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-050",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 0, 1, 2, 1, 2]",
+   "[2, 2, 1, 1, 0, 0]",
+   "[0, 0, 1, 1, 2, 2]",
+   "[0, 1, 0, 1, 2, 2]",
+   "[0, 0, 1, 1, 4, 2]"
+  ],
+  "correct": 2,
+  "explanation": "The Dutch national flag method sorts 0, 1 and 2 in one pass with three pointers.",
+  "code": "def sort_colors(a):\n    lo, i, hi = 0, 0, len(a) - 1\n    while i <= hi:\n        if a[i] == 0:\n            a[lo], a[i] = a[i], a[lo]; lo += 1; i += 1\n        elif a[i] == 2:\n            a[hi], a[i] = a[i], a[hi]; hi -= 1\n        else:\n            i += 1\n    return a\nprint(sort_colors([2, 0, 2, 1, 1, 0]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-051",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "5",
+   "7",
+   "6",
+   "8"
+  ],
+  "correct": 2,
+  "explanation": "Each bar holds water up to the smaller of the highest bars on its left and right.",
+  "code": "def trap(h):\n    l, r = 0, len(h) - 1\n    lm = rm = water = 0\n    while l < r:\n        if h[l] < h[r]:\n            lm = max(lm, h[l]); water += lm - h[l]; l += 1\n        else:\n            rm = max(rm, h[r]); water += rm - h[r]; r -= 1\n    return water\nprint(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-052",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "56",
+   "40",
+   "49",
+   "64",
+   "50"
+  ],
+  "correct": 2,
+  "explanation": "Lines at index 1 (8) and 8 (7) hold 7 * 7 = 49; moving the shorter line is the only way to improve.",
+  "code": "def container(h):\n    l, r, best = 0, len(h) - 1, 0\n    while l < r:\n        best = max(best, min(h[l], h[r]) * (r - l))\n        if h[l] < h[r]:\n            l += 1\n        else:\n            r -= 1\n    return best\nprint(container([1, 8, 6, 2, 5, 4, 8, 3, 7]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-053",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[(-1, 0, 1), (-1, -1, 2)]",
+   "[(-1, -1, 2), (-1, 0, 1)]",
+   "[(-1, -1, 2), (-1, 0, 1), (-1, 0, 1)]",
+   "[(-4, 2, 2), (-1, 0, 1)]",
+   "[(-1, 2), -1, (-1, 0, 1)]",
+   "[(-1, 1, 2), (-1, 0, 1)]"
+  ],
+  "correct": 1,
+  "explanation": "Sorting, then two pointers for each first value, finds the triplets; skipping equal values removes duplicates.",
+  "code": "def three_sum(a):\n    a.sort()\n    out = []\n    for i in range(len(a) - 2):\n        if i and a[i] == a[i - 1]:\n            continue\n        l, r = i + 1, len(a) - 1\n        while l < r:\n            s = a[i] + a[l] + a[r]\n            if s < 0:\n                l += 1\n            elif s > 0:\n                r -= 1\n            else:\n                out.append((a[i], a[l], a[r]))\n                while l < r and a[l] == a[l + 1]:\n                    l += 1\n                l += 1; r -= 1\n    return out\nprint(three_sum([-1, 0, 1, 2, -1, -4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-054",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "ADOBEC",
+   "CODEBA",
+   "BECODEBA",
+   "BANC",
+   "BACN"
+  ],
+  "correct": 3,
+  "explanation": "A sliding window grows until it covers every needed letter, then shrinks from the left.",
+  "code": "def min_window(s, t):\n    from collections import Counter\n    need, missing = Counter(t), len(t)\n    l = 0\n    best = (0, float(\"inf\"))\n    for r, ch in enumerate(s, 1):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n        if missing == 0:\n            while need[s[l]] < 0:\n                need[s[l]] += 1\n                l += 1\n            if r - l < best[1] - best[0]:\n                best = (l, r)\n            need[s[l]] += 1\n            missing += 1\n            l += 1\n    return s[best[0]:best[1]] if best[1] != float(\"inf\") else \"\"\nprint(min_window(\"ADOBECODEBANC\", \"ABC\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-055",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "5",
+   "3",
+   "7",
+   "6",
+   "4"
+  ],
+  "correct": 4,
+  "explanation": "With one change, \"AABA\" becomes \"AAAA\"; no window of five can be made all equal.",
+  "code": "def char_replace(s, k):\n    from collections import Counter\n    c = Counter()\n    l = best = top = 0\n    for r, ch in enumerate(s):\n        c[ch] += 1\n        top = max(top, c[ch])\n        if r - l + 1 - top > k:\n            c[s[l]] -= 1\n            l += 1\n        best = max(best, r - l + 1)\n    return best\nprint(char_replace(\"AABABBA\", 1))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-056",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True False",
+   "True True",
+   "False False",
+   "False True",
+   "True Fales"
+  ],
+  "correct": 0,
+  "explanation": "ok[i] says whether the first i letters split into dictionary words; \"catsandog\" leaves \"og\".",
+  "code": "def word_break(s, words):\n    ok = [True] + [False] * len(s)\n    for i in range(1, len(s) + 1):\n        ok[i] = any(ok[j] and s[j:i] in words for j in range(i))\n    return ok[-1]\nprint(word_break(\"applepenapple\", {\"apple\", \"pen\"}), word_break(\"catsandog\", {\"cats\", \"dog\", \"sand\", \"and\", \"cat\"}))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-057",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 1 2",
+   "3 0 2",
+   "2 0 2",
+   "3 0 3",
+   "3 2 0"
+  ],
+  "correct": 1,
+  "explanation": "\"226\" is BZ, VF or BBF; a leading zero cannot be decoded; \"11106\" is AAJF or KJF.",
+  "code": "def decode_ways(s):\n    a, b = 1, 1 if s[0] != \"0\" else 0\n    for i in range(1, len(s)):\n        c = 0\n        if s[i] != \"0\":\n            c += b\n        if 10 <= int(s[i - 1:i + 1]) <= 26:\n            c += a\n        a, b = b, c\n    return b\nprint(decode_ways(\"226\"), decode_ways(\"06\"), decode_ways(\"11106\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-058",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "12 3",
+   "11 4",
+   "13 4",
+   "14 4",
+   "12 5",
+   "12 4"
+  ],
+  "correct": 5,
+  "explanation": "Houses 2 + 9 + 1 give 12; in the second street the two ends give 4.",
+  "code": "def rob(a):\n    take = skip = 0\n    for x in a:\n        take, skip = skip + x, max(take, skip)\n    return max(take, skip)\nprint(rob([2, 7, 9, 3, 1]), rob([2, 1, 1, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-059",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 4",
+   "4 4",
+   "3 3",
+   "4 5",
+   "5 4"
+  ],
+  "correct": 0,
+  "explanation": "On a circle the first and last houses are neighbours, so solve without one end, then without the other.",
+  "code": "def rob_circle(a):\n    def line(b):\n        take = skip = 0\n        for x in b:\n            take, skip = skip + x, max(take, skip)\n        return max(take, skip)\n    return max(a[0], line(a[1:]), line(a[:-1]))\nprint(rob_circle([2, 3, 2]), rob_circle([1, 2, 3, 1]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-060",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "6",
+   "3",
+   "4",
+   "1",
+   "2"
+  ],
+  "correct": 4,
+  "explanation": "The middle obstacle leaves only the paths around the top-right and the bottom-left.",
+  "code": "def unique_paths_obst(g):\n    dp = [0] * len(g[0])\n    dp[0] = 1\n    for row in g:\n        for j, cell in enumerate(row):\n            if cell:\n                dp[j] = 0\n            elif j:\n                dp[j] += dp[j - 1]\n    return dp[-1]\nprint(unique_paths_obst([[0, 0, 0], [0, 1, 0], [0, 0, 0]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-061",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8",
+   "6",
+   "7",
+   "11",
+   "9"
+  ],
+  "correct": 2,
+  "explanation": "The cheapest path is 1 -> 3 -> 1 -> 1 -> 1.",
+  "code": "def min_path(g):\n    R, C = len(g), len(g[0])\n    for i in range(R):\n        for j in range(C):\n            if i or j:\n                g[i][j] += min(g[i - 1][j] if i else float(\"inf\"), g[i][j - 1] if j else float(\"inf\"))\n    return g[-1][-1]\nprint(min_path([[1, 3, 1], [1, 5, 1], [4, 2, 1]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-062",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "9",
+   "6",
+   "2",
+   "4",
+   "5",
+   "3"
+  ],
+  "correct": 3,
+  "explanation": "The largest all-ones square has side 2; dp stores the side of the square ending at each cell.",
+  "code": "def max_square(m):\n    R, C = len(m), len(m[0])\n    dp = [[0] * (C + 1) for _ in range(R + 1)]\n    best = 0\n    for i in range(R):\n        for j in range(C):\n            if m[i][j] == \"1\":\n                dp[i + 1][j + 1] = 1 + min(dp[i][j], dp[i][j + 1], dp[i + 1][j])\n                best = max(best, dp[i + 1][j + 1])\n    return best * best\nprint(max_square([\"10100\", \"10111\", \"11111\", \"10010\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-063",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False False",
+   "False True",
+   "True Fasle",
+   "True False",
+   "True Flase"
+  ],
+  "correct": 4,
+  "explanation": "[1, 5, 5] and [11] both sum to 11; the second list sums to 11, which is odd.",
+  "code": "def partition_equal(a):\n    s = sum(a)\n    if s % 2:\n        return False\n    reach = {0}\n    for x in a:\n        reach |= {r + x for r in reach}\n    return s // 2 in reach\nprint(partition_equal([1, 5, 11, 5]), partition_equal([1, 2, 3, 5]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-064",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "5",
+   "10",
+   "1",
+   "7"
+  ],
+  "correct": 1,
+  "explanation": "Exactly one of the five ones must be negative, and there are 5 ways to choose it.",
+  "code": "def target_sum(a, t):\n    from collections import Counter\n    ways = Counter({0: 1})\n    for x in a:\n        nxt = Counter()\n        for s, c in ways.items():\n            nxt[s + x] += c\n            nxt[s - x] += c\n        ways = nxt\n    return ways[t]\nprint(target_sum([1, 1, 1, 1, 1], 3))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-065",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 2",
+   "4 1",
+   "5 2",
+   "4 2",
+   "2 4"
+  ],
+  "correct": 3,
+  "explanation": "The longest palindromic subsequences are \"bbbb\" and \"bb\"; letters need not be adjacent.",
+  "code": "def lps_len(s):\n    n = len(s)\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):\n        dp[i][i] = 1\n        for j in range(i + 1, n):\n            dp[i][j] = dp[i + 1][j - 1] + 2 if s[i] == s[j] else max(dp[i + 1][j], dp[i][j - 1])\n    return dp[0][-1]\nprint(lps_len(\"bbbab\"), lps_len(\"cbbd\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-066",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "True False",
+   "False False",
+   "False True",
+   "Treu False"
+  ],
+  "correct": 1,
+  "explanation": "dp[i][j] says whether the first i letters of a and j letters of b can form the first i + j letters of c.",
+  "code": "def interleave(a, b, c):\n    if len(a) + len(b) != len(c):\n        return False\n    dp = [[False] * (len(b) + 1) for _ in range(len(a) + 1)]\n    dp[0][0] = True\n    for i in range(len(a) + 1):\n        for j in range(len(b) + 1):\n            if i and a[i - 1] == c[i + j - 1] and dp[i - 1][j]:\n                dp[i][j] = True\n            if j and b[j - 1] == c[i + j - 1] and dp[i][j - 1]:\n                dp[i][j] = True\n    return dp[-1][-1]\nprint(interleave(\"aabcc\", \"dbbca\", \"aadbbcbcac\"), interleave(\"aabcc\", \"dbbca\", \"aadbbbaccc\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-067",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True True",
+   "False False True",
+   "True False False",
+   "True False True",
+   "True Flase True",
+   "True Fasle True"
+  ],
+  "correct": 3,
+  "explanation": "\"*\" matches any sequence and \"?\" one character; \"acdcb\" has no way to match \"a*c?b\".",
+  "code": "def wildcard(s, p):\n    dp = [[False] * (len(p) + 1) for _ in range(len(s) + 1)]\n    dp[0][0] = True\n    for j in range(1, len(p) + 1):\n        dp[0][j] = dp[0][j - 1] and p[j - 1] == \"*\"\n    for i in range(1, len(s) + 1):\n        for j in range(1, len(p) + 1):\n            if p[j - 1] == \"*\":\n                dp[i][j] = dp[i - 1][j] or dp[i][j - 1]\n            else:\n                dp[i][j] = dp[i - 1][j - 1] and p[j - 1] in (s[i - 1], \"?\")\n    return dp[-1][-1]\nprint(wildcard(\"adceb\", \"*a*b\"), wildcard(\"acdcb\", \"a*c?b\"), wildcard(\"aa\", \"*\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-068",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True True",
+   "False False True",
+   "True False False",
+   "True False True",
+   "True Flase True"
+  ],
+  "correct": 3,
+  "explanation": "\"x*\" means zero or more x; \"c*\" can match nothing, and \".*\" matches any string.",
+  "code": "def regex(s, p):\n    from functools import lru_cache\n    @lru_cache(None)\n    def m(i, j):\n        if j == len(p):\n            return i == len(s)\n        first = i < len(s) and p[j] in (s[i], \".\")\n        if j + 1 < len(p) and p[j + 1] == \"*\":\n            return m(i, j + 2) or (first and m(i + 1, j))\n        return first and m(i + 1, j + 1)\n    return m(0, 0)\nprint(regex(\"aab\", \"c*a*b\"), regex(\"mississippi\", \"mis*is*p*.\"), regex(\"ab\", \".*\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-069",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8 8",
+   "6 3",
+   "6 4",
+   "8 4",
+   "6 6"
+  ],
+  "correct": 2,
+  "explanation": "With duplicates, a repeated value extends only the subsets made in the previous step.",
+  "code": "def subsets_dup(a):\n    a.sort()\n    out = [[]]\n    start = 0\n    for i, x in enumerate(a):\n        begin = start if i and x == a[i - 1] else 0\n        start = len(out)\n        out += [s + [x] for s in out[begin:]]\n    return len(out)\nprint(subsets_dup([1, 2, 2]), subsets_dup([2, 2, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-070",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[[2, 2, 3], [7]] 2",
+   "[[7], [2, 2, 3]] 3",
+   "[[2, 2, 3], [3, 2, 2], [7]] 3",
+   "[[2, 2, 5], [7]] 3",
+   "[[2, 2, 3], [7]] 3",
+   "[[2, 2, [7]] 3], 3"
+  ],
+  "correct": 4,
+  "explanation": "Starting each search at the current index allows reuse but never lists the same set twice.",
+  "code": "def combo_sum(cands, t):\n    out = []\n    def go(i, rem, path):\n        if rem == 0:\n            out.append(path)\n            return\n        for j in range(i, len(cands)):\n            if cands[j] <= rem:\n                go(j, rem - cands[j], path + [cands[j]])\n    go(0, t, [])\n    return out\nprint(combo_sum([2, 3, 6, 7], 7), len(combo_sum([2, 3, 5], 8)))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-071",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 4 96",
+   "1 4 92",
+   "2 6 92",
+   "4 4 92",
+   "2 4 92"
+  ],
+  "correct": 4,
+  "explanation": "Backtracking places one queen per row, tracking used columns and both diagonals.",
+  "code": "def n_queens(n):\n    cols, d1, d2 = set(), set(), set()\n    def go(r):\n        if r == n:\n            return 1\n        total = 0\n        for c in range(n):\n            if c in cols or r - c in d1 or r + c in d2:\n                continue\n            cols.add(c); d1.add(r - c); d2.add(r + c)\n            total += go(r + 1)\n            cols.remove(c); d1.remove(r - c); d2.remove(r + c)\n        return total\n    return go(0)\nprint(n_queens(4), n_queens(6), n_queens(8))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-072",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True False",
+   "True False False",
+   "True True True",
+   "False True False",
+   "True Ture False",
+   "True Treu False"
+  ],
+  "correct": 0,
+  "explanation": "A cell may not be used twice, so \"ABCB\" would need to reuse the B.",
+  "code": "def word_search(board, word):\n    R, C = len(board), len(board[0])\n    def go(r, c, k):\n        if k == len(word):\n            return True\n        if not (0 <= r < R and 0 <= c < C) or board[r][c] != word[k]:\n            return False\n        tmp, board[r][c] = board[r][c], \"#\"\n        ok = any(go(r + dr, c + dc, k + 1) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)))\n        board[r][c] = tmp\n        return ok\n    return any(go(r, c, 0) for r in range(R) for c in range(C))\nb = [list(\"ABCE\"), list(\"SFCS\"), list(\"ADEE\")]\nprint(word_search(b, \"ABCCED\"), word_search(b, \"SEE\"), word_search(b, \"ABCB\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-073",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2",
+   "6"
+  ],
+  "correct": 0,
+  "explanation": "A min-heap of size k keeps the k largest values; its top is the k-th largest. Sorted: 6, 5, 5, 4.",
+  "code": "def kth_largest(a, k):\n    import heapq\n    h = []\n    for x in a:\n        heapq.heappush(h, x)\n        if len(h) > k:\n            heapq.heappop(h)\n    return h[0]\nprint(kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-074",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 1",
+   "2 1",
+   "2 3",
+   "2 2",
+   "1 1",
+   "1 2"
+  ],
+  "correct": 1,
+  "explanation": "A heap of end times reuses the room that frees up first; a meeting may start when another ends.",
+  "code": "def meeting_rooms(iv):\n    import heapq\n    iv.sort()\n    ends = []\n    for s, e in iv:\n        if ends and ends[0] <= s:\n            heapq.heapreplace(ends, e)\n        else:\n            heapq.heappush(ends, e)\n    return len(ends)\nprint(meeting_rooms([[0, 30], [5, 10], [15, 20]]), meeting_rooms([[1, 5], [5, 8], [8, 9]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-075",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 2",
+   "1 1",
+   "1 2",
+   "0 2",
+   "3 2",
+   "2 1"
+  ],
+  "correct": 2,
+  "explanation": "Greedily keeping the interval that ends first leaves the most room for the rest.",
+  "code": "def erase_overlap(iv):\n    iv.sort(key=lambda x: x[1])\n    end, keep = float(\"-inf\"), 0\n    for s, e in iv:\n        if s >= end:\n            keep += 1\n            end = e\n    return len(iv) - keep\nprint(erase_overlap([[1, 2], [2, 3], [3, 4], [1, 3]]), erase_overlap([[1, 2], [1, 2], [1, 2]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-076",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4 -1",
+   "3 0",
+   "0 -1",
+   "3 1",
+   "3 -2",
+   "3 -1"
+  ],
+  "correct": 5,
+  "explanation": "If the tank goes negative at i, no station up to i can be the start, so start after it.",
+  "code": "def gas_station(gas, cost):\n    if sum(gas) < sum(cost):\n        return -1\n    start = tank = 0\n    for i in range(len(gas)):\n        tank += gas[i] - cost[i]\n        if tank < 0:\n            start, tank = i + 1, 0\n    return start\nprint(gas_station([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]), gas_station([2, 3, 4], [3, 4, 3]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-077",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "5 5",
+   "5 4",
+   "4 4",
+   "6 4",
+   "7 4"
+  ],
+  "correct": 1,
+  "explanation": "Two passes satisfy left and right neighbours: [2, 1, 2] and [1, 2, 1].",
+  "code": "def candy(r):\n    c = [1] * len(r)\n    for i in range(1, len(r)):\n        if r[i] > r[i - 1]:\n            c[i] = c[i - 1] + 1\n    for i in range(len(r) - 2, -1, -1):\n        if r[i] > r[i + 1]:\n            c[i] = max(c[i], c[i + 1] + 1)\n    return sum(c)\nprint(candy([1, 0, 2]), candy([1, 2, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-078",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8 6",
+   "6 6",
+   "8 8",
+   "7 6",
+   "8 7",
+   "6 8"
+  ],
+  "correct": 0,
+  "explanation": "A B _ A B _ A B: the most frequent tasks need gaps of n between repeats.",
+  "code": "def task_sched(tasks, n):\n    from collections import Counter\n    c = Counter(tasks).values()\n    m = max(c)\n    k = sum(1 for v in c if v == m)\n    return max(len(tasks), (m - 1) * (n + 1) + k)\nprint(task_sched(list(\"AAABBB\"), 2), task_sched(list(\"AAABBB\"), 0))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-079",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, -1, 3, 4]",
+   "[1, -1, -1, 3, 4]",
+   "[1, -1, 1, 3, 4]",
+   "[1, -1, -1, -1, 4]",
+   "[1, -1, -1, 4, 4]",
+   "-1, [1, -1, 3, 4]"
+  ],
+  "correct": 1,
+  "explanation": "Reading key 1 makes key 2 the least recently used, so 3 evicts 2 and then 4 evicts 1.",
+  "code": "def lru_demo():\n    from collections import OrderedDict\n    cache, cap, out = OrderedDict(), 2, []\n    def get(k):\n        if k not in cache:\n            return -1\n        cache.move_to_end(k)\n        return cache[k]\n    def put(k, v):\n        cache[k] = v\n        cache.move_to_end(k)\n        if len(cache) > cap:\n            cache.popitem(last=False)\n    put(1, 1); put(2, 2); out.append(get(1)); put(3, 3); out.append(get(2)); put(4, 4)\n    out += [get(1), get(3), get(4)]\n    return out\nprint(lru_demo())",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-080",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[-3, 0, -3]",
+   "[-2, 0, -2]",
+   "[-3, -2, -2]",
+   "[-3, 0, -2]",
+   "[-3, -1, -2]",
+   "0, [-3, -2]"
+  ],
+  "correct": 3,
+  "explanation": "Each stack entry stores the minimum so far, so getting the minimum is O(1) even after pops.",
+  "code": "def min_stack_demo():\n    st = []\n    out = []\n    def push(x):\n        st.append((x, min(x, st[-1][1]) if st else x))\n    push(-2); push(0); push(-3)\n    out.append(st[-1][1]); st.pop()\n    out.append(st[-1][0]); out.append(st[-1][1])\n    return out\nprint(min_stack_demo())",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-081",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "12",
+   "21",
+   "22",
+   "23",
+   "24"
+  ],
+  "correct": 2,
+  "explanation": "Reverse Polish notation is evaluated with a stack; division truncates toward zero, so 6 / -132 is 0.",
+  "code": "def eval_rpn(tokens):\n    st = []\n    for t in tokens:\n        if t in \"+-*/\":\n            b, a = st.pop(), st.pop()\n            st.append(int(a / b) if t == \"/\" else eval(f\"{a}{t}{b}\"))\n        else:\n            st.append(int(t))\n    return st[0]\nprint(eval_rpn([\"10\", \"6\", \"9\", \"3\", \"+\", \"-11\", \"*\", \"/\", \"*\", \"17\", \"+\", \"5\", \"+\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-082",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "acacacc ababcccd",
+   "accaccacc abab3cd",
+   "aaacccc ababcccd",
+   "accaccacc ababcccd",
+   "acccacacc ababcccd"
+  ],
+  "correct": 3,
+  "explanation": "A stack keeps the outer text and repeat count while the inner part is built.",
+  "code": "def decode_str(s):\n    st, cur, num = [], \"\", 0\n    for ch in s:\n        if ch.isdigit():\n            num = num * 10 + int(ch)\n        elif ch == \"[\":\n            st.append((cur, num)); cur, num = \"\", 0\n        elif ch == \"]\":\n            prev, k = st.pop()\n            cur = prev + cur * k\n        else:\n            cur += ch\n    return cur\nprint(decode_str(\"3[a2[c]]\"), decode_str(\"2[ab]3[c]d\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-083",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "23 3",
+   "23 -9",
+   "21 3",
+   "23 1",
+   "22 3"
+  ],
+  "correct": 0,
+  "explanation": "Entering a bracket saves the running total and sign; closing it applies the saved sign.",
+  "code": "def basic_calc(s):\n    st, num, sign, res = [], 0, 1, 0\n    for ch in s:\n        if ch.isdigit():\n            num = num * 10 + int(ch)\n        elif ch in \"+-\":\n            res += sign * num; num = 0; sign = 1 if ch == \"+\" else -1\n        elif ch == \"(\":\n            st.append((res, sign)); res, sign = 0, 1\n        elif ch == \")\":\n            res += sign * num; num = 0\n            prev, sg = st.pop()\n            res = prev + sg * res\n    return res + sign * num\nprint(basic_calc(\"(1+(4+5+2)-3)+(6+8)\"), basic_calc(\"2-(5-6)\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-084",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[5, 10] [10, 2] []",
+   "[10] [10] []",
+   "[5, 10] [10] [8]",
+   "10] [5, [10] []",
+   "[5, 10] [10] []",
+   "[5, 10] [] [10]"
+  ],
+  "correct": 4,
+  "explanation": "Only a right-moving rock meets a left-moving one; the smaller breaks, and equal ones both break.",
+  "code": "def asteroids(a):\n    st = []\n    for x in a:\n        alive = True\n        while alive and x < 0 and st and st[-1] > 0:\n            if st[-1] < -x:\n                st.pop()\n            elif st[-1] == -x:\n                st.pop(); alive = False\n            else:\n                alive = False\n        if alive:\n            st.append(x)\n    return st\nprint(asteroids([5, 10, -5]), asteroids([10, 2, -5]), asteroids([8, -8]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-085",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "1219 0200 0",
+   "1229 200 0",
+   "1219 200 10",
+   "1219 0 200",
+   "1218 200 0",
+   "1219 200 0"
+  ],
+  "correct": 5,
+  "explanation": "Removing a digit that is bigger than the next one makes the number smallest; leading zeros are dropped.",
+  "code": "def remove_k(num, k):\n    st = []\n    for d in num:\n        while k and st and st[-1] > d:\n            st.pop(); k -= 1\n        st.append(d)\n    st = st[:len(st) - k] if k else st\n    return \"\".join(st).lstrip(\"0\") or \"0\"\nprint(remove_k(\"1432219\", 3), remove_k(\"10200\", 1), remove_k(\"10\", 2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-086",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 3, 1] [1, 2, 3] [1, 5, 1]",
+   "[2, 1, 3] [3, 2, 1] [1, 5, 1]",
+   "[2, 1, 3] [1, 2, 3] [1, 5, 1]",
+   "[3, 1, 2] [1, 2, 3] [5, 1, 1]",
+   "[2, 1, 2, 3] [1, 3] [1, 5, 1]",
+   "[2, 2, 3] [1, 2, 3] [1, 5, 1]"
+  ],
+  "correct": 2,
+  "explanation": "Find the rightmost rise, swap it with the next larger value to its right, then reverse the tail.",
+  "code": "def next_perm(a):\n    i = len(a) - 2\n    while i >= 0 and a[i] >= a[i + 1]:\n        i -= 1\n    if i >= 0:\n        j = len(a) - 1\n        while a[j] <= a[i]:\n            j -= 1\n        a[i], a[j] = a[j], a[i]\n    a[i + 1:] = reversed(a[i + 1:])\n    return a\nprint(next_perm([1, 3, 2]), next_perm([3, 2, 1]), next_perm([1, 1, 5]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-087",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 1 4",
+   "5 1 3",
+   "2 10 3",
+   "2 3 3",
+   "2 1 3"
+  ],
+  "correct": 4,
+  "explanation": "Each value v in 1..n is swapped into slot v - 1; the first slot without its value gives the answer in O(n) time and O(1) space.",
+  "code": "def first_missing_pos(a):\n    n = len(a)\n    for i in range(n):\n        while 1 <= a[i] <= n and a[a[i] - 1] != a[i]:\n            j = a[i] - 1\n            a[i], a[j] = a[j], a[i]\n    for i in range(n):\n        if a[i] != i + 1:\n            return i + 1\n    return n + 1\nprint(first_missing_pos([3, 4, -1, 1]), first_missing_pos([7, 8, 9]), first_missing_pos([1, 2, 0]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-088",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 4",
+   "4 3",
+   "2 3",
+   "3 3",
+   "2 2",
+   "3 2"
+  ],
+  "correct": 2,
+  "explanation": "Treating values as next pointers makes a linked list with a cycle; Floyd's method finds where it starts, which is the duplicate.",
+  "code": "def find_dup(a):\n    slow = fast = a[0]\n    while True:\n        slow = a[slow]\n        fast = a[a[fast]]\n        if slow == fast:\n            break\n    slow = a[0]\n    while slow != fast:\n        slow, fast = a[slow], a[fast]\n    return slow\nprint(find_dup([1, 3, 4, 2, 2]), find_dup([3, 1, 3, 4, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-089",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2.0 2.5",
+   "2 2",
+   "1.5 2.5",
+   "2 2.0",
+   "2 2.5"
+  ],
+  "correct": 4,
+  "explanation": "Merging gives [1, 2, 3] and [1, 2, 3, 4]; an even count averages the two middle values.",
+  "code": "def median_two(a, b):\n    m = sorted(a + b)\n    n = len(m)\n    return m[n // 2] if n % 2 else (m[n // 2 - 1] + m[n // 2]) / 2\nprint(median_two([1, 3], [2]), median_two([1, 2], [3, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-090",
+  "level": "hard",
+  "question": "To find the median of two sorted arrays of sizes m and n faster than merging, which approach reaches O(log(min(m, n)))?",
+  "options": [
+   "Merge both arrays with two pointers",
+   "Put all values in a hash set",
+   "Binary search for a partition of the smaller array",
+   "Sort the concatenated array",
+   "Use a balanced binary search tree of all values"
+  ],
+  "correct": 2,
+  "explanation": "Choosing how many items of the smaller array fall left of the median fixes the rest; binary search finds the valid cut."
+ },
+ {
+  "id": "problem_solving-091",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 1, 0, 0]",
+   "[2, 1, 1, 0]",
+   "[3, 1, 1, 0]",
+   "[0, 1, 1, 3]",
+   "[2, 3, 1, 0]",
+   "1, [2, 1, 0]"
+  ],
+  "correct": 1,
+  "explanation": "Scanning from the right, a sorted list of seen values tells how many smaller ones lie to the right.",
+  "code": "def count_smaller(a):\n    import bisect\n    seen, out = [], []\n    for x in reversed(a):\n        i = bisect.bisect_left(seen, x)\n        out.append(i)\n        seen.insert(i, x)\n    return out[::-1]\nprint(count_smaller([5, 2, 6, 1]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-092",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "11",
+   "14",
+   "55",
+   "15",
+   "17",
+   "16"
+  ],
+  "correct": 3,
+  "explanation": "Binary search on the capacity: 15 fits in 5 days ([1..5], [6, 7], [8], [9], [10]), and 14 does not.",
+  "code": "def ship_days(w, days):\n    def ok(cap):\n        d, cur = 1, 0\n        for x in w:\n            if cur + x > cap:\n                d += 1; cur = 0\n            cur += x\n        return d <= days\n    lo, hi = max(w), sum(w)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\nprint(ship_days([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-093",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4 23",
+   "3 30",
+   "5 30",
+   "4 32",
+   "30 4",
+   "4 30"
+  ],
+  "correct": 5,
+  "explanation": "The smallest speed that finishes in time is found by binary search; -(-p // k) rounds up.",
+  "code": "def koko(piles, h):\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        k = (lo + hi) // 2\n        if sum(-(-p // k) for p in piles) <= h:\n            hi = k\n        else:\n            lo = k + 1\n    return lo\nprint(koko([3, 6, 7, 11], 8), koko([30, 11, 23, 4, 20], 5))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-094",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "14",
+   "15",
+   "23",
+   "18",
+   "19"
+  ],
+  "correct": 3,
+  "explanation": "[7, 2, 5] and [10, 8] give a largest sum of 18, the smallest possible with two parts.",
+  "code": "def split_array(a, m):\n    def parts(cap):\n        n, cur = 1, 0\n        for x in a:\n            if cur + x > cap:\n                n += 1; cur = 0\n            cur += x\n        return n\n    lo, hi = max(a), sum(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if parts(mid) <= m:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\nprint(split_array([7, 2, 5, 10, 8], 2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-095",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 5",
+   "2 1",
+   "3 5",
+   "2 6",
+   "4 5",
+   "2 4"
+  ],
+  "correct": 0,
+  "explanation": "Moving toward the rising side always leads to a peak, in O(log n).",
+  "code": "def peak(a):\n    lo, hi = 0, len(a) - 1\n    while lo < hi:\n        m = (lo + hi) // 2\n        if a[m] < a[m + 1]:\n            lo = m + 1\n        else:\n            hi = m\n    return lo\nprint(peak([1, 2, 3, 1]), peak([1, 2, 1, 3, 5, 6, 4]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-096",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4 4",
+   "3 -1",
+   "5 -1",
+   "6 -1",
+   "4 -1",
+   "4 1"
+  ],
+  "correct": 4,
+  "explanation": "A BFS from all rotten oranges at once counts minutes; the bottom-left orange in the second grid is never reached.",
+  "code": "def oranges(g):\n    from collections import deque\n    R, C = len(g), len(g[0])\n    q = deque((r, c) for r in range(R) for c in range(C) if g[r][c] == 2)\n    fresh = sum(row.count(1) for row in g)\n    t = 0\n    while q and fresh:\n        t += 1\n        for _ in range(len(q)):\n            r, c = q.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < R and 0 <= nc < C and g[nr][nc] == 1:\n                    g[nr][nc] = 2; fresh -= 1; q.append((nr, nc))\n    return t if fresh == 0 else -1\nprint(oranges([[2, 1, 1], [1, 1, 0], [0, 1, 1]]), oranges([[2, 1, 1], [0, 1, 1], [1, 0, 1]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-097",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "0",
+   "7"
+  ],
+  "correct": 0,
+  "explanation": "hit -> hot -> dot -> dog -> cog has 5 words; BFS finds the shortest chain.",
+  "code": "def word_ladder(a, b, words):\n    from collections import deque\n    words = set(words)\n    q, seen = deque([(a, 1)]), {a}\n    while q:\n        w, d = q.popleft()\n        if w == b:\n            return d\n        for i in range(len(w)):\n            for ch in \"abcdefghijklmnopqrstuvwxyz\":\n                n = w[:i] + ch + w[i + 1:]\n                if n in words and n not in seen:\n                    seen.add(n); q.append((n, d + 1))\n    return 0\nprint(word_ladder(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-098",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "(3, True, True)",
+   "(4, True, False)",
+   "(3, True, False)",
+   "(3, False, False)",
+   "(3, Treu, False)",
+   "(3, False) True,"
+  ],
+  "correct": 2,
+  "explanation": "A map from old node to its copy makes each node cloned once, even with cycles; root[1][0] is the copy of node 0.",
+  "code": "def clone_count(adj):\n    seen = {}\n    def dfs(u):\n        if u in seen:\n            return seen[u]\n        seen[u] = copy = []\n        for v in adj[u]:\n            copy.append(dfs(v))\n        return copy\n    root = dfs(0)\n    return len(seen), root[0] is seen[1], root[0] is root[1][0]\nprint(clone_count({0: [1, 2], 1: [2], 2: [0]}))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-099",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "6",
+   "7",
+   "8",
+   "5",
+   "9"
+  ],
+  "correct": 1,
+  "explanation": "Flooding uphill from each ocean's edges and intersecting gives the cells that drain to both.",
+  "code": "def pacific_atlantic(h):\n    R, C = len(h), len(h[0])\n    def flood(starts):\n        seen, st = set(starts), list(starts)\n        while st:\n            r, c = st.pop()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < R and 0 <= nc < C and (nr, nc) not in seen and h[nr][nc] >= h[r][c]:\n                    seen.add((nr, nc)); st.append((nr, nc))\n        return seen\n    p = flood([(0, c) for c in range(C)] + [(r, 0) for r in range(R)])\n    a = flood([(R - 1, c) for c in range(C)] + [(r, C - 1) for r in range(R)])\n    return len(p & a)\nprint(pacific_atlantic([[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-100",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "['XXXX', 'XXXX', 'XXXX', 'XOXX']",
+   "['XXXX', 'XOOX', 'XXOX', 'XOXX']",
+   "['XXXX', 'XXXX', 'XXXX', 'XXXX']",
+   "['XXXX', 'XXXX', 'XXOX', 'XOXX']",
+   "'XXXX', ['XXXX', 'XXXX', 'XOXX']",
+   "['XXXX', 'XXXX', 'XOXX'] 'XXXX',"
+  ],
+  "correct": 0,
+  "explanation": "Only O cells connected to the border survive; the enclosed group is flipped to X.",
+  "code": "def surrounded(b):\n    b = [list(r) for r in b]\n    R, C = len(b), len(b[0])\n    def mark(r, c):\n        if 0 <= r < R and 0 <= c < C and b[r][c] == \"O\":\n            b[r][c] = \"S\"\n            mark(r + 1, c); mark(r - 1, c); mark(r, c + 1); mark(r, c - 1)\n    for r in range(R):\n        mark(r, 0); mark(r, C - 1)\n    for c in range(C):\n        mark(0, c); mark(R - 1, c)\n    return [\"\".join({\"S\": \"O\", \"O\": \"X\"}.get(x, x) for x in row) for row in b]\nprint(surrounded([\"XXXX\", \"XOOX\", \"XXOX\", \"XOXX\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-101",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 1, 1, 3]",
+   "[1, 2, 2, 1]",
+   "[1, 1, 3]",
+   "[2, 3]",
+   "[0, 1, 3]"
+  ],
+  "correct": 2,
+  "explanation": "Union-find joins emails that appear in the same account; three groups remain.",
+  "code": "def accounts_merge(acc):\n    parent = {}\n    def find(x):\n        parent.setdefault(x, x)\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    for a in acc:\n        for e in a[1:]:\n            parent[find(e)] = find(a[1])\n    groups = {}\n    for a in acc:\n        for e in a[1:]:\n            groups.setdefault(find(e), set()).add(e)\n    return sorted(len(g) for g in groups.values())\nprint(accounts_merge([[\"J\", \"a@x\", \"b@x\"], [\"J\", \"a@x\", \"c@x\"], [\"M\", \"m@x\"], [\"J\", \"d@x\"]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-102",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 5]",
+   "[3, 4]",
+   "None",
+   "[0, 4]",
+   "[1, 4]"
+  ],
+  "correct": 4,
+  "explanation": "The first edge whose two ends are already connected closes a cycle.",
+  "code": "def redundant(edges):\n    parent = list(range(len(edges) + 1))\n    def find(x):\n        while parent[x] != x:\n            x = parent[x]\n        return x\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return [a, b]\n        parent[ra] = rb\nprint(redundant([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-103",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "wrtef",
+   "werft",
+   "twefr",
+   "wertf",
+   "wretf"
+  ],
+  "correct": 3,
+  "explanation": "Comparing neighbouring words gives t<f, w<e, r<t and e<r; a topological sort gives wertf.",
+  "code": "def alien_order(words):\n    from collections import deque\n    g = {c: set() for w in words for c in w}\n    indeg = {c: 0 for c in g}\n    for a, b in zip(words, words[1:]):\n        for x, y in zip(a, b):\n            if x != y:\n                if y not in g[x]:\n                    g[x].add(y); indeg[y] += 1\n                break\n    q = deque(sorted(c for c in indeg if indeg[c] == 0))\n    out = \"\"\n    while q:\n        c = q.popleft(); out += c\n        for d in sorted(g[c]):\n            indeg[d] -= 1\n            if indeg[d] == 0:\n                q.append(d)\n    return out\nprint(alien_order([\"wrt\", \"wrf\", \"er\", \"ett\", \"rftt\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-104",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 -1",
+   "2 -1",
+   "2 1",
+   "1 -1",
+   "-1 2",
+   "2 -2"
+  ],
+  "correct": 1,
+  "explanation": "Dijkstra finds when the signal reaches each node; if some node is never reached the answer is -1.",
+  "code": "def network_delay(times, n, k):\n    import heapq\n    g = {}\n    for u, v, w in times:\n        g.setdefault(u, []).append((v, w))\n    dist = {}\n    pq = [(0, k)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if u in dist:\n            continue\n        dist[u] = d\n        for v, w in g.get(u, []):\n            if v not in dist:\n                heapq.heappush(pq, (d + w, v))\n    return max(dist.values()) if len(dist) == n else -1\nprint(network_delay([[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2), network_delay([[1, 2, 1]], 2, 2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-105",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "400 400",
+   "700 400",
+   "700 700",
+   "600 400",
+   "400 700"
+  ],
+  "correct": 1,
+  "explanation": "Bellman-Ford limited to k + 1 rounds respects the stop limit; copying d each round stops chains within a round.",
+  "code": "def cheapest_k(n, flights, src, dst, k):\n    INF = float(\"inf\")\n    d = [INF] * n\n    d[src] = 0\n    for _ in range(k + 1):\n        nd = d[:]\n        for u, v, w in flights:\n            if d[u] + w < nd[v]:\n                nd[v] = d[u] + w\n        d = nd\n    return d[dst] if d[dst] < INF else -1\nf = [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]]\nprint(cheapest_k(4, f, 0, 3, 1), cheapest_k(4, f, 0, 3, 2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-106",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "2 2 3",
+   "2 3 3",
+   "3 2 3",
+   "2 2 4",
+   "2 2 2"
+  ],
+  "correct": 0,
+  "explanation": "Greedy BFS by levels: each jump covers the farthest reach of the current level.",
+  "code": "def jump_min(a):\n    jumps = end = far = 0\n    for i in range(len(a) - 1):\n        far = max(far, i + a[i])\n        if i == end:\n            jumps += 1\n            end = far\n    return jumps\nprint(jump_min([2, 3, 1, 1, 4]), jump_min([2, 3, 0, 1, 4]), jump_min([1, 1, 1, 1]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-107",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "8 24 0",
+   "6 12 0",
+   "6 24 2",
+   "6 24 0",
+   "6 23 0",
+   "6 0 24"
+  ],
+  "correct": 3,
+  "explanation": "Keep both the largest and smallest product, because a negative number swaps them.",
+  "code": "def max_product(a):\n    hi = lo = best = a[0]\n    for x in a[1:]:\n        cand = (x, hi * x, lo * x)\n        hi, lo = max(cand), min(cand)\n        best = max(best, hi)\n    return best\nprint(max_product([2, 3, -2, 4]), max_product([-2, 3, -4]), max_product([-2, 0, -1]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-108",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "7 -2 3",
+   "10 -3 3",
+   "10 -2 4",
+   "10 0 3",
+   "10 -2 5",
+   "10 -2 3"
+  ],
+  "correct": 5,
+  "explanation": "A wrapping subarray is the total minus the smallest middle subarray; the all-negative case keeps the plain maximum.",
+  "code": "def circular_max(a):\n    def kad(b):\n        best = cur = b[0]\n        for x in b[1:]:\n            cur = max(x, cur + x); best = max(best, cur)\n        return best\n    mx = kad(a)\n    if mx < 0:\n        return mx\n    return max(mx, sum(a) + kad([-x for x in a]))\nprint(circular_max([5, -3, 5]), circular_max([-3, -2, -3]), circular_max([1, -2, 3, -2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-109",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "4 10",
+   "3 9",
+   "4 8",
+   "5 9",
+   "4 9",
+   "9 4"
+  ],
+  "correct": 4,
+  "explanation": "Counting only from the start of each run keeps the whole scan O(n).",
+  "code": "def longest_consec(a):\n    s = set(a)\n    best = 0\n    for x in s:\n        if x - 1 not in s:\n            y = x\n            while y + 1 in s:\n                y += 1\n            best = max(best, y - x + 1)\n    return best\nprint(longest_consec([100, 4, 200, 1, 3, 2]), longest_consec([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-110",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False False",
+   "True False",
+   "Fales True",
+   "False Ture",
+   "False True"
+  ],
+  "correct": 5,
+  "explanation": "The two 5s first share a 3x3 box, which breaks the rule; after the move they share no row, column or box.",
+  "code": "def valid_sudoku_rows(board):\n    seen = set()\n    for r in range(9):\n        for c in range(9):\n            v = board[r][c]\n            if v == \".\":\n                continue\n            keys = {(v, \"r\", r), (v, \"c\", c), (v, \"b\", r // 3, c // 3)}\n            if keys & seen:\n                return False\n            seen |= keys\n    return True\nb = [[\".\"] * 9 for _ in range(9)]\nb[0][0] = \"5\"; b[1][1] = \"5\"\nprint(valid_sudoku_rows(b))\nb[1][1] = \".\"; b[4][4] = \"5\"\nprint(valid_sudoku_rows(b))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-111",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "1",
+   "5"
+  ],
+  "correct": 1,
+  "explanation": "Sorting widths up and heights down for equal widths turns nesting into a strict LIS on heights.",
+  "code": "def max_envelopes(env):\n    import bisect\n    env.sort(key=lambda e: (e[0], -e[1]))\n    tails = []\n    for _, h in env:\n        i = bisect.bisect_left(tails, h)\n        tails[i:i + 1] = [h]\n    return len(tails)\nprint(max_envelopes([[5, 4], [6, 4], [6, 7], [2, 3]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-112",
+  "level": "expert",
+  "question": "In the Russian doll envelopes problem, why sort equal widths by height in decreasing order?",
+  "options": [
+   "To make the sort stable",
+   "Because larger envelopes must come first overall",
+   "So two envelopes of the same width can never both be chosen in the height LIS",
+   "To reduce memory use",
+   "So that bisect_right can be used instead"
+  ],
+  "correct": 2,
+  "explanation": "With decreasing heights inside a width, an increasing run can take at most one of them."
+ },
+ {
+  "id": "problem_solving-113",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "159",
+   "175",
+   "120",
+   "167",
+   "168",
+   "166"
+  ],
+  "correct": 3,
+  "explanation": "Choosing the last balloon k to burst in each range splits the problem into independent halves.",
+  "code": "def burst(nums):\n    a = [1] + nums + [1]\n    n = len(a)\n    dp = [[0] * n for _ in range(n)]\n    for length in range(2, n):\n        for l in range(n - length):\n            r = l + length\n            dp[l][r] = max(a[l] * a[k] * a[r] + dp[l][k] + dp[k][r] for k in range(l + 1, r))\n    return dp[0][-1]\nprint(burst([3, 1, 5, 8]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-114",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "7 6 4",
+   "7 8 4",
+   "6 6 4",
+   "7 6 5",
+   "9 6 4",
+   "7 4 6"
+  ],
+  "correct": 0,
+  "explanation": "State j tracks profit after the j-th buy or sell; the inner loop allows up to k transactions.",
+  "code": "def stock_k(prices, k):\n    buy = [float(\"-inf\")] * (k + 1)\n    sell = [0] * (k + 1)\n    for p in prices:\n        for j in range(1, k + 1):\n            buy[j] = max(buy[j], sell[j - 1] - p)\n            sell[j] = max(sell[j], buy[j] + p)\n    return sell[k]\nprint(stock_k([3, 2, 6, 5, 0, 3], 2), stock_k([3, 3, 5, 0, 0, 3, 1, 4], 2), stock_k([1, 2, 3, 4, 5], 1))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-115",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "5"
+  ],
+  "correct": 1,
+  "explanation": "Buy 1, sell 2, rest a day, buy 0, sell 2; a day of cooldown is needed after each sale.",
+  "code": "def stock_cooldown(prices):\n    hold, sold, rest = float(\"-inf\"), 0, 0\n    for p in prices:\n        hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)\n    return max(sold, rest)\nprint(stock_cooldown([1, 2, 3, 0, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-116",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 4",
+   "2 5",
+   "3 5",
+   "6 5",
+   "5 5",
+   "3 7"
+  ],
+  "correct": 2,
+  "explanation": "dp[j] counts ways to form the first j letters of t; going right to left uses each letter of s once.",
+  "code": "def distinct_subseq(s, t):\n    dp = [1] + [0] * len(t)\n    for ch in s:\n        for j in range(len(t), 0, -1):\n            if t[j - 1] == ch:\n                dp[j] += dp[j - 1]\n    return dp[-1]\nprint(distinct_subseq(\"rabbbit\", \"rabbit\"), distinct_subseq(\"babgbag\", \"bag\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-117",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "9",
+   "8",
+   "7",
+   "6",
+   "5"
+  ],
+  "correct": 4,
+  "explanation": "Each row is a histogram of consecutive ones above it; the best histogram rectangle is 2 rows by 3 columns.",
+  "code": "def max_rect(m):\n    def hist(h):\n        st, best = [], 0\n        for i, x in enumerate(h + [0]):\n            start = i\n            while st and st[-1][1] >= x:\n                j, y = st.pop()\n                best = max(best, y * (i - j)); start = j\n            st.append((start, x))\n        return best\n    h = [0] * len(m[0])\n    best = 0\n    for row in m:\n        h = [h[j] + 1 if row[j] == \"1\" else 0 for j in range(len(row))]\n        best = max(best, hist(h))\n    return best\nprint(max_rect([\"10100\", \"10111\", \"11111\", \"10010\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-118",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[[2, 10], [3, 15], [7, 12], [12, 0], [15, 10], [19, 8], [24, 0]]",
+   "[[2, 10], [3, 15], [7, 12], [12, 0], [15, 10], [20, 8], [24, 0]]",
+   "[[2, 10], [3, 15], [9, 12], [12, 0], [15, 10], [20, 8], [24, 0]]",
+   "[[2, 10], [3, 15], [7, 12], [15, 10], [20, 8], [24, 0]]",
+   "[[2, 10], [3, 15], 12], [7, [12, 0], [15, 10], [20, 8], [24, 0]]",
+   "[[2, 10], [3, 15], [7, 12], [12, 0], [15, [20, 10], 8], [24, 0]]"
+  ],
+  "correct": 1,
+  "explanation": "A max-heap of live buildings gives the height at each event; a key point is added only when the height changes.",
+  "code": "def skyline(b):\n    import heapq\n    events = sorted([(l, -h, r) for l, r, h in b] + [(r, 0, 0) for _, r, _ in b])\n    res, live = [], [(0, float(\"inf\"))]\n    for x, nh, r in events:\n        while live[0][1] <= x:\n            heapq.heappop(live)\n        if nh:\n            heapq.heappush(live, (nh, r))\n        h = -live[0][0]\n        if not res or res[-1][1] != h:\n            res.append([x, h])\n    return res\nprint(skyline([[2, 9, 10], [3, 7, 15], [5, 12, 12], [15, 20, 10], [19, 24, 8]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-119",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[1, -1, -1, 3, 5, 6]",
+   "[1, 3, -1, 3, 5, 6]",
+   "[3, -1, -1, 3, 5, 6]",
+   "[1, -1, -3, 3, 5, 6]",
+   "[1, -1, -1, 3, 5, 7]"
+  ],
+  "correct": 0,
+  "explanation": "A sorted window updated with bisect gives each median; the windows are [1,3,-1], [3,-1,-3] and so on.",
+  "code": "def sliding_median(a, k):\n    import bisect\n    w = sorted(a[:k])\n    out = []\n    for i in range(k, len(a) + 1):\n        out.append(w[k // 2] if k % 2 else (w[k // 2 - 1] + w[k // 2]) / 2)\n        if i == len(a):\n            break\n        w.pop(bisect.bisect_left(w, a[i - k]))\n        bisect.insort(w, a[i])\n    return out\nprint(sliding_median([1, 3, -1, -3, 5, 3, 6, 7], 3))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-120",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 -1",
+   "2 1",
+   "4 -1",
+   "2 0",
+   "-1 2",
+   "2 -1"
+  ],
+  "correct": 5,
+  "explanation": "Delay each choice: when fuel runs out, take the largest station already passed (60, then 40).",
+  "code": "def min_refuel(target, fuel, stations):\n    import heapq\n    h, i, stops = [], 0, 0\n    while fuel < target:\n        while i < len(stations) and stations[i][0] <= fuel:\n            heapq.heappush(h, -stations[i][1]); i += 1\n        if not h:\n            return -1\n        fuel -= heapq.heappop(h); stops += 1\n    return stops\nprint(min_refuel(100, 10, [[10, 60], [20, 30], [30, 30], [60, 40]]), min_refuel(100, 1, [[10, 100]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-121",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 6",
+   "4 5",
+   "5 6",
+   "4 7",
+   "4 6",
+   "4 8"
+  ],
+  "correct": 4,
+  "explanation": "At each step, among projects you can afford, take the one with the biggest profit.",
+  "code": "def ipo(k, w, profits, capital):\n    import heapq\n    proj = sorted(zip(capital, profits))\n    h, i = [], 0\n    for _ in range(k):\n        while i < len(proj) and proj[i][0] <= w:\n            heapq.heappush(h, -proj[i][1]); i += 1\n        if not h:\n            break\n        w -= heapq.heappop(h)\n    return w\nprint(ipo(2, 0, [1, 2, 3], [0, 1, 1]), ipo(3, 0, [1, 2, 3], [0, 1, 2]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-122",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[(0, 1), (1, 0), (2, 4)]",
+   "[(0, 1), (2, 4), (3, 2)]",
+   "[(0, 1), (1, 0), (2, 3), (3, 2)]",
+   "[(0, 1), (1, 0), (2, 4), (4, 2)]",
+   "[(0, 1), (1, 0), (2, 4), (3, 2)]"
+  ],
+  "correct": 4,
+  "explanation": "Splitting each word into a palindrome part and a part whose reverse is another word finds pairs in O(n * k^2).",
+  "code": "def palindrome_pairs(words):\n    idx = {w: i for i, w in enumerate(words)}\n    out = set()\n    for i, w in enumerate(words):\n        for k in range(len(w) + 1):\n            pre, suf = w[:k], w[k:]\n            if pre == pre[::-1] and suf[::-1] in idx and idx[suf[::-1]] != i:\n                out.add((idx[suf[::-1]], i))\n            if suf == suf[::-1] and pre[::-1] in idx and idx[pre[::-1]] != i:\n                out.add((i, idx[pre[::-1]]))\n    return sorted(out)\nprint(palindrome_pairs([\"abcd\", \"dcba\", \"lls\", \"s\", \"sssll\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-123",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "aaacecaaa dcbaabcd",
+   "aacecaaa dcbabcd",
+   "aaacecaaa dcbabcd",
+   "aaaacecaaa dcbabcd",
+   "aaaeccaaa dcbabcd",
+   "aaacecaaa dcbbacd"
+  ],
+  "correct": 2,
+  "explanation": "The KMP table on s + \"#\" + reverse(s) gives the longest palindromic prefix; the rest is reversed in front.",
+  "code": "def shortest_palindrome(s):\n    t = s + \"#\" + s[::-1]\n    f = [0] * len(t)\n    for i in range(1, len(t)):\n        k = f[i - 1]\n        while k and t[i] != t[k]:\n            k = f[k - 1]\n        f[i] = k + (t[i] == t[k])\n    return s[f[-1]:][::-1] + s\nprint(shortest_palindrome(\"aacecaaa\"), shortest_palindrome(\"abcd\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-124",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "2",
+   "4",
+   "5",
+   "3"
+  ],
+  "correct": 3,
+  "explanation": "Merge sort over prefix sums counts the ranges [0,0], [2,2] and [0,2] whose sums lie in [-2, 2].",
+  "code": "def count_ranges(a, lo, hi):\n    pre = [0]\n    for x in a:\n        pre.append(pre[-1] + x)\n    def sort_count(l, r):\n        if r - l <= 1:\n            return 0\n        m = (l + r) // 2\n        cnt = sort_count(l, m) + sort_count(m, r)\n        i = j = m\n        for left in pre[l:m]:\n            while i < r and pre[i] - left < lo:\n                i += 1\n            while j < r and pre[j] - left <= hi:\n                j += 1\n            cnt += j - i\n        pre[l:r] = sorted(pre[l:r])\n        return cnt\n    return sort_count(0, len(pre))\nprint(count_ranges([-2, 5, -1], -2, 2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-125",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "2 4",
+   "3 3",
+   "1 3",
+   "2 3",
+   "4 3",
+   "3 2"
+  ],
+  "correct": 3,
+  "explanation": "Pairs i < j with a[i] > 2*a[j] are counted while merging sorted halves.",
+  "code": "def reverse_pairs(a):\n    def go(b):\n        if len(b) <= 1:\n            return b, 0\n        m = len(b) // 2\n        L, x = go(b[:m])\n        R, y = go(b[m:])\n        c, j = x + y, 0\n        for v in L:\n            while j < len(R) and v > 2 * R[j]:\n                j += 1\n            c += j\n        return sorted(L + R), c\n    return go(a)[1]\nprint(reverse_pairs([1, 3, 2, 3, 1]), reverse_pairs([2, 4, 3, 5, 1]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-126",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "6",
+   "3",
+   "5",
+   "7"
+  ],
+  "correct": 3,
+  "explanation": "Two walkers moving together from the top-left replace the trip there and back; a shared cell is counted once.",
+  "code": "def cherry(g):\n    from functools import lru_cache\n    n = len(g)\n    @lru_cache(None)\n    def dp(r1, c1, r2):\n        c2 = r1 + c1 - r2\n        if max(r1, c1, r2, c2) >= n or g[r1][c1] < 0 or g[r2][c2] < 0:\n            return float(\"-inf\")\n        if r1 == c1 == n - 1:\n            return g[r1][c1]\n        got = g[r1][c1] + (g[r2][c2] if (r1, c1) != (r2, c2) else 0)\n        return got + max(dp(r1 + 1, c1, r2 + 1), dp(r1, c1 + 1, r2), dp(r1 + 1, c1, r2), dp(r1, c1 + 1, r2 + 1))\n    return max(0, dp(0, 0, 0))\nprint(cherry([[0, 1, -1], [1, 0, -1], [1, 1, 1]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-127",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "True False",
+   "False False",
+   "False True",
+   "True Flase"
+  ],
+  "correct": 1,
+  "explanation": "Each stone stores the jump sizes that reach it; the gap from 4 to 8 is too large in the second list.",
+  "code": "def frog_jump(stones):\n    pos = {s: set() for s in stones}\n    pos[stones[0]].add(0)\n    for s in stones:\n        for k in pos[s]:\n            for step in (k - 1, k, k + 1):\n                if step > 0 and s + step in pos:\n                    pos[s + step].add(step)\n    return bool(pos[stones[-1]])\nprint(frog_jump([0, 1, 3, 5, 6, 8, 12, 17]), frog_jump([0, 1, 2, 3, 4, 8, 9, 11]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-128",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "2 3 5",
+   "2 2 6",
+   "2 2 5",
+   "3 2 5",
+   "2 4 5"
+  ],
+  "correct": 2,
+  "explanation": "When s[i] reappears at k, its print run can extend to k, so the two parts share one turn.",
+  "code": "def strange_printer(s):\n    from functools import lru_cache\n    @lru_cache(None)\n    def f(i, j):\n        if i > j:\n            return 0\n        best = f(i + 1, j) + 1\n        for k in range(i + 1, j + 1):\n            if s[k] == s[i]:\n                best = min(best, f(i + 1, k - 1) + f(k, j))\n        return best\n    return f(0, len(s) - 1)\nprint(strange_printer(\"aaabbb\"), strange_printer(\"aba\"), strange_printer(\"abcabc\"))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-129",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "16",
+   "20",
+   "15",
+   "22",
+   "18"
+  ],
+  "correct": 0,
+  "explanation": "Interval DP over the cut points: each cut costs the length of the piece being cut.",
+  "code": "def min_cut_stick(n, cuts):\n    c = sorted([0, n] + cuts)\n    from functools import lru_cache\n    @lru_cache(None)\n    def f(i, j):\n        if j - i < 2:\n            return 0\n        return c[j] - c[i] + min(f(i, k) + f(k, j) for k in range(i + 1, j))\n    return f(0, len(c) - 1)\nprint(min_cut_stick(7, [1, 3, 4, 5]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-130",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "18",
+   "15",
+   "20",
+   "16",
+   "17"
+  ],
+  "correct": 3,
+  "explanation": "A bitmask DP over word orders with pairwise overlaps gives \"gctaagttcatgcatc\", 16 letters.",
+  "code": "def shortest_superstring_len(words):\n    from functools import lru_cache\n    n = len(words)\n    def ov(a, b):\n        for k in range(min(len(a), len(b)), 0, -1):\n            if a.endswith(b[:k]):\n                return k\n        return 0\n    o = [[ov(a, b) for b in words] for a in words]\n    @lru_cache(None)\n    def f(mask, last):\n        if mask == (1 << n) - 1:\n            return 0\n        return min(len(words[j]) - o[last][j] + f(mask | 1 << j, j) for j in range(n) if not mask >> j & 1)\n    return min(len(words[i]) + f(1 << i, i) for i in range(n))\nprint(shortest_superstring_len([\"catg\", \"ctaagt\", \"gcta\", \"ttca\", \"atgcatc\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-131",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "14",
+   "13",
+   "12",
+   "15"
+  ],
+  "correct": 1,
+  "explanation": "The best assignment is 2 + 6 + 1 + 4; the bitmask holds which jobs are already taken.",
+  "code": "def assign_cost(c):\n    n = len(c)\n    from functools import lru_cache\n    @lru_cache(None)\n    def f(i, mask):\n        if i == n:\n            return 0\n        return min(c[i][j] + f(i + 1, mask | 1 << j) for j in range(n) if not mask >> j & 1)\n    return f(0, 0)\nprint(assign_cost([[9, 2, 7, 8], [6, 4, 3, 7], [5, 8, 1, 8], [7, 6, 9, 4]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-132",
+  "level": "expert",
+  "question": "The assignment problem (n workers, n jobs, minimum total cost) can be solved in polynomial time by:",
+  "options": [
+   "Only by trying all n! assignments",
+   "A greedy pick of each worker's cheapest job",
+   "Binary search on the answer",
+   "Dijkstra's algorithm on the cost matrix as a graph of n nodes",
+   "The Hungarian algorithm, in O(n^3)"
+  ],
+  "correct": 4,
+  "explanation": "Greedy can fail; the Hungarian method finds the optimum in cubic time."
+ },
+ {
+  "id": "problem_solving-133",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 3 1 33",
+   "3 3 1 32",
+   "3 2 1 33",
+   "3 3 2 33",
+   "3 3 3 33",
+   "3 3 1 35"
+  ],
+  "correct": 0,
+  "explanation": "The bit count of i is the count of i // 2 plus its last bit; 1..16 hold 33 ones in total.",
+  "code": "def count_bits_upto(n):\n    out = [0] * (n + 1)\n    for i in range(1, n + 1):\n        out[i] = out[i >> 1] + (i & 1)\n    return out\nr = count_bits_upto(16)\nprint(r[7], r[13], r[16], sum(r))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-134",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "31",
+   "28",
+   "27",
+   "15",
+   "29",
+   "30"
+  ],
+  "correct": 1,
+  "explanation": "Building the answer bit by bit: 5 XOR 25 = 28 is the largest XOR of any pair.",
+  "code": "def max_xor(a):\n    best, mask = 0, 0\n    for b in range(31, -1, -1):\n        mask |= 1 << b\n        prefixes = {x & mask for x in a}\n        cand = best | 1 << b\n        if any(cand ^ p in prefixes for p in prefixes):\n            best = cand\n    return best\nprint(max_xor([3, 10, 5, 25, 2, 8]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-135",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 99",
+   "2 99",
+   "3 0",
+   "1 99",
+   "5 99"
+  ],
+  "correct": 0,
+  "explanation": "Two bit masks count each bit modulo 3, so values that appear three times cancel out.",
+  "code": "def single_three(a):\n    ones = twos = 0\n    for x in a:\n        ones = (ones ^ x) & ~twos\n        twos = (twos ^ x) & ~ones\n    return ones\nprint(single_three([2, 2, 3, 2]), single_three([0, 1, 0, 1, 0, 1, 99]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-136",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 5]",
+   "[3, 6]",
+   "[2, 3]",
+   "[3, 7]",
+   "[3, 5]"
+  ],
+  "correct": 4,
+  "explanation": "The XOR of all values equals 3 ^ 5; any set bit in it splits the two singles into different groups.",
+  "code": "def two_singles(a):\n    x = 0\n    for v in a:\n        x ^= v\n    low = x & -x\n    p = q = 0\n    for v in a:\n        if v & low:\n            p ^= v\n        else:\n            q ^= v\n    return sorted([p, q])\nprint(two_singles([1, 2, 1, 3, 2, 5]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-137",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 1, 2, 3, 4, 5, 6, 7] False",
+   "[0, 1, 3, 2, 6, 7, 5, 4] False",
+   "[0, 1, 3, 2, 6, 7, 5, 4] True",
+   "[0, 1, 3, 2, 7, 6, 4, 5] True",
+   "[0, 1, 3, 2, 8, 7, 5, 4] True",
+   "[2, 1, 3, 2, 6, 7, 5, 4] True"
+  ],
+  "correct": 2,
+  "explanation": "i ^ (i >> 1) gives the Gray code, where neighbours (and the ends) differ in one bit.",
+  "code": "def gray(n):\n    return [i ^ (i >> 1) for i in range(1 << n)]\ng = gray(3)\nprint(g, all(bin(a ^ b).count(\"1\") == 1 for a, b in zip(g, g[1:] + g[:1])))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-138",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "4 31 5",
+   "3 31 3",
+   "4 30 3",
+   "4 3 31",
+   "4 31 4",
+   "4 31 3"
+  ],
+  "correct": 5,
+  "explanation": "J(m) = (J(m-1) + k) mod m solves the elimination circle in O(n).",
+  "code": "def josephus(n, k):\n    r = 0\n    for m in range(2, n + 1):\n        r = (r + k) % m\n    return r + 1\nprint(josephus(7, 3), josephus(41, 3), josephus(5, 2))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-139",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "second second first",
+   "first first first",
+   "first second second",
+   "first second firts",
+   "first second first",
+   "first first second"
+  ],
+  "correct": 4,
+  "explanation": "In Nim the first player wins exactly when the XOR of the pile sizes is not zero.",
+  "code": "def nim_winner(piles):\n    x = 0\n    for p in piles:\n        x ^= p\n    return \"first\" if x else \"second\"\nprint(nim_winner([3, 4, 5]), nim_winner([1, 2, 3]), nim_winner([7]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-140",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 1, 0, 1, 2, 3, 2, 0, 1, 0, 2]",
+   "[0, 1, 2, 1, 2, 3, 2, 0, 1, 0, 1]",
+   "[0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]",
+   "[0, 1, 0, 1, 2, 3, 2, 0, 1, 0, 1]",
+   "[0, 1, 0, 3, 2, 3, 2, 0, 1, 0, 1]",
+   "[0, 1, 0, 1, 2, 3, 2, 0, 1, 1], 0"
+  ],
+  "correct": 3,
+  "explanation": "The Grundy value is the smallest non-negative number not among the values reachable in one move.",
+  "code": "def grundy(n, moves):\n    g = [0] * (n + 1)\n    for i in range(1, n + 1):\n        s = {g[i - m] for m in moves if m <= i}\n        x = 0\n        while x in s:\n            x += 1\n        g[i] = x\n    return g\nprint(grundy(10, (1, 3, 4)))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-141",
+  "level": "expert",
+  "question": "Two players take turns removing 1, 2 or 3 stones; whoever takes the last stone wins. With 2026 stones, who wins with perfect play?",
+  "options": [
+   "The first player, by taking 1 stone first",
+   "The first player, by taking 3 stones first",
+   "The first player, by taking 2 stones first",
+   "The second player, whatever the first player does",
+   "Neither, the game is a draw"
+  ],
+  "correct": 2,
+  "explanation": "Positions that are multiples of 4 are losing; 2026 = 4 * 506 + 2, so the first player takes 2."
+ },
+ {
+  "id": "problem_solving-142",
+  "level": "expert",
+  "question": "A light bulb problem: 100 bulbs start off. In round k, you toggle every k-th bulb, for k = 1 to 100. How many bulbs are on at the end?",
+  "options": [
+   "10",
+   "50",
+   "0",
+   "25",
+   "1",
+   "100"
+  ],
+  "correct": 0,
+  "explanation": "A bulb is toggled once per divisor; only perfect squares have an odd number of divisors."
+ },
+ {
+  "id": "problem_solving-143",
+  "level": "expert",
+  "question": "100 prisoners each pick a number 1..100 from a shared box of slips, opening 50 boxes each and following the loop strategy. Roughly what is the chance that all of them succeed?",
+  "options": [
+   "About 0%",
+   "About 50%",
+   "About 1%",
+   "About 31%",
+   "About 69%"
+  ],
+  "correct": 3,
+  "explanation": "All succeed exactly when the random permutation has no cycle longer than 50, which is about 1 - ln 2."
+ },
+ {
+  "id": "problem_solving-144",
+  "level": "expert",
+  "question": "You must find the maximum of n numbers. What is the minimum number of comparisons needed in the worst case?",
+  "options": [
+   "n",
+   "n - 1",
+   "n log n",
+   "n / 2",
+   "2n - 3"
+  ],
+  "correct": 1,
+  "explanation": "Every number except the maximum must lose at least one comparison."
+ },
+ {
+  "id": "problem_solving-145",
+  "level": "expert",
+  "question": "Finding both the minimum and the maximum of n numbers (n even) needs how many comparisons with the best method?",
+  "options": [
+   "2n - 2",
+   "n - 1",
+   "3n/2 - 2",
+   "n log n",
+   "2n - 3"
+  ],
+  "correct": 2,
+  "explanation": "Compare in pairs first, then the smaller one against the minimum and the larger one against the maximum."
+ },
+ {
+  "id": "problem_solving-146",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "(1000, True)",
+   "(5, False)",
+   "(6, True)",
+   "(4, True)",
+   "(5, True)"
+  ],
+  "correct": 4,
+  "explanation": "Reservoir sampling keeps exactly k items, each with equal probability k/n, in one pass.",
+  "code": "def reservoir(stream, k, seed):\n    import random\n    rnd = random.Random(seed)\n    res = []\n    for i, x in enumerate(stream):\n        if i < k:\n            res.append(x)\n        else:\n            j = rnd.randint(0, i)\n            if j < k:\n                res[j] = x\n    return len(res), all(x in stream for x in res)\nprint(reservoir(range(1000), 5, 42))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-147",
+  "level": "expert",
+  "question": "With reservoir sampling (k = 1), the i-th item (counting from 1) replaces the current choice with which probability?",
+  "options": [
+   "1 / n",
+   "1 / i",
+   "1 / 2",
+   "i / n",
+   "k / n"
+  ],
+  "correct": 1,
+  "explanation": "Keeping item i with chance 1/i makes every item equally likely to remain at the end."
+ },
+ {
+  "id": "problem_solving-148",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "13",
+   "12",
+   "15",
+   "11",
+   "14"
+  ],
+  "correct": 0,
+  "explanation": "A heap merges the sorted rows; the order is 1, 5, 9, 10, 11, 12, 13, 13 ...",
+  "code": "def kth_smallest_matrix(m, k):\n    import heapq\n    h = [(row[0], r, 0) for r, row in enumerate(m)]\n    heapq.heapify(h)\n    for _ in range(k - 1):\n        v, r, c = heapq.heappop(h)\n        if c + 1 < len(m[r]):\n            heapq.heappush(h, (m[r][c + 1], r, c + 1))\n    return h[0][0]\nprint(kth_smallest_matrix([[1, 5, 9], [10, 11, 13], [12, 13, 15]], 8))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-149",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[20, 22]",
+   "[20, 24]",
+   "[9, 12]",
+   "[10, 15]",
+   "[21, 24]",
+   "[20, 25]"
+  ],
+  "correct": 1,
+  "explanation": "Keep one value from each list in a heap; the range is the heap minimum to the current maximum.",
+  "code": "def smallest_range(lists):\n    import heapq\n    h = [(l[0], i, 0) for i, l in enumerate(lists)]\n    heapq.heapify(h)\n    hi = max(l[0] for l in lists)\n    best = (h[0][0], hi)\n    while True:\n        v, i, j = heapq.heappop(h)\n        if hi - v < best[1] - best[0]:\n            best = (v, hi)\n        if j + 1 == len(lists[i]):\n            return list(best)\n        nxt = lists[i][j + 1]\n        hi = max(hi, nxt)\n        heapq.heappush(h, (nxt, i, j + 1))\nprint(smallest_range([[4, 10, 15, 24, 26], [0, 9, 12, 20], [5, 18, 22, 30]]))",
+  "lang": "python"
+ },
+ {
+  "id": "problem_solving-150",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "0 5 38",
+   "2 5 58",
+   "0 0 58",
+   "0 5 58",
+   "0 5 59"
+  ],
+  "correct": 3,
+  "explanation": "Binary search on the distance, counting pairs within it with two pointers.",
+  "code": "def kth_pair_dist(a, k):\n    a.sort()\n    def count(d):\n        c = l = 0\n        for r in range(len(a)):\n            while a[r] - a[l] > d:\n                l += 1\n            c += r - l\n        return c\n    lo, hi = 0, a[-1] - a[0]\n    while lo < hi:\n        m = (lo + hi) // 2\n        if count(m) >= k:\n            hi = m\n        else:\n            lo = m + 1\n    return lo\nprint(kth_pair_dist([1, 3, 1], 1), kth_pair_dist([1, 6, 1], 3), kth_pair_dist([62, 100, 4], 2))",
+  "lang": "python"
+ }
+]

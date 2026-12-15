@@ -1,0 +1,2458 @@
+[
+ {
+  "id": "python-001",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "3.5 1 3.5",
+   "3 1 3",
+   "3 1 3.5",
+   "4 1 3.5",
+   "3 3.5 1",
+   "2 1 3.5"
+  ],
+  "correct": 2,
+  "explanation": "// is floor division, % is the remainder, and / always returns a float.",
+  "code": "print(7 // 2, 7 % 2, 7 / 2)",
+  "lang": "python"
+ },
+ {
+  "id": "python-002",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "4 4",
+   "3 4",
+   "4 3",
+   "4 1",
+   "4 5",
+   "6 4"
+  ],
+  "correct": 0,
+  "explanation": "append adds 4 at the end; index -1 is the last element.",
+  "code": "x = [1, 2, 3]\nx.append(4)\nprint(len(x), x[-1])",
+  "lang": "python"
+ },
+ {
+  "id": "python-003",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "ytho",
+   "pyt",
+   "tho",
+   "yht",
+   "yth"
+  ],
+  "correct": 4,
+  "explanation": "Slicing includes the start index and excludes the end index.",
+  "code": "s = \"python\"\nprint(s[1:4])",
+  "lang": "python"
+ },
+ {
+  "id": "python-004",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "64",
+   "36",
+   "72",
+   "511",
+   "512",
+   "513"
+  ],
+  "correct": 4,
+  "explanation": "** is right-associative: 3 ** 2 is 9, then 2 ** 9 is 512.",
+  "code": "print(2 ** 3 ** 2)",
+  "lang": "python"
+ },
+ {
+  "id": "python-005",
+  "level": "easy",
+  "question": "Which of these is immutable?",
+  "options": [
+   "list",
+   "dict",
+   "set",
+   "tuple"
+  ],
+  "correct": 3,
+  "explanation": "Tuples cannot be changed after creation; lists, dicts and sets can."
+ },
+ {
+  "id": "python-006",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "int",
+   "float",
+   "double",
+   "number",
+   "flaot",
+   "flota"
+  ],
+  "correct": 1,
+  "explanation": "True division always returns a float, even when the result is whole.",
+  "code": "print(type(3 / 1).__name__)",
+  "lang": "python"
+ },
+ {
+  "id": "python-007",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "1 4 7 10",
+   "1 3 6 9",
+   "0 3 6 9",
+   "1 4 7",
+   "1 3 7"
+  ],
+  "correct": 3,
+  "explanation": "range(1, 10, 3) starts at 1 and steps by 3, stopping before 10.",
+  "code": "for i in range(1, 10, 3):\n    print(i, end=\" \")",
+  "lang": "python"
+ },
+ {
+  "id": "python-008",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "ab3",
+   "aaabbb",
+   "ababab",
+   "TypeError",
+   "ababba"
+  ],
+  "correct": 2,
+  "explanation": "Multiplying a string by an int repeats it.",
+  "code": "print(\"ab\" * 3)",
+  "lang": "python"
+ },
+ {
+  "id": "python-009",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "3 None",
+   "2 0",
+   "KeyError",
+   "4 0",
+   "3 -1",
+   "3 0"
+  ],
+  "correct": 5,
+  "explanation": "Assigning a new key adds it; get returns the default when the key is missing.",
+  "code": "d = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nprint(len(d), d.get(\"z\", 0))",
+  "lang": "python"
+ },
+ {
+  "id": "python-010",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "False False False",
+   "False True False",
+   "True True False",
+   "False True True",
+   "False Treu False"
+  ],
+  "correct": 1,
+  "explanation": "Only the empty string is falsy; \"0\" is a non-empty string and is truthy.",
+  "code": "print(bool(\"\"), bool(\"0\"), bool(0))",
+  "lang": "python"
+ },
+ {
+  "id": "python-011",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "16",
+   "13",
+   "11",
+   "10",
+   "18"
+  ],
+  "correct": 0,
+  "explanation": "5 + 3 = 8, then 8 * 2 = 16.",
+  "code": "x = 5\nx += 3\nx *= 2\nprint(x)",
+  "lang": "python"
+ },
+ {
+  "id": "python-012",
+  "level": "easy",
+  "question": "Which keyword defines a function in Python?",
+  "options": [
+   "def",
+   "function",
+   "fun",
+   "lambda only",
+   "func"
+  ],
+  "correct": 0,
+  "explanation": "def starts a function definition; lambda makes small anonymous functions."
+ },
+ {
+  "id": "python-013",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 3, 4] [1, 3, 4]",
+   "[4, 3, 1] [4, 1, 3]",
+   "[1, 3, 4] [4, 1, 3]",
+   "None [1, 3, 4]",
+   "[1, 3, 4] [6, 1, 3]"
+  ],
+  "correct": 2,
+  "explanation": "sorted returns a new list; the original list is unchanged.",
+  "code": "nums = [4, 1, 3]\nprint(sorted(nums), nums)",
+  "lang": "python"
+ },
+ {
+  "id": "python-014",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "15 15",
+   "123 123",
+   "123 15",
+   "15 123",
+   "16 123",
+   "17 123"
+  ],
+  "correct": 3,
+  "explanation": "int converts text to a number; str converts a number to text for joining.",
+  "code": "print(int(\"12\") + 3, \"12\" + str(3))",
+  "lang": "python"
+ },
+ {
+  "id": "python-015",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "AB"
+  ],
+  "correct": 1,
+  "explanation": "The first condition fails (10 is not < 8); the elif matches because 10 is even.",
+  "code": "a = 10\nif a > 5 and a < 8:\n    print(\"A\")\nelif a % 2 == 0:\n    print(\"B\")\nelse:\n    print(\"C\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-016",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "11",
+   "2",
+   "1",
+   "10",
+   "4"
+  ],
+  "correct": 1,
+  "explanation": "split with no argument splits on whitespace, giving two words.",
+  "code": "print(len(\"hello world\".split()))",
+  "lang": "python"
+ },
+ {
+  "id": "python-017",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "4 4",
+   "3 3",
+   "4 3",
+   "2 4",
+   "3 5",
+   "3 4"
+  ],
+  "correct": 5,
+  "explanation": "Integers are immutable: y + 1 creates a new object, and x keeps 3.",
+  "code": "x = 3\ny = x\ny = y + 1\nprint(x, y)",
+  "lang": "python"
+ },
+ {
+  "id": "python-018",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "9 c",
+   "2 a",
+   "3 c",
+   "9 a",
+   "a 9"
+  ],
+  "correct": 3,
+  "explanation": "max finds the largest number; min on a string gives the smallest character.",
+  "code": "print(max([3, 9, 2]), min(\"cab\"))",
+  "lang": "python"
+ },
+ {
+  "id": "python-019",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "False True",
+   "True False",
+   "False False",
+   "Treu True",
+   "True True"
+  ],
+  "correct": 4,
+  "explanation": "Numeric equality ignores int vs float; 10 is not None is True.",
+  "code": "print(10 == 10.0, 10 is not None)",
+  "lang": "python"
+ },
+ {
+  "id": "python-020",
+  "level": "easy",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "6",
+   "4",
+   "5"
+  ],
+  "correct": 2,
+  "explanation": "Tuple unpacking assigns each element to a variable: 1 + 3.",
+  "code": "t = (1, 2, 3)\na, b, c = t\nprint(a + c)",
+  "lang": "python"
+ },
+ {
+  "id": "python-021",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 3]",
+   "[4]",
+   "[1, 2, 3, 4]",
+   "[1, 2, 3, [4]]",
+   "[1, 3, 2, 4]",
+   "[1, 2, 3, 3]"
+  ],
+  "correct": 2,
+  "explanation": "b and a name the same list object.",
+  "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+  "lang": "python"
+ },
+ {
+  "id": "python-022",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "4 4",
+   "3 3",
+   "3 4",
+   "4 3",
+   "5 4"
+  ],
+  "correct": 2,
+  "explanation": "a[:] makes a shallow copy, so appending to b does not change a.",
+  "code": "a = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(len(a), len(b))",
+  "lang": "python"
+ },
+ {
+  "id": "python-023",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 4, 16]",
+   "[1, 9, 25]",
+   "[0, 1, 4, 9, 16]",
+   "[2, 9]",
+   "[1, 9]"
+  ],
+  "correct": 4,
+  "explanation": "x % 2 is truthy only for odd x (1 and 3).",
+  "code": "print([x * x for x in range(5) if x % 2])",
+  "lang": "python"
+ },
+ {
+  "id": "python-024",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "1 2 (3, 4, 5) {'k': 6}",
+   "1 3 [4, 5] {'k': 6}",
+   "1 3 (4, 5, 6) {}",
+   "1 3 (4, 5) {'k': 6}",
+   "1 3 (5, 5) {'k': 6}",
+   "1 3 (4, 5) {'k': 5}"
+  ],
+  "correct": 3,
+  "explanation": "Extra positional arguments go to args as a tuple; keyword extras go to kw as a dict.",
+  "code": "def f(a, b=2, *args, **kw):\n    print(a, b, args, kw)\nf(1, 3, 4, 5, k=6)",
+  "lang": "python"
+ },
+ {
+  "id": "python-025",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "2 -1 HeLlo",
+   "2 -1 HeLLo",
+   "2 None HeLlo",
+   "1 -1 HeLlo",
+   "2 -1 HeLol",
+   "2 HeLlo -1"
+  ],
+  "correct": 0,
+  "explanation": "find returns -1 when missing; the third argument of replace limits it to one change.",
+  "code": "s = \"Hello\"\nprint(s.lower().count(\"l\"), s.find(\"z\"), s.replace(\"l\", \"L\", 1))",
+  "lang": "python"
+ },
+ {
+  "id": "python-026",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "20 20",
+   "10 10",
+   "UnboundLocalError",
+   "19 10",
+   "20 10",
+   "20 11"
+  ],
+  "correct": 4,
+  "explanation": "Assigning inside a function creates a local variable; the global x is untouched.",
+  "code": "x = 10\ndef f():\n    x = 20\n    return x\nprint(f(), x)",
+  "lang": "python"
+ },
+ {
+  "id": "python-027",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "10",
+   "20",
+   "None",
+   "NameError",
+   "22",
+   "19"
+  ],
+  "correct": 1,
+  "explanation": "global makes the assignment target the module-level x.",
+  "code": "x = 10\ndef f():\n    global x\n    x = 20\nf()\nprint(x)",
+  "lang": "python"
+ },
+ {
+  "id": "python-028",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "3 True",
+   "5 True",
+   "4 True",
+   "3 False",
+   "2 True",
+   "3 Treu"
+  ],
+  "correct": 0,
+  "explanation": "A set stores each value once; adding 2 again changes nothing.",
+  "code": "s = {3, 1, 2, 3, 1}\ns.add(2)\nprint(len(s), 3 in s)",
+  "lang": "python"
+ },
+ {
+  "id": "python-029",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "{2, 3} {1, 2, 5}",
+   "{1, 4} {1, 2, 5}",
+   "{2, 3} {5}",
+   "{1, 2, 3, 4} {1, 2, 5}",
+   "{2, 3} {0, 2, 5}"
+  ],
+  "correct": 0,
+  "explanation": "& is intersection and | is union.",
+  "code": "print({1, 2, 3} & {2, 3, 4}, {1, 2} | {5})",
+  "lang": "python"
+ },
+ {
+  "id": "python-030",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "0 a 1 b 2 c",
+   "a 1 b 2 c 3",
+   "1 a 2 b 3 c",
+   "1 a 1 b 1 c",
+   "1 a 1 b 3 c",
+   "1 a 2 b 5 c"
+  ],
+  "correct": 2,
+  "explanation": "enumerate pairs each item with a counter starting at the given start value.",
+  "code": "for i, ch in enumerate(\"abc\", start=1):\n    print(i, ch, end=\" \")",
+  "lang": "python"
+ },
+ {
+  "id": "python-031",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[(1, 'a'), (2, 'b'), (3, None)]",
+   "[(1, 'a'), (2, 'b')]",
+   "[(1, 2, 3), ('a', 'b')]",
+   "ValueError",
+   "[(1, 'a'), (1, 'b')]"
+  ],
+  "correct": 1,
+  "explanation": "zip stops at the shortest input.",
+  "code": "print(list(zip([1, 2, 3], \"ab\")))",
+  "lang": "python"
+ },
+ {
+  "id": "python-032",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "VF",
+   "V",
+   "F",
+   "xF"
+  ],
+  "correct": 0,
+  "explanation": "int(\"x\") raises ValueError; finally always runs.",
+  "code": "try:\n    print(int(\"x\"))\nexcept ValueError:\n    print(\"V\", end=\"\")\nfinally:\n    print(\"F\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-033",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[8, 5, 2] None",
+   "[2, 5, 8] None",
+   "[8, 5, 2] [2, 5, 8]",
+   "[2, 5, 8] [2, 5, 8]",
+   "5, [2, 8] None",
+   "[2, 5, 8] Noen"
+  ],
+  "correct": 1,
+  "explanation": "nums.sort() runs before print and re-sorts the same list ascending; sort returns None.",
+  "code": "nums = [5, 2, 8]\nnums.sort(reverse=True)\nprint(nums, nums.sort())",
+  "lang": "python"
+ },
+ {
+  "id": "python-034",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "1 2",
+   "x1 y2",
+   "xy",
+   "x yy",
+   "yy x"
+  ],
+  "correct": 3,
+  "explanation": "Multiplying a string key by its int value repeats it.",
+  "code": "d = {\"x\": 1, \"y\": 2}\nfor k, v in d.items():\n    print(k * v, end=\" \")",
+  "lang": "python"
+ },
+ {
+  "id": "python-035",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "a-b-c ['a', 'b', 'c']",
+   "abc ['a', 'b', '', 'c']",
+   "-a-b-c ['a', 'b', '', 'c']",
+   "a-b-c ['a', 'b', '', 'c']",
+   "a-b-c ['a', 'b', 'c'] '',",
+   "a-b-c ['a', '', 'b', 'c']"
+  ],
+  "correct": 3,
+  "explanation": "join puts the separator between items; split keeps the empty field between two commas.",
+  "code": "print(\"-\".join([\"a\", \"b\", \"c\"]), \"a,b,,c\".split(\",\"))",
+  "lang": "python"
+ },
+ {
+  "id": "python-036",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[50, 30, 10] [20, 30, 40, 50]",
+   "[10, 30, 50] [20, 30, 40]",
+   "[40, 20] [20, 30, 40]",
+   "[50, 30, 10] [20, 40], 30",
+   "[50, 31, 10] [20, 30, 40]",
+   "[50, 30, 10] [20, 30, 40]"
+  ],
+  "correct": 5,
+  "explanation": "A step of -2 walks backwards from the end; 1:-1 drops the first and last items.",
+  "code": "x = [10, 20, 30, 40, 50]\nprint(x[::-2], x[1:-1])",
+  "lang": "python"
+ },
+ {
+  "id": "python-037",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "True 4 5",
+   "False 4 5",
+   "True 3 4",
+   "False 4 3",
+   "False 4 4",
+   "Flase 4 4"
+  ],
+  "correct": 4,
+  "explanation": "2.675 is stored slightly below itself; round uses banker's rounding: halves go to the even number.",
+  "code": "print(round(2.675, 2) == 2.68, round(3.5), round(4.5))",
+  "lang": "python"
+ },
+ {
+  "id": "python-038",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "20 25",
+   "21 21",
+   "3 7",
+   "21 25",
+   "21 27"
+  ],
+  "correct": 3,
+  "explanation": "A lambda can have default arguments just like def.",
+  "code": "f = lambda x, y=1: x * 10 + y\nprint(f(2), f(2, 5))",
+  "lang": "python"
+ },
+ {
+  "id": "python-039",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2] [1, 'a']",
+   "['1', '2'] [0, '']",
+   "['1', '2'] [0, 1, '', 'a']",
+   "['1', '2'] [0, 'a']",
+   "['1', '2'] [1, 'a']"
+  ],
+  "correct": 4,
+  "explanation": "filter(None, ...) keeps only truthy items.",
+  "code": "print(list(map(str, [1, 2])), list(filter(None, [0, 1, \"\", \"a\"])))",
+  "lang": "python"
+ },
+ {
+  "id": "python-040",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False False",
+   "False True",
+   "True Flase",
+   "True Fasle",
+   "True False"
+  ],
+  "correct": 5,
+  "explanation": "Chained comparisons are joined by and: 10 < 5 is already false.",
+  "code": "x = 5\nprint(1 < x < 10, 10 < x > 1)",
+  "lang": "python"
+ },
+ {
+  "id": "python-041",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "2 4",
+   "2 3",
+   "2 2",
+   "1 3",
+   "2 5"
+  ],
+  "correct": 1,
+  "explanation": "The right side is fully evaluated (2, 3) before any assignment happens.",
+  "code": "a, b = 1, 2\na, b = b, a + b\nprint(a, b)",
+  "lang": "python"
+ },
+ {
+  "id": "python-042",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "True False True",
+   "True True True",
+   "True False False",
+   "False False True",
+   "False True True"
+  ],
+  "correct": 0,
+  "explanation": "in checks substrings (case-sensitive) for strings and membership for lists.",
+  "code": "print(\"Py\" in \"Python\", \"py\" in \"Python\", [1] in [[1], 2])",
+  "lang": "python"
+ },
+ {
+  "id": "python-043",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "1234",
+   "13",
+   "134",
+   "1345",
+   "136"
+  ],
+  "correct": 2,
+  "explanation": "2 is skipped by continue; the loop breaks at 5 before printing.",
+  "code": "n = 0\nwhile True:\n    n += 1\n    if n == 2:\n        continue\n    if n > 4:\n        break\n    print(n, end=\"\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-044",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "(3, 2) 3.5 1024",
+   "(3, 2) 3.5 24",
+   "(2, 3) 3.5 24",
+   "(3, 2) -3.5 24",
+   "(5, 2) 3.5 24"
+  ],
+  "correct": 1,
+  "explanation": "divmod returns (quotient, remainder); pow with three arguments computes (2**10) % 1000.",
+  "code": "print(divmod(17, 5), abs(-3.5), pow(2, 10, 1000))",
+  "lang": "python"
+ },
+ {
+  "id": "python-045",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "['a', 'bb', 'ccc'] ccc",
+   "['a', 'bb', 'ccc'] bb",
+   "['bb', 'a', 'ccc'] ccc",
+   "['ccc', 'bb', 'a'] ccc",
+   "['a', 'ccc'] 'bb', ccc"
+  ],
+  "correct": 0,
+  "explanation": "key=len compares the lengths instead of the strings.",
+  "code": "words = [\"bb\", \"a\", \"ccc\"]\nprint(sorted(words, key=len), max(words, key=len))",
+  "lang": "python"
+ },
+ {
+  "id": "python-046",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "10 10 10.0",
+   "55 55 10.0",
+   "55 10 10",
+   "55 10.0 10",
+   "55 10 10.0",
+   "10 55 10.0"
+  ],
+  "correct": 4,
+  "explanation": "A string times 2 repeats it; converted numbers multiply.",
+  "code": "x = \"5\"\nprint(x * 2, int(x) * 2, float(x) * 2)",
+  "lang": "python"
+ },
+ {
+  "id": "python-047",
+  "level": "medium",
+  "question": "Which statement about Python dictionaries (3.7+) is true?",
+  "options": [
+   "They preserve insertion order",
+   "Keys are always sorted",
+   "Lists can be used as keys",
+   "Iteration order is random"
+  ],
+  "correct": 0,
+  "explanation": "Since Python 3.7 dicts keep insertion order; keys must be hashable, so lists are not allowed."
+ },
+ {
+  "id": "python-048",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "4",
+   "24",
+   "10",
+   "9",
+   "11"
+  ],
+  "correct": 2,
+  "explanation": "g adds 4 + 3 + 2 + 1 + 0.",
+  "code": "def g(n):\n    if n == 0:\n        return 0\n    return n + g(n - 1)\nprint(g(4))",
+  "lang": "python"
+ },
+ {
+  "id": "python-049",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "3.14|7|x",
+   "3.1|007|x",
+   "3.14|700|x",
+   "2.64|007|  x",
+   "3.14|007|  x"
+  ],
+  "correct": 4,
+  "explanation": ".2f gives two decimals, 03d pads with zeros, >3 right-aligns in width 3.",
+  "code": "print(f\"{3.14159:.2f}|{7:03d}|{'x':>3}\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-050",
+  "level": "medium",
+  "question": "What does this code print?",
+  "options": [
+   "[9, [2, 3, 4]]",
+   "[1, [2, 3]]",
+   "[9, [2, 3]]",
+   "[1, [2, 3, 4]]",
+   "[1, [2, 4, 4]]"
+  ],
+  "correct": 3,
+  "explanation": "copy is shallow: the inner list is shared, but y[0] = 9 only changes y.",
+  "code": "x = [1, [2, 3]]\ny = x.copy()\ny[1].append(4)\ny[0] = 9\nprint(x)",
+  "lang": "python"
+ },
+ {
+  "id": "python-051",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2]",
+   "[2]",
+   "[1]",
+   "[[1], 2]",
+   "2] [1,",
+   "2], [1"
+  ],
+  "correct": 0,
+  "explanation": "The default list is created once when the function is defined and shared across calls.",
+  "code": "def add(x, items=[]):\n    items.append(x)\n    return items\nadd(1)\nprint(add(2))",
+  "lang": "python"
+ },
+ {
+  "id": "python-052",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 1, 2]",
+   "[0, 0, 0]",
+   "[2, 2, 2]",
+   "[3, 3, 3]",
+   "[2, 2, 3]"
+  ],
+  "correct": 2,
+  "explanation": "Closures look up i when called; by then the loop has finished with i = 2.",
+  "code": "funcs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
+  "lang": "python"
+ },
+ {
+  "id": "python-053",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 2, 2]",
+   "[0, 0, 0]",
+   "[0, 1, 2]",
+   "[1, 2, 3]",
+   "[0, 2] 1,",
+   "[0, 1, 3]"
+  ],
+  "correct": 2,
+  "explanation": "A default argument captures the current value of i at definition time.",
+  "code": "funcs = [lambda i=i: i for i in range(3)]\nprint([f() for f in funcs])",
+  "lang": "python"
+ },
+ {
+  "id": "python-054",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "10",
+   "5",
+   "NameError",
+   "U"
+  ],
+  "correct": 3,
+  "explanation": "Because x is assigned inside f, it is local for the whole function, so the print reads it too early.",
+  "code": "x = 10\ndef f():\n    print(x)\n    x = 5\ntry:\n    f()\nexcept UnboundLocalError:\n    print(\"U\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-055",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "1",
+   "3",
+   "0",
+   "UnboundLocalError",
+   "2",
+   "5"
+  ],
+  "correct": 1,
+  "explanation": "nonlocal lets inc change n in the enclosing function, which lives on in the closure.",
+  "code": "def outer():\n    n = 0\n    def inc():\n        nonlocal n\n        n += 1\n        return n\n    return inc\nc = outer()\nc(); c()\nprint(c())",
+  "lang": "python"
+ },
+ {
+  "id": "python-056",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[[1, 0], [0, 0], [0, 0]]",
+   "[[1, 1], [0, 0], [0, 0]]",
+   "[[1, 0, 0, 0, 0, 0]]",
+   "[[1, 0], [1, 0], [1, 0]]",
+   "[[0, 0], [1, 0], [1, 0]]",
+   "[[1, 0], [1, 1], [1, 0]]"
+  ],
+  "correct": 3,
+  "explanation": "* 3 repeats a reference to the same inner list three times.",
+  "code": "a = [[0] * 2] * 3\na[0][0] = 1\nprint(a)",
+  "lang": "python"
+ },
+ {
+  "id": "python-057",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True True",
+   "True False False",
+   "False False True",
+   "True False True",
+   "Ture False True"
+  ],
+  "correct": 3,
+  "explanation": "== compares values; is compares identity. Small ints are cached, so a[0] is b[0].",
+  "code": "a = [1, 2, 3]\nb = [1, 2, 3]\nprint(a == b, a is b, a[0] is b[0])",
+  "lang": "python"
+ },
+ {
+  "id": "python-058",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "1 2 3",
+   "1 2 None",
+   "StopIteration",
+   "1 2 end",
+   "1 1 end",
+   "0 2 end"
+  ],
+  "correct": 3,
+  "explanation": "After the last yield, next raises StopIteration, so the default \"end\" is returned.",
+  "code": "def gen():\n    yield 1\n    yield 2\n    return 3\ng = gen()\nprint(next(g), next(g), next(g, \"end\"))",
+  "lang": "python"
+ },
+ {
+  "id": "python-059",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "14 0",
+   "14 14",
+   "30 0",
+   "14 None",
+   "0 14",
+   "16 0"
+  ],
+  "correct": 0,
+  "explanation": "A generator can be consumed only once; the second sum gets nothing.",
+  "code": "g = (x * x for x in range(4))\nprint(sum(g), sum(g))",
+  "lang": "python"
+ },
+ {
+  "id": "python-060",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "10 10 10",
+   "2 10 2",
+   "2 2 2",
+   "10 10 2",
+   "2 9 2"
+  ],
+  "correct": 1,
+  "explanation": "a.count = 10 creates an instance attribute that hides the class attribute only for a.",
+  "code": "class A:\n    count = 0\n    def __init__(self):\n        A.count += 1\na, b = A(), A()\na.count = 10\nprint(A.count, a.count, b.count)",
+  "lang": "python"
+ },
+ {
+  "id": "python-061",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "B",
+   "BA",
+   "A",
+   "AB"
+  ],
+  "correct": 1,
+  "explanation": "C inherits hi from B, which calls A's version through super().",
+  "code": "class A:\n    def hi(self): return \"A\"\nclass B(A):\n    def hi(self): return \"B\" + super().hi()\nclass C(B):\n    pass\nprint(C().hi())",
+  "lang": "python"
+ },
+ {
+  "id": "python-062",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "C ['D', 'C', 'B', 'A', 'object']",
+   "B ['D', 'B', 'C', 'A', 'object']",
+   "B ['D', 'B', 'A', 'C', 'object']",
+   "A ['D', 'B', 'C', 'A', 'object']",
+   "'B', B ['D', 'C', 'A', 'object']",
+   "B ['D', 'B', 'C', 'object'] 'A',"
+  ],
+  "correct": 1,
+  "explanation": "The C3 method resolution order lists B before C and puts the shared base A after both.",
+  "code": "class A:\n    def who(self): return \"A\"\nclass B(A):\n    def who(self): return \"B\"\nclass C(A):\n    def who(self): return \"C\"\nclass D(B, C):\n    pass\nprint(D().who(), [k.__name__ for k in D.__mro__])",
+  "lang": "python"
+ },
+ {
+  "id": "python-063",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False False unhashable",
+   "True False unhashable",
+   "True True unhsahable",
+   "True True unhashabel",
+   "True True unhashable"
+  ],
+  "correct": 5,
+  "explanation": "Defining __eq__ without __hash__ sets __hash__ to None, so instances cannot go in a set.",
+  "code": "class P:\n    def __init__(self, x): self.x = x\n    def __eq__(self, o): return self.x == o.x\nprint(P(1) == P(1), P(1) in [P(1)], end=\" \")\ntry:\n    {P(1)}\nexcept TypeError:\n    print(\"unhashable\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-064",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "V(3) [<V object>]",
+   "3 [3]",
+   "V(3) [V(3)]",
+   "TypeError",
+   "V(3) [V(2)]",
+   "[V(3)] V(3)"
+  ],
+  "correct": 2,
+  "explanation": "__add__ makes + work; __repr__ is used for printing, including inside lists.",
+  "code": "class V:\n    def __init__(self, x): self.x = x\n    def __add__(self, o): return V(self.x + o.x)\n    def __repr__(self): return f\"V({self.x})\"\nprint(V(1) + V(2), [V(3)])",
+  "lang": "python"
+ },
+ {
+  "id": "python-065",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 5 [3, 4, 5] False",
+   "3 5 [3, 4, 5] True",
+   "3 3 [3, 4, 5] False",
+   "TypeError",
+   "2 5 [3, 4, 5] False"
+  ],
+  "correct": 0,
+  "explanation": "__getitem__ alone makes the object iterable, and __len__ returning 0 makes it falsy.",
+  "code": "class Box:\n    def __init__(self, items): self.items = items\n    def __len__(self): return len(self.items)\n    def __getitem__(self, i): return self.items[i]\nb = Box([3, 4, 5])\nprint(len(b), b[-1], list(b), bool(Box([])))",
+  "lang": "python"
+ },
+ {
+  "id": "python-066",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True True",
+   "False False True",
+   "True False False",
+   "True False Treu",
+   "True False True",
+   "Ture False True"
+  ],
+  "correct": 4,
+  "explanation": "CPython caches ints from -5 to 256; 257 creates new objects. Always compare values with ==.",
+  "code": "x = 256\ny = int(\"256\")\nz = int(\"257\")\nw = int(\"257\")\nprint(x is y, z is w, z == w)",
+  "lang": "python"
+ },
+ {
+  "id": "python-067",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False False",
+   "True False",
+   "Fasle True",
+   "Fales True",
+   "False True"
+  ],
+  "correct": 5,
+  "explanation": "Binary floating point cannot represent 0.1 or 0.2 exactly.",
+  "code": "print(0.1 + 0.2 == 0.3, abs(0.1 + 0.2 - 0.3) < 1e-9)",
+  "lang": "python"
+ },
+ {
+  "id": "python-068",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "-3 -1 -3",
+   "-4 -1 -4",
+   "-4 1 -3",
+   "-3 1 -3",
+   "-4 2 -3",
+   "-4 3 -3"
+  ],
+  "correct": 2,
+  "explanation": "// floors toward negative infinity, % follows the divisor's sign, int() truncates toward zero.",
+  "code": "print(-7 // 2, -7 % 2, int(-7 / 2))",
+  "lang": "python"
+ },
+ {
+  "id": "python-069",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "{'a': [2]}",
+   "{'a': [1]}",
+   "{'a': [[1], [2]]}",
+   "{'a': 2]} [1,",
+   "{'a': [1, 2]}"
+  ],
+  "correct": 4,
+  "explanation": "setdefault returns the existing list on the second call instead of a new one.",
+  "code": "d = {}\nd.setdefault(\"a\", []).append(1)\nd.setdefault(\"a\", []).append(2)\nprint(d)",
+  "lang": "python"
+ },
+ {
+  "id": "python-070",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[('s', 4), ('i', 4)] 0",
+   "[('i', 4), ('s', 4)] KeyError",
+   "[('i', 4), ('p', 2)] 0",
+   "[('i', 4), ('s', 3)] 0",
+   "[('i', 4), ('s', 4)] 0",
+   "[('i', 4), ('s', 4)] -1"
+  ],
+  "correct": 4,
+  "explanation": "Ties keep first-seen order (i before s); a missing key counts as 0.",
+  "code": "from collections import Counter\nc = Counter(\"mississippi\")\nprint(c.most_common(2), c[\"z\"])",
+  "lang": "python"
+ },
+ {
+  "id": "python-071",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "{1: [2, 3], 2: [3]} 0 3",
+   "{1: [2, 3], 2: [3]} 0 2",
+   "{1: [2, 3], 2: [3]} KeyError",
+   "{1: [3], 2: [3]} 0 3",
+   "{1: [2, 3], 2: [3]} 2 3",
+   "{1: [3, 3], 2: [3]} 0 3"
+  ],
+  "correct": 0,
+  "explanation": "Reading g[5] creates an empty list for key 5, so the dict now has 3 keys.",
+  "code": "from collections import defaultdict\ng = defaultdict(list)\nfor a, b in [(1, 2), (1, 3), (2, 3)]:\n    g[a].append(b)\nprint(dict(g), len(g[5]), len(g))",
+  "lang": "python"
+ },
+ {
+  "id": "python-072",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 1, 2, 3, 4]",
+   "[2, 3, 4]",
+   "[0, 1, 2]",
+   "[0, 2, 3]",
+   "2, [0, 3]",
+   "[-1, 2, 3]"
+  ],
+  "correct": 3,
+  "explanation": "With maxlen, appending pushes out items from the opposite end.",
+  "code": "from collections import deque\nq = deque([1, 2, 3], maxlen=3)\nq.append(4)\nq.appendleft(0)\nprint(list(q))",
+  "lang": "python"
+ },
+ {
+  "id": "python-073",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "1 2 [3, 8]",
+   "1 2 [3, 5]",
+   "8 5 [1, 2]",
+   "1 3 [2, 5]",
+   "1 2 [3, 4]",
+   "3 2 [3, 5]"
+  ],
+  "correct": 1,
+  "explanation": "heapq is a min-heap: pops return the smallest items first.",
+  "code": "import heapq\nh = [5, 1, 8, 3]\nheapq.heapify(h)\nheapq.heappush(h, 2)\nprint(heapq.heappop(h), heapq.heappop(h), heapq.nsmallest(2, h))",
+  "lang": "python"
+ },
+ {
+  "id": "python-074",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[(1, 'z'), (2, 'b'), (2, 'a')]",
+   "[(2, 'a'), (2, 'b'), (1, 'z')]",
+   "TypeError",
+   "[(1, 'z'), (2, 'a'), (2, 'b')]",
+   "[(1, 'z'), (4, 'a'), (2, 'b')]"
+  ],
+  "correct": 3,
+  "explanation": "Tuples compare element by element: first number, then string on ties.",
+  "code": "print(sorted([(2, \"b\"), (1, \"z\"), (2, \"a\")]))",
+  "lang": "python"
+ },
+ {
+  "id": "python-075",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[('z', 3), ('x', 3), ('y', 1)]",
+   "[('y', 1), ('x', 3), ('z', 3)]",
+   "[('x', 3), ('z', 3), ('y', 1)]",
+   "[('x', 3), ('y', 1), ('z', 3)]",
+   "[('x', 3), ('z', 5), ('y', 1)]"
+  ],
+  "correct": 2,
+  "explanation": "Sorting is stable, so x stays ahead of z when their keys tie.",
+  "code": "data = [(\"x\", 3), (\"y\", 1), (\"z\", 3)]\nprint(sorted(data, key=lambda p: -p[1]))",
+  "lang": "python"
+ },
+ {
+  "id": "python-076",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "{0: 6, 1: 4, 2: 5}",
+   "{0: 0, 1: 1, 2: 2}",
+   "{0: 3, 1: 4, 2: 5}",
+   "{0: 6, 1: 1, 2: 2}",
+   "{0: 6, 2: 4, 2: 5}"
+  ],
+  "correct": 0,
+  "explanation": "Later values overwrite earlier ones for the same key.",
+  "code": "print({x % 3: x for x in range(7)})",
+  "lang": "python"
+ },
+ {
+  "id": "python-077",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[[1, 2, 3], [4, 5, 6]]",
+   "[[1, 4], [2, 5], [3, 6]]",
+   "[[1, 4, 2, 5, 3, 6]]",
+   "[(1, 4), (2, 5), (3, 6)]",
+   "[[1, 3], [2, 5], [3, 6]]",
+   "[[1, 4], [2, 5], [4, 6]]"
+  ],
+  "correct": 1,
+  "explanation": "zip(*m) pairs up the columns, transposing the matrix.",
+  "code": "m = [[1, 2, 3], [4, 5, 6]]\nprint([list(r) for r in zip(*m)])",
+  "lang": "python"
+ },
+ {
+  "id": "python-078",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "1 (2, 3, 4) 5",
+   "1 2 5",
+   "ValueError",
+   "1 [2, 3, 4] 5",
+   "3 [2, 3, 4] 5",
+   "1 [2, 3, 4] 7"
+  ],
+  "correct": 3,
+  "explanation": "Starred assignment collects the middle items into a list.",
+  "code": "first, *mid, last = [1, 2, 3, 4, 5]\nprint(first, mid, last)",
+  "lang": "python"
+ },
+ {
+  "id": "python-079",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "TypeError",
+   "9",
+   "5",
+   "6"
+  ],
+  "correct": 4,
+  "explanation": "Parameters after * are keyword-only, so f(3) fails and f(a=3) returns 6.",
+  "code": "def f(*, a, b=2):\n    return a * b\ntry:\n    print(f(3))\nexcept TypeError:\n    print(f(a=3))",
+  "lang": "python"
+ },
+ {
+  "id": "python-080",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 -3",
+   "TypeError",
+   "3 3",
+   "-3 3",
+   "5 3",
+   "2 3"
+  ],
+  "correct": 2,
+  "explanation": "a is positional-only (before /); b can be passed either way.",
+  "code": "def f(a, /, b):\n    return a - b\nprint(f(5, b=2), f(5, 2))",
+  "lang": "python"
+ },
+ {
+  "id": "python-081",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "EF",
+   "Z",
+   "ZF",
+   "F"
+  ],
+  "correct": 2,
+  "explanation": "else runs only when no exception happens; finally always runs.",
+  "code": "try:\n    x = 1 / 0\nexcept ZeroDivisionError as e:\n    r = \"Z\"\nelse:\n    r = \"E\"\nfinally:\n    r += \"F\"\nprint(r)",
+  "lang": "python"
+ },
+ {
+  "id": "python-082",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "try fin",
+   "fin try",
+   "try",
+   "fin",
+   "fni try"
+  ],
+  "correct": 1,
+  "explanation": "The finally block runs before the function actually returns its value.",
+  "code": "def f():\n    try:\n        return \"try\"\n    finally:\n        print(\"fin\", end=\" \")\nprint(f())",
+  "lang": "python"
+ },
+ {
+  "id": "python-083",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "ValueError bad",
+   "MyErr bad",
+   "MyErr",
+   "Exception bad",
+   "bad MyErr"
+  ],
+  "correct": 1,
+  "explanation": "A handler for a base class catches subclasses; the object keeps its real type.",
+  "code": "class MyErr(ValueError):\n    pass\ntry:\n    raise MyErr(\"bad\")\nexcept ValueError as e:\n    print(type(e).__name__, e)",
+  "lang": "python"
+ },
+ {
+  "id": "python-084",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "olleh  he",
+   "olleh IndexError",
+   "olleh o he",
+   "hello  he",
+   "ollhe  he",
+   "olelh  he"
+  ],
+  "correct": 0,
+  "explanation": "Slices never raise IndexError; out-of-range bounds are clipped.",
+  "code": "s = \"hello\"\nprint(s[::-1], s[10:], s[-100:2])",
+  "lang": "python"
+ },
+ {
+  "id": "python-085",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "tuple tuple 1",
+   "int int 1",
+   "tuple tuple 2",
+   "int tuple 3",
+   "int tuple 1",
+   "int tuple 2"
+  ],
+  "correct": 4,
+  "explanation": "The comma, not the parentheses, makes a tuple.",
+  "code": "x = (1)\ny = (1,)\nprint(type(x).__name__, type(y).__name__, len(y))",
+  "lang": "python"
+ },
+ {
+  "id": "python-086",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "([1, 3], 2) ([1, 3], 2)",
+   "([1, 3], 2) TypeError",
+   "([1], 2) ([1], 2)",
+   "([1, 3], 3) ([1, 3, 4], 2)",
+   "([1, 3], 2) ([1, 4], 3, 2)",
+   "([1, 3], 2) ([1, 3, 4], 2)"
+  ],
+  "correct": 5,
+  "explanation": "+= first extends the list in place and only then fails assigning into the tuple.",
+  "code": "t = ([1], 2)\nt[0].append(3)\nprint(t, end=\" \")\ntry:\n    t[0] += [4]\nexcept TypeError:\n    print(t)",
+  "lang": "python"
+ },
+ {
+  "id": "python-087",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "False False False True",
+   "False True False True",
+   "True True False True",
+   "False True True True",
+   "Fasle True False True",
+   "False False True True"
+  ],
+  "correct": 1,
+  "explanation": "all of an empty iterable is True; any of an empty iterable is False.",
+  "code": "print(any([]), all([]), any([0, None, \"\"]), all([1, \"a\"]))",
+  "lang": "python"
+ },
+ {
+  "id": "python-088",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[3, 1, 2, 4, 5] [3, 1, 2, 4, 5]",
+   "[3, 1, 2, 4] [3, 1, 2, 4, 5]",
+   "[3, 1, 2, 5] [3, 1, 2, 5]",
+   "[3, 1, 2, 4] [3, 1, 2, 6]",
+   "[3, 1, 2, 4] [3, 1, 2, 5]",
+   "[3, 1, 2, 4] [3, 2, 1, 5]"
+  ],
+  "correct": 4,
+  "explanation": "a + [4] builds a new list for a; b += [5] extends the original list in place.",
+  "code": "a = [3, 1, 2]\nb = a\na = a + [4]\nb += [5]\nprint(a, b)",
+  "lang": "python"
+ },
+ {
+  "id": "python-089",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True 3 2",
+   "2 True 2",
+   "2 3 2",
+   "TypeError",
+   "3 2 2",
+   "2 3 3"
+  ],
+  "correct": 2,
+  "explanation": "bool is a subclass of int: True is 1 and False is 0.",
+  "code": "print(True + True, True * 3, sum([True, False, True]))",
+  "lang": "python"
+ },
+ {
+  "id": "python-090",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "default [] 0",
+   "None z 3",
+   "default z True",
+   "defautl z 0",
+   "default z 1",
+   "default z 0"
+  ],
+  "correct": 5,
+  "explanation": "or returns the first truthy operand (or the last one); and returns the first falsy one.",
+  "code": "x = None\nprint(x or \"default\", 0 or [] or \"z\", 3 and 0)",
+  "lang": "python"
+ },
+ {
+  "id": "python-091",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[5, 7, 9] [1, 3, 6]",
+   "[5, 6, 7] [1, 3, 6]",
+   "[5, 7, 9] [1, 2, 3]",
+   "[2, 4, 6] [1, 3, 6]",
+   "[5, 7, 9] [1, 5, 6]",
+   "[4, 7, 9] [1, 3, 6]"
+  ],
+  "correct": 0,
+  "explanation": "count(5, 2) counts up by 2; accumulate yields running totals.",
+  "code": "import itertools\nprint(list(itertools.islice(itertools.count(5, 2), 3)), list(itertools.accumulate([1, 2, 3])))",
+  "lang": "python"
+ },
+ {
+  "id": "python-092",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 6",
+   "6 12",
+   "9 6",
+   "6 6",
+   "8 6",
+   "6 8"
+  ],
+  "correct": 3,
+  "explanation": "Ordered pairs from 3 items: 3*2 = 6; unordered pairs from 4: 4*3/2 = 6.",
+  "code": "from itertools import permutations, combinations\nprint(len(list(permutations(\"abc\", 2))), len(list(combinations(\"abcd\", 2))))",
+  "lang": "python"
+ },
+ {
+  "id": "python-093",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "6",
+   "321",
+   "123",
+   "60",
+   "124",
+   "122"
+  ],
+  "correct": 2,
+  "explanation": "reduce folds left: (1*10 + 2)*10 + 3.",
+  "code": "from functools import reduce\nprint(reduce(lambda a, b: a * 10 + b, [1, 2, 3]))",
+  "lang": "python"
+ },
+ {
+  "id": "python-094",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "10 add",
+   "5 add",
+   "10 wrap",
+   "5 wrap",
+   "12 wrap"
+  ],
+  "correct": 2,
+  "explanation": "The decorator replaces add with wrap; functools.wraps would keep the original name.",
+  "code": "def deco(f):\n    def wrap(*a):\n        return f(*a) * 2\n    return wrap\n@deco\ndef add(a, b):\n    return a + b\nprint(add(2, 3), add.__name__)",
+  "lang": "python"
+ },
+ {
+  "id": "python-095",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "-5 7",
+   "0 0",
+   "AttributeError",
+   "0 8",
+   "0 7",
+   "0 9"
+  ],
+  "correct": 4,
+  "explanation": "The setter clamps negative values to 0.",
+  "code": "class T:\n    def __init__(self): self._v = 0\n    @property\n    def v(self): return self._v\n    @v.setter\n    def v(self, x): self._v = max(0, x)\nt = T()\nt.v = -5\nprint(t.v, end=\" \")\nt.v = 7\nprint(t.v)",
+  "lang": "python"
+ },
+ {
+  "id": "python-096",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "s B A",
+   "s A A",
+   "s B B",
+   "TypeError",
+   "s A B",
+   "B s A"
+  ],
+  "correct": 0,
+  "explanation": "A classmethod receives the class it was called on, so B.c() returns \"B\".",
+  "code": "class A:\n    @staticmethod\n    def s(): return \"s\"\n    @classmethod\n    def c(cls): return cls.__name__\nclass B(A):\n    pass\nprint(B.s(), B.c(), A().c())",
+  "lang": "python"
+ },
+ {
+  "id": "python-097",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "122333 15",
+   "122333 14",
+   "123 14",
+   "122333 122333",
+   "122335 14",
+   "122333 16"
+  ],
+  "correct": 1,
+  "explanation": "The digits joined form \"122333\"; their sum is 1+2+2+3+3+3 = 14.",
+  "code": "s = \"a1b22c333\"\nprint(\"\".join(ch for ch in s if ch.isdigit()), sum(map(int, filter(str.isdigit, s))))",
+  "lang": "python"
+ },
+ {
+  "id": "python-098",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 3]",
+   "[1, 2, 3]",
+   "[1, 3, 4]",
+   "RuntimeError",
+   "[3, 3]"
+  ],
+  "correct": 0,
+  "explanation": "Removing 2 shifts 3 left, the loop skips it, then visits 4 and removes it too.",
+  "code": "x = [1, 2, 3, 4]\nfor i in x:\n    if i % 2 == 0:\n        x.remove(i)\nprint(x)",
+  "lang": "python"
+ },
+ {
+  "id": "python-099",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[3]",
+   "[2, 2, 3]",
+   "RuntimeError",
+   "3] [2,",
+   "[4, 3]",
+   "[2, 3]"
+  ],
+  "correct": 5,
+  "explanation": "After removing the first 2, the second 2 slides into the visited position and is skipped.",
+  "code": "x = [2, 2, 3]\nfor i in x:\n    if i == 2:\n        x.remove(i)\nprint(x)",
+  "lang": "python"
+ },
+ {
+  "id": "python-100",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "R 2",
+   "Nothing is printed",
+   "R 4",
+   "R 3",
+   "3 R",
+   "R 5"
+  ],
+  "correct": 3,
+  "explanation": "The dict grew during iteration; Python detects it on the next step and raises RuntimeError.",
+  "code": "d = {\"a\": 1, \"b\": 2}\ntry:\n    for k in d:\n        d[\"c\"] = 3\nexcept RuntimeError:\n    print(\"R\", len(d))",
+  "lang": "python"
+ },
+ {
+  "id": "python-101",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "a-b-a x=5",
+   "b-a-b x=%d",
+   "{1}-{0}-{1} x=5",
+   "b-a-b x=4",
+   "x=5 b-a-b",
+   "b-a-b x=5"
+  ],
+  "correct": 5,
+  "explanation": "Positional indexes in format can repeat; % formatting fills the placeholders in order.",
+  "code": "print(\"{1}-{0}-{1}\".format(\"a\", \"b\"), \"%s=%d\" % (\"x\", 5))",
+  "lang": "python"
+ },
+ {
+  "id": "python-102",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "3 [3, 8, 1] []",
+   "3 [8, 1] [8, 1]",
+   "3 [8, 1] []",
+   "3 [8, 1] [3, 8, 1]",
+   "2 [8, 1] []",
+   "1] [], 3 [8"
+  ],
+  "correct": 2,
+  "explanation": "An iterator remembers its position and is exhausted after one pass.",
+  "code": "nums = [3, 8, 1]\nit = iter(nums)\nprint(next(it), list(it), list(it))",
+  "lang": "python"
+ },
+ {
+  "id": "python-103",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "11 500 0b101 0xff",
+   "15 005 101 ff",
+   "11 005 0b101 0xFF",
+   "11 005 0b101 1xff",
+   "11 005 0b101 0xff"
+  ],
+  "correct": 4,
+  "explanation": "zfill pads with leading zeros; bin and hex add the 0b and 0x prefixes.",
+  "code": "x = 5\nprint(eval(\"x * 2 + 1\"), str(x).zfill(3), bin(x), hex(255))",
+  "lang": "python"
+ },
+ {
+  "id": "python-104",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "{'x': 1, 'y': 2, 'z': 4} {'y': 3, 'z': 4, 'x': 1}",
+   "{'x': 1, 'y': 3, 'z': 4} {'x': 1, 'y': 2, 'z': 4}",
+   "TypeError",
+   "{'x': 1, 'y': 3, 'z': 4} {'y': 2, 'z': 4, 'x': 1}",
+   "{'x': 1, 'y': 3, 'z': 4} {'y': 2, 'z': 6, 'x': 1}",
+   "{'x': 1, 'y': 'z': 3, 4} {'y': 2, 'z': 4, 'x': 1}"
+  ],
+  "correct": 3,
+  "explanation": "In both forms the right-hand value wins for duplicate keys; key order follows first insertion.",
+  "code": "a = {\"x\": 1, \"y\": 2}\nb = {\"y\": 3, \"z\": 4}\nprint(a | b, {**b, **a})",
+  "lang": "python"
+ },
+ {
+  "id": "python-105",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "y-axis",
+   "other",
+   "SyntaxError",
+   "x=5",
+   "x=3",
+   "x=4"
+  ],
+  "correct": 4,
+  "explanation": "Structural pattern matching binds x to 3 in the second case.",
+  "code": "match (3, 0):\n    case (0, y):\n        r = \"y-axis\"\n    case (x, 0):\n        r = f\"x={x}\"\n    case _:\n        r = \"other\"\nprint(r)",
+  "lang": "python"
+ },
+ {
+  "id": "python-106",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "10 2 2.5",
+   "-10 3 2.5",
+   "-10 2 2.0",
+   "-10 2 2.5",
+   "-10 4 2.5"
+  ],
+  "correct": 3,
+  "explanation": "10 % 2 is 0 (falsy), so the else value -n is chosen.",
+  "code": "n = 10\nprint(n if n % 2 else -n, [i for i in range(3)][-1], \"%.1f\" % (n / 4))",
+  "lang": "python"
+ },
+ {
+  "id": "python-107",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[7, 5, 3, 1] 6",
+   "[7, 5, 3, 1] 4",
+   "[7, 5, 3, 1, -1] 6",
+   "[6, 4, 2] 6",
+   "[7, 5, 3, 6 1]",
+   "[6, 5, 3, 1] 6"
+  ],
+  "correct": 0,
+  "explanation": "The generator yields 7, 5, 3, 1; for 4 it yields 4 and 2.",
+  "code": "def count_down(n):\n    while n > 0:\n        yield n\n        n -= 2\nprint(list(count_down(7)), sum(count_down(4)))",
+  "lang": "python"
+ },
+ {
+  "id": "python-108",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "True 1 1 2",
+   "True 1 3 2",
+   "False 1 3 2",
+   "True 2 3 2",
+   "Ture 1 3 2",
+   "True 1 3 4"
+  ],
+  "correct": 1,
+  "explanation": "index finds the first e (1), rindex the last (3).",
+  "code": "s = \"level\"\nprint(s == s[::-1], s.index(\"e\"), s.rindex(\"e\"), s.count(\"l\"))",
+  "lang": "python"
+ },
+ {
+  "id": "python-109",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[[1, 9], [2]] [[1, 9], [2]]",
+   "[[1], [2]] [[1], [2], 9]",
+   "[[1], [2]] [[1, 9], [2]]",
+   "[[1, 9], [2]] [[1], [2]]",
+   "[[1], [2]] [[1, [2]] 9],",
+   "[[1], [2]] [[1, 10], [2]]"
+  ],
+  "correct": 2,
+  "explanation": "deepcopy copies the inner lists too, so the two are fully independent.",
+  "code": "import copy\na = [[1], [2]]\nb = copy.deepcopy(a)\nb[0].append(9)\nprint(a, b)",
+  "lang": "python"
+ },
+ {
+  "id": "python-110",
+  "level": "hard",
+  "question": "What does this code print?",
+  "options": [
+   "[5] True",
+   "[0, 1, 2] False",
+   "[5] False",
+   "[5, 1, 2] True",
+   "[6] True",
+   "[5] Ture"
+  ],
+  "correct": 0,
+  "explanation": "Slice assignment replaces the contents of the same list object.",
+  "code": "x = [0, 1, 2]\ny = x\nx[:] = [5]\nprint(y, x is y)",
+  "lang": "python"
+ },
+ {
+  "id": "python-111",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "10",
+   "5",
+   "0",
+   "15",
+   "16"
+  ],
+  "correct": 3,
+  "explanation": "send resumes the generator with a value for the yield expression; the running total is 15.",
+  "code": "def gen():\n    total = 0\n    while True:\n        x = yield total\n        total += x\ng = gen()\nnext(g)\ng.send(5)\nprint(g.send(10))",
+  "lang": "python"
+ },
+ {
+  "id": "python-112",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "in out",
+   "in ValueError",
+   "in after out",
+   "in out after",
+   "in out aftre",
+   "out in after"
+  ],
+  "correct": 3,
+  "explanation": "__exit__ returning True suppresses the exception, so the program continues.",
+  "code": "class Ctx:\n    def __enter__(self):\n        print(\"in\", end=\" \")\n        return self\n    def __exit__(self, t, v, tb):\n        print(\"out\", end=\" \")\n        return True\nwith Ctx():\n    raise ValueError\nprint(\"after\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-113",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "<b>b</b>",
+   "B<b></b>",
+   "<b></b>B",
+   "<b>B</b>"
+  ],
+  "correct": 3,
+  "explanation": "Code before yield runs on entry, the yielded value is bound by as, code after yield runs on exit.",
+  "code": "from contextlib import contextmanager\n@contextmanager\ndef tag(n):\n    print(f\"<{n}>\", end=\"\")\n    yield n.upper()\n    print(f\"</{n}>\", end=\"\")\nwith tag(\"b\") as t:\n    print(t, end=\"\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-114",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "no y True",
+   "Nothing is printed",
+   "2",
+   "no y Flase",
+   "no y Fales",
+   "no y False"
+  ],
+  "correct": 5,
+  "explanation": "__slots__ fixes the attributes and removes the per-instance __dict__.",
+  "code": "class P:\n    __slots__ = (\"x\",)\n    def __init__(self): self.x = 1\np = P()\ntry:\n    p.y = 2\nexcept AttributeError:\n    print(\"no y\", hasattr(p, \"__dict__\"))",
+  "lang": "python"
+ },
+ {
+  "id": "python-115",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "False True Item(price=5, name='z')",
+   "True False Item(price=5, name='z')",
+   "True True Item(5, 'z')",
+   "True True Item(price=7, name='z')",
+   "True True Item(price=5, name='z')",
+   "Ture True Item(price=5, name='z')"
+  ],
+  "correct": 4,
+  "explanation": "compare=False leaves name out of == and ordering; the dataclass also builds __repr__.",
+  "code": "from dataclasses import dataclass, field\n@dataclass(order=True)\nclass Item:\n    price: int\n    name: str = field(compare=False)\na, b = Item(5, \"z\"), Item(5, \"a\")\nprint(a == b, a < Item(6, \"a\"), a)",
+  "lang": "python"
+ },
+ {
+  "id": "python-116",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "-1 5",
+   "5 5",
+   "5 -1",
+   "AttributeError",
+   "4 5",
+   "5 7"
+  ],
+  "correct": 1,
+  "explanation": "A data descriptor intercepts both reading and writing of the attribute.",
+  "code": "class Pos:\n    def __set_name__(self, owner, name): self.name = \"_\" + name\n    def __get__(self, obj, objtype=None): return getattr(obj, self.name)\n    def __set__(self, obj, v):\n        if v < 0: raise ValueError\n        setattr(obj, self.name, v)\nclass Acc:\n    bal = Pos()\na = Acc()\na.bal = 5\ntry:\n    a.bal = -1\nexcept ValueError:\n    print(a.bal, a._bal)",
+  "lang": "python"
+ },
+ {
+  "id": "python-117",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "Dog type",
+   "dog type",
+   "Dog Meta",
+   "dog Meat",
+   "dog Mtea",
+   "dog Meta"
+  ],
+  "correct": 5,
+  "explanation": "The metaclass edits the namespace while the class object is created, and becomes the class's type.",
+  "code": "class Meta(type):\n    def __new__(m, name, bases, ns):\n        ns[\"tag\"] = name.lower()\n        return super().__new__(m, name, bases, ns)\nclass Dog(metaclass=Meta):\n    pass\nprint(Dog.tag, type(Dog).__name__)",
+  "lang": "python"
+ },
+ {
+  "id": "python-118",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "1 HELLO",
+   "X HELLO",
+   "1 hello",
+   "AttributeError",
+   "1 HLELO"
+  ],
+  "correct": 0,
+  "explanation": "__getattr__ runs only when normal lookup fails; x is found on the class.",
+  "code": "class A:\n    def __getattr__(self, name): return name.upper()\n    x = 1\na = A()\nprint(a.x, a.hello)",
+  "lang": "python"
+ },
+ {
+  "id": "python-119",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "['A']",
+   "['Base', 'A', 'B']",
+   "['A', 'B']",
+   "[]",
+   "'B'], ['A'"
+  ],
+  "correct": 2,
+  "explanation": "__init_subclass__ runs for every subclass, including indirect ones like B.",
+  "code": "class Base:\n    def __init_subclass__(cls, **kw):\n        super().__init_subclass__()\n        Base.registry.append(cls.__name__)\n    registry = []\nclass A(Base): pass\nclass B(A): pass\nprint(Base.registry)",
+  "lang": "python"
+ },
+ {
+  "id": "python-120",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "DBA",
+   "DBCA",
+   "DBACA",
+   "DCBA",
+   "DBAC"
+  ],
+  "correct": 1,
+  "explanation": "super() follows the MRO D, B, C, A, so B's super() call goes to C, not A.",
+  "code": "class A:\n    def __init__(self): print(\"A\", end=\"\")\nclass B(A):\n    def __init__(self): print(\"B\", end=\"\"); super().__init__()\nclass C(A):\n    def __init__(self): print(\"C\", end=\"\"); super().__init__()\nclass D(B, C):\n    def __init__(self): print(\"D\", end=\"\"); super().__init__()\nD()",
+  "lang": "python"
+ },
+ {
+  "id": "python-121",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 4, 6] [1, 2, 3]",
+   "[6, 2, 4] [3, 1, 2]",
+   "[2, 4, 6] [3, 1, 2]",
+   "[7, 2, 4] [1, 2, 3]",
+   "[6, 2, 4] [1, 2, 3]"
+  ],
+  "correct": 4,
+  "explanation": "gather returns results in argument order, while tasks finish in order of their sleep time.",
+  "code": "import asyncio\nasync def work(n, log):\n    await asyncio.sleep(n / 100)\n    log.append(n)\n    return n * 2\nasync def main():\n    log = []\n    res = await asyncio.gather(work(3, log), work(1, log), work(2, log))\n    print(res, log)\nasyncio.run(main())",
+  "lang": "python"
+ },
+ {
+  "id": "python-122",
+  "level": "expert",
+  "question": "What does calling an async def function (without await) return?",
+  "options": [
+   "The function's return value",
+   "A coroutine object; the body has not started running",
+   "A Future that is already running",
+   "A thread running the function"
+  ],
+  "correct": 1,
+  "explanation": "A coroutine starts running only when awaited or scheduled, for example with asyncio.run or create_task."
+ },
+ {
+  "id": "python-123",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "6765 20",
+   "6765 21891",
+   "10946 21",
+   "21 6765",
+   "6765 21"
+  ],
+  "correct": 4,
+  "explanation": "With memoization each n from 0 to 20 is computed only once.",
+  "code": "from functools import lru_cache\ncalls = 0\n@lru_cache(maxsize=None)\ndef fib(n):\n    global calls\n    calls += 1\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\nprint(fib(20), calls)",
+  "lang": "python"
+ },
+ {
+  "id": "python-124",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "25 27",
+   "25 9",
+   "10 27",
+   "TypeError",
+   "25 29"
+  ],
+  "correct": 0,
+  "explanation": "partial pre-fills exp=2; a keyword passed at call time can still override it.",
+  "code": "from functools import partial\ndef power(base, exp): return base ** exp\nsq = partial(power, exp=2)\nprint(sq(5), sq(base=3, exp=3))",
+  "lang": "python"
+ },
+ {
+  "id": "python-125",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "True 2",
+   "5 10",
+   "SyntaxError",
+   "6 12",
+   "6 14",
+   "6 11"
+  ],
+  "correct": 3,
+  "explanation": "The walrus operator assigns and returns the value in the same expression.",
+  "code": "if (n := len(\"walrus\")) > 5:\n    print(n, n * 2)",
+  "lang": "python"
+ },
+ {
+  "id": "python-126",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 2]",
+   "NameError",
+   "[1, 2]",
+   "[1, 1]",
+   "[0, 1]"
+  ],
+  "correct": 3,
+  "explanation": "A comprehension has its own scope that skips the class body, so it sees the global x.",
+  "code": "x = 1\nclass C:\n    x = 2\n    y = [x for _ in range(2)]\nprint(C.y)",
+  "lang": "python"
+ },
+ {
+  "id": "python-127",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[0, 2, 4]",
+   "[2, 2, 2]",
+   "[4, 4, 4]",
+   "[0, 0, 0]",
+   "4, [4, 4]"
+  ],
+  "correct": 2,
+  "explanation": "All lambdas share the final value of k (2), so each returns 2 * 2.",
+  "code": "def f(n):\n    return [lambda: n * k for k in range(3)]\nprint([g() for g in f(2)])",
+  "lang": "python"
+ },
+ {
+  "id": "python-128",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "True True True",
+   "True True False",
+   "False True False",
+   "False False False",
+   "Ture True False"
+  ],
+  "correct": 1,
+  "explanation": "Constant expressions are folded and interned at compile time; join builds a new string at run time (CPython detail).",
+  "code": "a = \"py\" + \"thon\"\nb = \"python\"\nc = \"\".join([\"py\", \"thon\"])\nprint(a is b, a == c, a is c)",
+  "lang": "python"
+ },
+ {
+  "id": "python-129",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "True True",
+   "False True",
+   "True False",
+   "False False",
+   "True Treu",
+   "Ture True"
+  ],
+  "correct": 0,
+  "explanation": "x is referenced by the name and twice inside y, more than a fresh temporary list.",
+  "code": "import sys\nx = []\ny = [x, x]\nprint(sys.getrefcount(x) - sys.getrefcount([]) >= 2, y[0] is y[1])",
+  "lang": "python"
+ },
+ {
+  "id": "python-130",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[2, 4, 6] [5, 3, 1] [6, 5]",
+   "[1, 3, 5] [5, 3] [6, 5]",
+   "[2, 4, 6] [5, 3] [6, 5]",
+   "[2, 4, 6] [6, 4, 2] [1, 2]",
+   "[2, 5, 6] [5, 3] [6, 5]",
+   "[2, 4, 6] [5, 4] [6, 5]"
+  ],
+  "correct": 2,
+  "explanation": "-2:0:-2 starts at 5 and steps back by 2, stopping before index 0.",
+  "code": "nums = [1, 2, 3, 4, 5, 6]\nprint(nums[1::2], nums[-2:0:-2], nums[::-1][:2])",
+  "lang": "python"
+ },
+ {
+  "id": "python-131",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "['c', 'a']",
+   "['b', 'c']",
+   "['a', 'c']",
+   "['b', 'a']",
+   "'a'], ['c'"
+  ],
+  "correct": 0,
+  "explanation": "move_to_end makes the order b, c, a; popitem(last=False) removes b from the front.",
+  "code": "from collections import OrderedDict\nc = OrderedDict.fromkeys(\"abc\")\nc.move_to_end(\"a\")\nc.popitem(last=False)\nprint(list(c))",
+  "lang": "python"
+ },
+ {
+  "id": "python-132",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "P(x=1, y=5) 5 True",
+   "P(x=1, y=2) 5 False",
+   "P(x=1, y=2) 5 True",
+   "(1, 2) 5 True",
+   "P(x=0, y=2) 5 True"
+  ],
+  "correct": 2,
+  "explanation": "_replace returns a new tuple; namedtuples still compare equal to plain tuples.",
+  "code": "from collections import namedtuple\nP = namedtuple(\"P\", \"x y\")\np = P(1, 2)\nq = p._replace(y=5)\nprint(p, q.y, p == (1, 2))",
+  "lang": "python"
+ },
+ {
+  "id": "python-133",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 3, 3, 4, 7] 1 2",
+   "[1, 3, 3, 4, 7] 1 3",
+   "[1, 3, 3, 7, 4] 1 3",
+   "[1, 3, 3, 4, 7] 2 3",
+   "[1, 3, 5, 4, 7] 1 3",
+   "[1, 3, 3, 4, 9] 1 3"
+  ],
+  "correct": 1,
+  "explanation": "bisect_left gives the first position for 3, bisect_right the position after the last 3.",
+  "code": "import bisect\na = [1, 3, 3, 7]\nbisect.insort(a, 4)\nprint(a, bisect.bisect_left(a, 3), bisect.bisect_right(a, 3))",
+  "lang": "python"
+ },
+ {
+  "id": "python-134",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "['a', 'A', 'b', 'c'] ['A', 'a', 'b', 'c']",
+   "['A', 'a', 'b', 'c'] ['a', 'A', 'b', 'c']",
+   "['a', 'b', 'c', 'A'] ['A', 'a', 'b', 'c']",
+   "'a', ['A', 'b', 'c'] ['A', 'a', 'b', 'c']",
+   "['A', 'a', 'b', 'c'] ['A', 'a', 'b', 'c']",
+   "['A', 'b', 'a', 'c'] ['A', 'a', 'b', 'c']"
+  ],
+  "correct": 4,
+  "explanation": "Uppercase letters sort before lowercase by code point; with key=str.lower, the tie keeps 'A' first (stable).",
+  "code": "print(sorted(\"bAca\"), sorted(\"bAca\", key=str.lower))",
+  "lang": "python"
+ },
+ {
+  "id": "python-135",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "ValueError v",
+   "KeyError k",
+   "None v",
+   "KeyError v",
+   "KyeError v"
+  ],
+  "correct": 3,
+  "explanation": "raise ... from e stores the original exception in __cause__.",
+  "code": "def f():\n    try:\n        raise KeyError(\"k\")\n    except KeyError as e:\n        raise ValueError(\"v\") from e\ntry:\n    f()\nexcept ValueError as e:\n    print(type(e.__cause__).__name__, e)",
+  "lang": "python"
+ },
+ {
+  "id": "python-136",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "V 2",
+   "V 1",
+   "T",
+   "V T 1",
+   "V 1 T",
+   "V 0 T"
+  ],
+  "correct": 4,
+  "explanation": "except* handles each matching part of an exception group, so both handlers run.",
+  "code": "try:\n    raise ExceptionGroup(\"g\", [ValueError(1), TypeError(2)])\nexcept* ValueError as eg:\n    print(\"V\", len(eg.exceptions), end=\" \")\nexcept* TypeError:\n    print(\"T\", end=\"\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-137",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "{2: 1, 4: 3}",
+   "{1: 2}",
+   "{3: 4}",
+   "{3: 2, 3: 4}",
+   "{1: 2, 3: 4}"
+  ],
+  "correct": 4,
+  "explanation": "Since Python 3.8 a dict comprehension evaluates the key before the value.",
+  "code": "x = 0\ndef f():\n    global x\n    x += 1\n    return x\nd = {f(): f() for _ in range(2)}\nprint(d)",
+  "lang": "python"
+ },
+ {
+  "id": "python-138",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "0f1",
+   "0f1f",
+   "01f",
+   "0f1f2f",
+   "0f2f"
+  ],
+  "correct": 1,
+  "explanation": "Breaking out of the loop drops the generator, which closes it and runs the pending finally block.",
+  "code": "def gen():\n    for i in range(3):\n        try:\n            yield i\n        finally:\n            print(\"f\", end=\"\")\nfor x in gen():\n    print(x, end=\"\")\n    if x == 1:\n        break",
+  "lang": "python"
+ },
+ {
+  "id": "python-139",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3",
+   "TypeError",
+   "0",
+   "12",
+   "5"
+  ],
+  "correct": 0,
+  "explanation": "int.__add__(0, Num) returns NotImplemented, so Num.__radd__ handles it; the result is a plain int each time.",
+  "code": "class Num:\n    def __init__(self, v): self.v = v\n    def __radd__(self, other): return self.v + other\nprint(sum([Num(1), Num(2)]))",
+  "lang": "python"
+ },
+ {
+  "id": "python-140",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "3 True",
+   "2 True",
+   "2 False",
+   "3 False",
+   "True 2",
+   "2 Ture"
+  ],
+  "correct": 1,
+  "explanation": "With consistent __eq__ and __hash__, equal objects collapse to one set entry.",
+  "code": "class Temp:\n    def __init__(self, c): self.c = c\n    def __eq__(self, o): return isinstance(o, Temp) and self.c == o.c\n    def __hash__(self): return hash(self.c)\ns = {Temp(1), Temp(1), Temp(2)}\nprint(len(s), Temp(2) in s)",
+  "lang": "python"
+ },
+ {
+  "id": "python-141",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "['a1', 'b2'] x#y#",
+   "[('a', '1'), ('b', '22')] x#y#",
+   "[('a', '1'), ('b', '2')] x##y#",
+   "[('a', '1'), ('b', '3')] x#y#",
+   "[('a', '1'), ('b', '2')] x#y#"
+  ],
+  "correct": 4,
+  "explanation": "With groups, findall returns tuples; \\d+ replaces each run of digits once.",
+  "code": "import re\nm = re.findall(r\"(\\w)(\\d)\", \"a1 b22 c\")\nprint(m, re.sub(r\"\\d+\", \"#\", \"x12y3\"))",
+  "lang": "python"
+ },
+ {
+  "id": "python-142",
+  "level": "expert",
+  "question": "What does the Global Interpreter Lock (GIL) in CPython mean for CPU-bound threads?",
+  "options": [
+   "Only one thread runs Python bytecode at a time, so CPU-bound threads do not run in parallel",
+   "Threads cannot share variables",
+   "Threads always run on separate CPU cores in parallel",
+   "Only the main thread can be created"
+  ],
+  "correct": 0,
+  "explanation": "For CPU-bound work, use multiprocessing (or a free-threaded build); threads still help with I/O-bound work."
+ },
+ {
+  "id": "python-143",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[('a', 5), ('b', 1), ('c', 2), ('d', 1)]",
+   "[('a', 3), ('b', 1), ('c', 2), ('a', 2)]",
+   "[('a', 3), ('b', 1), ('c', 2), ('d', 1)]",
+   "[('a', 2), ('b', 1), ('c', 2), ('d', 1)]",
+   "3), [('a', ('b', 1), ('c', 2), ('d', 1)]"
+  ],
+  "correct": 2,
+  "explanation": "groupby groups consecutive equal items only; the final \"aa\" is a separate group.",
+  "code": "from itertools import groupby\ns = \"aaabccdaa\"\nprint([(k, len(list(g))) for k, g in groupby(s)][:4])",
+  "lang": "python"
+ },
+ {
+  "id": "python-144",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[] [1] [] IE",
+   "IndexError",
+   "[] [] [] IE",
+   "[] [1] [2] IE",
+   "[] [1] IE []",
+   "[1] [] [] IE"
+  ],
+  "correct": 0,
+  "explanation": "Out-of-range slices return what fits; only plain indexing raises IndexError.",
+  "code": "a = [1, 2, 3]\nprint(a[5:], a[-5:1], a[1:1], end=\" \")\ntry:\n    a[5]\nexcept IndexError:\n    print(\"IE\")",
+  "lang": "python"
+ },
+ {
+  "id": "python-145",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2, 3, 4, 5]",
+   "[1, 2, 3]",
+   "[1, 2, 3, 4]",
+   "[5]",
+   "[1, 2, 4], 3",
+   "[1, 3, 2, 4]"
+  ],
+  "correct": 2,
+  "explanation": "+= extends the shared list in place; x + [5] makes a new list that only x refers to.",
+  "code": "x = [1, 2, 3]\ny = x\nx += [4]\nx = x + [5]\nprint(y)",
+  "lang": "python"
+ },
+ {
+  "id": "python-146",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2]",
+   "[1]",
+   "[]",
+   "[3]",
+   "[4]",
+   "[2]"
+  ],
+  "correct": 5,
+  "explanation": "b + [a] builds a new list each time, so the shared default list stays empty.",
+  "code": "def f(a, b=[]):\n    b = b + [a]\n    return b\nf(1)\nprint(f(2))",
+  "lang": "python"
+ },
+ {
+  "id": "python-147",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "type True False True",
+   "type True True True",
+   "object True True True",
+   "type False True True",
+   "type True True False"
+  ],
+  "correct": 1,
+  "explanation": "Classes are instances of type (even type itself), and bool subclasses int.",
+  "code": "print(type(type).__name__, isinstance(int, type), issubclass(bool, int), isinstance(True, int))",
+  "lang": "python"
+ },
+ {
+  "id": "python-148",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "1 GREEN True",
+   "2 RED False",
+   "1 RED True",
+   "2 RED True",
+   "2 RED Ture"
+  ],
+  "correct": 3,
+  "explanation": "auto() numbers members from 1; lookup by value or by name returns the same singleton.",
+  "code": "from enum import Enum, auto\nclass Color(Enum):\n    RED = auto()\n    GREEN = auto()\nprint(Color.GREEN.value, Color(1).name, Color.RED is Color[\"RED\"])",
+  "lang": "python"
+ },
+ {
+  "id": "python-149",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "a str",
+   "a list",
+   "TypeError",
+   "a T",
+   "T a"
+  ],
+  "correct": 3,
+  "explanation": "Type hints are not enforced at run time; the annotation is just the TypeVar object.",
+  "code": "from typing import TypeVar\nT = TypeVar(\"T\")\ndef first(xs: list[T]) -> T:\n    return xs[0]\nprint(first([\"a\", \"b\"]), first.__annotations__[\"return\"].__name__)",
+  "lang": "python"
+ },
+ {
+  "id": "python-150",
+  "level": "expert",
+  "question": "What does this code print?",
+  "options": [
+   "[1, 2] 2 True 2",
+   "[1] 2 True 2",
+   "[1] 1 True 2",
+   "[1, 2] 2 True 1",
+   "[1] 4 True 2"
+  ],
+  "correct": 1,
+  "explanation": "All arguments are evaluated before printing: len is 2 at that moment, but pop runs before s is shown.",
+  "code": "class Stack(list):\n    def push(self, x):\n        self.append(x)\n        return self\ns = Stack().push(1).push(2)\nprint(s, len(s), isinstance(s, list), s.pop())",
+  "lang": "python"
+ }
+]

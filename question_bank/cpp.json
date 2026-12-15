@@ -1,0 +1,2390 @@
+[
+ {
+  "id": "cpp-001",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "3.5 1",
+   "3 0",
+   "4 1",
+   "5 1",
+   "3 2",
+   "3 1"
+  ],
+  "correct": 5,
+  "explanation": "Integer division drops the fraction: 7/2 is 3, and 7%2 is the remainder 1.",
+  "code": "int x = 7;\ncout << x / 2 << \" \" << x % 2;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-002",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "5 6",
+   "6 5",
+   "6 6",
+   "5 5",
+   "8 5",
+   "7 5"
+  ],
+  "correct": 1,
+  "explanation": "Post-increment returns the old value (5) to b, then a becomes 6.",
+  "code": "int a = 5;\nint b = a++;\ncout << a << \" \" << b;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-003",
+  "level": "easy",
+  "question": "Which header must be included to use std::cout?",
+  "options": [
+   "<stdio.h>",
+   "<iostream>",
+   "<ostream.h>",
+   "<console>"
+  ],
+  "correct": 1,
+  "explanation": "std::cout is declared in <iostream>."
+ },
+ {
+  "id": "cpp-004",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "123",
+   "012",
+   "0123",
+   "12",
+   "11"
+  ],
+  "correct": 1,
+  "explanation": "The loop runs for i = 0, 1, 2 and stops when i reaches 3.",
+  "code": "for (int i = 0; i < 3; i++)\n    cout << i;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-005",
+  "level": "easy",
+  "question": "What is the value of x after this code runs?",
+  "options": [
+   "30",
+   "25",
+   "20",
+   "15",
+   "31"
+  ],
+  "correct": 0,
+  "explanation": "10 + 5 = 15, then 15 * 2 = 30.",
+  "code": "int x = 10;\nx += 5;\nx *= 2;\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-006",
+  "level": "easy",
+  "question": "Which of these is a valid C++ variable name?",
+  "options": [
+   "2count",
+   "my-count",
+   "_count2",
+   "int",
+   "my count"
+  ],
+  "correct": 2,
+  "explanation": "Names may start with a letter or underscore, cannot contain - or spaces, and cannot be keywords."
+ },
+ {
+  "id": "cpp-007",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "4",
+   "4.5",
+   "4.0",
+   "5",
+   "6",
+   "3"
+  ],
+  "correct": 0,
+  "explanation": "9/2 is integer division (4) before the result is converted to double, and cout prints 4.",
+  "code": "double d = 9 / 2;\ncout << d;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-008",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "false",
+   "true",
+   "-1",
+   "0"
+  ],
+  "correct": 4,
+  "explanation": "The second condition is false, so && gives false, which cout prints as 0 by default.",
+  "code": "bool b = (5 > 3) && (2 > 4);\ncout << b;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-009",
+  "level": "easy",
+  "question": "Which operator gives the address of a variable?",
+  "options": [
+   "&",
+   "*",
+   "->",
+   "::"
+  ],
+  "correct": 0,
+  "explanation": "The unary & operator returns the address of its operand."
+ },
+ {
+  "id": "cpp-010",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "8",
+   "16",
+   "15",
+   "4",
+   "17",
+   "14"
+  ],
+  "correct": 2,
+  "explanation": "Array indexes start at 0, so arr[2] is the third element.",
+  "code": "int arr[] = {4, 8, 15, 16};\ncout << arr[2];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-011",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "4",
+   "0",
+   "5",
+   "7"
+  ],
+  "correct": 3,
+  "explanation": "size() counts the characters; the terminating null is not counted.",
+  "code": "string s = \"hello\";\ncout << s.size();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-012",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "odd",
+   "evenodd",
+   "nothing",
+   "even",
+   "evne"
+  ],
+  "correct": 3,
+  "explanation": "4 % 2 is 0, so the first branch runs.",
+  "code": "int n = 4;\nif (n % 2 == 0) cout << \"even\";\nelse cout << \"odd\";",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-013",
+  "level": "easy",
+  "question": "Which loop always runs its body at least once?",
+  "options": [
+   "while",
+   "for",
+   "do-while",
+   "range-based for"
+  ],
+  "correct": 2,
+  "explanation": "do-while checks its condition after running the body."
+ },
+ {
+  "id": "cpp-014",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "16",
+   "9",
+   "10",
+   "7",
+   "12"
+  ],
+  "correct": 2,
+  "explanation": "Multiplication runs before addition: 3*3 + 1 = 10.",
+  "code": "int x = 3;\nint y = x * x + 1;\ncout << y;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-015",
+  "level": "easy",
+  "question": "What is the result type of the expression 5 / 2.0 ?",
+  "options": [
+   "int",
+   "float",
+   "long",
+   "double"
+  ],
+  "correct": 3,
+  "explanation": "2.0 is a double literal, so 5 is converted and the result is a double (2.5)."
+ },
+ {
+  "id": "cpp-016",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "B",
+   "C",
+   "67",
+   "A2"
+  ],
+  "correct": 1,
+  "explanation": "'A' + 2 is the code of 'C', and c is a char, so cout prints the letter.",
+  "code": "char c = 'A';\nc = c + 2;\ncout << c;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-017",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "9",
+   "10",
+   "13",
+   "14",
+   "12"
+  ],
+  "correct": 4,
+  "explanation": "i goes 0, 3, 6, 9, 12; the loop stops at 12.",
+  "code": "int i = 0;\nwhile (i < 10) i += 3;\ncout << i;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-018",
+  "level": "easy",
+  "question": "Which keyword declares a value that cannot be changed after initialization?",
+  "options": [
+   "static",
+   "const",
+   "final",
+   "fixed",
+   "readonly"
+  ],
+  "correct": 1,
+  "explanation": "const makes the object read-only; final is used for classes and virtual functions."
+ },
+ {
+  "id": "cpp-019",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "23",
+   "33",
+   "22",
+   "32",
+   "34",
+   "31"
+  ],
+  "correct": 3,
+  "explanation": "std::swap exchanges the two values.",
+  "code": "int a = 2, b = 3;\nswap(a, b);\ncout << a << b;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-020",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "yes",
+   "no",
+   "1",
+   "yesno",
+   "yse"
+  ],
+  "correct": 0,
+  "explanation": "The condition is true, so the ternary operator gives \"yes\".",
+  "code": "cout << (10 > 5 ? \"yes\" : \"no\");",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-021",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "14",
+   "Compilation error",
+   "10",
+   "9",
+   "11"
+  ],
+  "correct": 4,
+  "explanation": "r is a reference (another name) for x, so assigning to r changes x.",
+  "code": "int x = 5;\nint &r = x;\nr = 9;\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-022",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "100",
+   "0",
+   "Compilation error",
+   "1",
+   "3"
+  ],
+  "correct": 3,
+  "explanation": "a is passed by value; f changes only its own copy.",
+  "code": "void f(int v) { v = 100; }\nint main() {\n    int a = 1;\n    f(a);\n    cout << a;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-023",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "3",
+   "2",
+   "Garbage value",
+   "1",
+   "4"
+  ],
+  "correct": 1,
+  "explanation": "Elements not listed in the initializer are zero-initialized, so arr[3] is 0.",
+  "code": "int arr[5] = {1, 2};\ncout << arr[1] + arr[3];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-024",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "13",
+   "An address",
+   "7",
+   "8"
+  ],
+  "correct": 4,
+  "explanation": "p and q point to the same int, so writing through q is visible through p.",
+  "code": "int *p = new int(5);\nint *q = p;\n*q = 8;\ncout << *p;\ndelete p;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-025",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "35",
+   "43",
+   "52",
+   "44",
+   "46",
+   "45"
+  ],
+  "correct": 5,
+  "explanation": "After push_back there are 4 elements and the last one is 5.",
+  "code": "vector<int> v = {3, 1, 2};\nv.push_back(5);\ncout << v.size() << v.back();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-026",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "21",
+   "20",
+   "10",
+   "11",
+   "9"
+  ],
+  "correct": 2,
+  "explanation": "The inner x is a separate variable that hides the outer one only inside the block.",
+  "code": "int x = 10;\n{\n    int x = 20;\n    x++;\n}\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-027",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "13",
+   "135",
+   "1357",
+   "123",
+   "15"
+  ],
+  "correct": 0,
+  "explanation": "1 and 3 print, 2 is skipped by continue, and the loop breaks at 4.",
+  "code": "for (int i = 1; i <= 10; i++) {\n    if (i % 4 == 0) break;\n    if (i % 2 == 0) continue;\n    cout << i;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-028",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "abcdx",
+   "xabcd",
+   "xbcd",
+   "abcxd",
+   "xbacd"
+  ],
+  "correct": 1,
+  "explanation": "+= appends d, then insert at index 0 puts x at the front.",
+  "code": "string s = \"abc\";\ns += 'd';\ns.insert(0, \"x\");\ncout << s;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-029",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "279",
+   "275",
+   "175",
+   "375",
+   "276",
+   "277"
+  ],
+  "correct": 1,
+  "explanation": "7 is 111 and 2 is 010: AND is 010 (2), OR is 111 (7), XOR is 101 (5).",
+  "code": "int a = 7, b = 2;\ncout << (a & b) << (a | b) << (a ^ b);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-030",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "24",
+   "60",
+   "720",
+   "119",
+   "120"
+  ],
+  "correct": 4,
+  "explanation": "f computes the factorial: 5! = 120.",
+  "code": "int f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 1);\n}\nint main() { cout << f(5); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-031",
+  "level": "medium",
+  "question": "Which statement about references is true?",
+  "options": [
+   "A reference must be initialized and cannot be reseated to another object",
+   "A reference can be null",
+   "A reference can be reassigned to refer to a different variable",
+   "A reference occupies no name in scope"
+  ],
+  "correct": 0,
+  "explanation": "References are bound once at initialization; assigning later changes the referred object."
+ },
+ {
+  "id": "cpp-032",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "11",
+   "31",
+   "20",
+   "21",
+   "22",
+   "23"
+  ],
+  "correct": 3,
+  "explanation": "p now points to arr[1] (20); *p + 1 is 21, since * binds before +.",
+  "code": "int arr[] = {10, 20, 30};\nint *p = arr;\np++;\ncout << *p + 1;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-033",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "bac",
+   "cba",
+   "Order is unspecified",
+   "abc",
+   "acb"
+  ],
+  "correct": 3,
+  "explanation": "std::map keeps its keys sorted, so iteration is in key order.",
+  "code": "map<string, int> m;\nm[\"b\"] = 2;\nm[\"a\"] = 1;\nm[\"c\"] = 3;\nfor (auto &p : m) cout << p.first;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-034",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "6",
+   "8",
+   "4",
+   "3",
+   "2"
+  ],
+  "correct": 4,
+  "explanation": "The comma operator evaluates left then right; the last assignment sets x to 3.",
+  "code": "int x = 5;\nx = x++ + 0, x = 3;\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-035",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "19",
+   "99",
+   "11",
+   "91",
+   "20",
+   "18"
+  ],
+  "correct": 0,
+  "explanation": "Copying a struct copies its members, so changing b does not affect a.",
+  "code": "struct P { int x = 1; int y = 2; };\nP a;\nP b = a;\nb.x = 9;\ncout << a.x << b.x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-036",
+  "level": "medium",
+  "question": "Which container gives average O(1) lookup by key?",
+  "options": [
+   "map",
+   "vector",
+   "unordered_map",
+   "list",
+   "set"
+  ],
+  "correct": 2,
+  "explanation": "unordered_map is a hash table; map is a balanced tree with O(log n) lookup."
+ },
+ {
+  "id": "cpp-037",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "15",
+   "2",
+   "17",
+   "20",
+   "16",
+   "19"
+  ],
+  "correct": 2,
+  "explanation": "(17/5)*5 = 15 plus 17%5 = 2 gives back 17.",
+  "code": "int a = 17;\ncout << a / 5 * 5 + a % 5;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-038",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "20241",
+   "2024",
+   "Compilation error",
+   "2025",
+   "2026",
+   "2027"
+  ],
+  "correct": 3,
+  "explanation": "stoi converts the string to the integer 2024, and adding 1 gives 2025.",
+  "code": "string s = \"2024\";\nint n = stoi(s) + 1;\ncout << n;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-039",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "16",
+   "15",
+   "06",
+   "05",
+   "17"
+  ],
+  "correct": 0,
+  "explanation": "Both conditions are true, so the second one runs and increments i to 6.",
+  "code": "int i = 5;\ncout << (i > 3 && ++i > 0) << i;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-040",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "05",
+   "06",
+   "15",
+   "16",
+   "7",
+   "4"
+  ],
+  "correct": 0,
+  "explanation": "&& short-circuits: the left side is false, so ++i never runs.",
+  "code": "int i = 5;\ncout << (i < 3 && ++i > 0) << i;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-041",
+  "level": "medium",
+  "question": "What happens when you access v[10] on a vector of size 5?",
+  "options": [
+   "It throws std::out_of_range",
+   "It returns 0",
+   "Undefined behavior; no bounds check is done",
+   "It resizes the vector to 11"
+  ],
+  "correct": 2,
+  "explanation": "operator[] does not check bounds; v.at(10) would throw std::out_of_range."
+ },
+ {
+  "id": "cpp-042",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "51",
+   "81",
+   "52",
+   "20",
+   "18",
+   "19"
+  ],
+  "correct": 4,
+  "explanation": "After sorting the vector is 1 2 5 8.",
+  "code": "vector<int> v = {5, 2, 8, 1};\nsort(v.begin(), v.end());\ncout << v[0] << v[3];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-043",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "2",
+   "5",
+   "15",
+   "12",
+   "17"
+  ],
+  "correct": 2,
+  "explanation": "There are no break statements, so execution falls through from case 2 to the end: 2+3+10.",
+  "code": "int x = 0;\nswitch (2) {\n    case 1: x += 1;\n    case 2: x += 2;\n    case 3: x += 3;\n    default: x += 10;\n}\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-044",
+  "level": "medium",
+  "question": "What is the default access level of members in a class declared with the class keyword?",
+  "options": [
+   "public",
+   "protected",
+   "internal",
+   "private"
+  ],
+  "correct": 3,
+  "explanation": "class members are private by default; struct members are public by default."
+ },
+ {
+  "id": "cpp-045",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "eo",
+   "ho",
+   "el",
+   "e0"
+  ],
+  "correct": 0,
+  "explanation": "s+1 points to 'e', and s[4] is 'o'.",
+  "code": "const char *s = \"hello\";\ncout << *(s + 1) << s[4];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-046",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "9",
+   "32",
+   "12",
+   "11"
+  ],
+  "correct": 3,
+  "explanation": "Shifting left by 2 multiplies by 4.",
+  "code": "int a = 3;\nint b = a << 2;\ncout << b;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-047",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "01",
+   "10",
+   "11",
+   "1-1",
+   "12"
+  ],
+  "correct": 1,
+  "explanation": "Strings compare lexicographically, so \"apple\" < \"banana\"; compare with itself returns 0.",
+  "code": "string a = \"apple\", b = \"banana\";\ncout << (a < b) << a.compare(a);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-048",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "16",
+   "10",
+   "8",
+   "6",
+   "9",
+   "12"
+  ],
+  "correct": 1,
+  "explanation": "The inner loop runs 4+3+2+1 = 10 times.",
+  "code": "int n = 0;\nfor (int i = 0; i < 4; i++)\n    for (int j = i; j < 4; j++)\n        n++;\ncout << n;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-049",
+  "level": "medium",
+  "question": "Which of these correctly frees memory allocated with new int[10]?",
+  "options": [
+   "delete[] p;",
+   "delete p;",
+   "free(p);",
+   "delete p[];",
+   "p.delete();"
+  ],
+  "correct": 0,
+  "explanation": "Arrays allocated with new[] must be released with delete[]."
+ },
+ {
+  "id": "cpp-050",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "33",
+   "21",
+   "31",
+   "22",
+   "30",
+   "32"
+  ],
+  "correct": 2,
+  "explanation": "The lambda captured its own copy of x; mutable lets it change that copy twice (2, then 3).",
+  "code": "int x = 1;\nauto f = [x]() mutable { x++; return x; };\nf();\ncout << f() << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-051",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "BB",
+   "AA",
+   "AB",
+   "BA"
+  ],
+  "correct": 2,
+  "explanation": "A a = b slices the object to a plain A; the reference r still sees the B, so virtual dispatch calls B::f.",
+  "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() override { cout << \"B\"; } };\nint main() {\n    B b;\n    A a = b;\n    A &r = b;\n    a.f(); r.f();\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-052",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "BAab",
+   "ABab",
+   "BAba",
+   "AbBa",
+   "ABba"
+  ],
+  "correct": 4,
+  "explanation": "Bases are constructed first and destroyed last.",
+  "code": "struct A { A() { cout << \"A\"; } ~A() { cout << \"a\"; } };\nstruct B : A { B() { cout << \"B\"; } ~B() { cout << \"b\"; } };\nint main() { B b; }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-053",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "B",
+   "AB",
+   "Compilation error",
+   "A"
+  ],
+  "correct": 3,
+  "explanation": "f is not virtual, so the call is resolved by the pointer's static type A.",
+  "code": "struct A { void f() { cout << \"A\"; } };\nstruct B : A { void f() { cout << \"B\"; } };\nint main() {\n    B b;\n    A *p = &b;\n    p->f();\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-054",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "8",
+   "3",
+   "An address",
+   "10"
+  ],
+  "correct": 1,
+  "explanation": "**pp reaches x through two levels of indirection.",
+  "code": "int x = 5;\nint *p = &x;\nint **pp = &p;\n**pp += 3;\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-055",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "145",
+   "134",
+   "125",
+   "135",
+   "136"
+  ],
+  "correct": 3,
+  "explanation": "Erasing index 1 leaves 1 3 4 5; then index 2 (the 4) is erased, leaving 1 3 5.",
+  "code": "vector<int> v = {1, 2, 3, 4, 5};\nv.erase(v.begin() + 1);\nv.erase(v.begin() + 2);\nfor (int x : v) cout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-056",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "35",
+   "46",
+   "34",
+   "44",
+   "47",
+   "45"
+  ],
+  "correct": 5,
+  "explanation": "A 2D array is stored row by row, so p+3 is a[1][1] = 4.",
+  "code": "int a[3][2] = {{1, 2}, {3, 4}, {5, 6}};\nint *p = &a[0][0];\ncout << *(p + 3) << a[2][0];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-057",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "310gra",
+   "311gram",
+   "310gram",
+   "410gram",
+   "310grma"
+  ],
+  "correct": 2,
+  "explanation": "The first g is at index 3 and the last at 10; substr(3, 4) takes 4 characters from index 3.",
+  "code": "string s = \"programming\";\ncout << s.find('g') << s.rfind('g') << s.substr(3, 4);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-058",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "515",
+   "351",
+   "3153",
+   "314",
+   "315"
+  ],
+  "correct": 4,
+  "explanation": "A set keeps unique sorted values {1, 3, 5}.",
+  "code": "set<int> s = {5, 1, 5, 3, 1};\ncout << s.size() << *s.begin() << *s.rbegin();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-059",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "3",
+   "2",
+   "1",
+   "4",
+   "6",
+   "5"
+  ],
+  "correct": 5,
+  "explanation": "A static member is shared by all objects: 2 + 3 constructors ran.",
+  "code": "class C {\n    static int count;\npublic:\n    C() { count++; }\n    static int get() { return count; }\n};\nint C::count = 0;\nint main() {\n    C a, b;\n    C c[3];\n    cout << C::get();\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-060",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "53",
+   "58",
+   "23",
+   "55",
+   "52"
+  ],
+  "correct": 0,
+  "explanation": "x is passed by reference and becomes 5; y is a copy, so the change to b is lost.",
+  "code": "void f(int &a, int b) { a += b; b += a; }\nint main() {\n    int x = 2, y = 3;\n    f(x, y);\n    cout << x << y;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-061",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "72",
+   "73",
+   "72.5",
+   "Compilation error",
+   "72.0",
+   "73.5"
+  ],
+  "correct": 2,
+  "explanation": "The explicit <double> lets 2 convert to 2.0, so the second call returns 2.5.",
+  "code": "template <typename T>\nT mx(T a, T b) { return a > b ? a : b; }\nint main() {\n    cout << mx(3, 7) << mx<double>(2.5, 2);\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-062",
+  "level": "hard",
+  "question": "Why does mx(2.5, 2) fail to compile for template <typename T> T mx(T a, T b)?",
+  "options": [
+   "Templates cannot take double arguments",
+   "T is deduced as double from one argument and int from the other, which conflicts",
+   "The function returns a reference to a temporary",
+   "Integer literals cannot be passed to templates"
+  ],
+  "correct": 1,
+  "explanation": "Deduction needs both arguments to agree on T; no conversion happens during deduction."
+ },
+ {
+  "id": "cpp-063",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "20",
+   "10",
+   "30",
+   "Compilation error",
+   "19",
+   "21"
+  ],
+  "correct": 0,
+  "explanation": "f returns a reference to x, so the call can be assigned to.",
+  "code": "int x = 10;\nint &f() { return x; }\nint main() {\n    f() = 20;\n    cout << x;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-064",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "12",
+   "7",
+   "34",
+   "Compilation error",
+   "13"
+  ],
+  "correct": 0,
+  "explanation": "The overloaded + multiplies the values, whatever the symbol suggests.",
+  "code": "struct S {\n    int v;\n    S(int x) : v(x) {}\n    S operator+(const S &o) const { return S(v * o.v); }\n};\nint main() {\n    S a(3), b(4);\n    cout << (a + b).v;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-065",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "0",
+   "-1",
+   "Undefined behavior",
+   "1",
+   "2"
+  ],
+  "correct": 3,
+  "explanation": "Unsigned arithmetic wraps around, so 0 - 1 becomes the largest unsigned value.",
+  "code": "unsigned int u = 0;\nu--;\ncout << (u > 0);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-066",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "-4 1",
+   "-3 -1",
+   "-3 1",
+   "-4 -1",
+   "-1 -3",
+   "-3 -2"
+  ],
+  "correct": 1,
+  "explanation": "Since C++11 division truncates toward zero, and the remainder takes the sign of the dividend.",
+  "code": "int a = -7;\ncout << a / 2 << \" \" << a % 2;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-067",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "577",
+   "377",
+   "507",
+   "570",
+   "569",
+   "571"
+  ],
+  "correct": 3,
+  "explanation": "vector(3, 7) is three 7s; resize(5) adds two value-initialized zeros.",
+  "code": "vector<int> v(3, 7);\nv.resize(5);\ncout << v.size() << v[1] << v[4];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-068",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "37",
+   "77",
+   "23",
+   "30",
+   "24"
+  ],
+  "correct": 2,
+  "explanation": "Brace initialization chooses the initializer_list constructor: two elements, 3 and 7.",
+  "code": "vector<int> v{3, 7};\ncout << v.size() << v[0];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-069",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "cbaa",
+   "cbac",
+   "abca",
+   "cbab",
+   "cbca"
+  ],
+  "correct": 1,
+  "explanation": "After reverse s is \"cba\"; push_back adds s[0], which is now 'c'.",
+  "code": "string s = \"abc\";\nreverse(s.begin(), s.end());\ns.push_back(s[0]);\ncout << s;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-070",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1112",
+   "1213",
+   "1114",
+   "1115",
+   "1113"
+  ],
+  "correct": 4,
+  "explanation": "j = 10 + 1 (i becomes 11); ++i makes 12, so k = 13.",
+  "code": "int i = 10;\nint j = i++ + 1;\nint k = ++i + 1;\ncout << j << k;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-071",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "~D~B",
+   "~B",
+   "~B~D",
+   "~D"
+  ],
+  "correct": 0,
+  "explanation": "With a virtual destructor, deleting through a base pointer runs the derived destructor, then the base one.",
+  "code": "struct Base { virtual ~Base() { cout << \"~B\"; } };\nstruct Der : Base { ~Der() { cout << \"~D\"; } };\nint main() {\n    Base *p = new Der;\n    delete p;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-072",
+  "level": "hard",
+  "question": "What is the risk of deleting a derived object through a base pointer when the base destructor is not virtual?",
+  "options": [
+   "The base destructor is skipped",
+   "Nothing, both destructors always run",
+   "Undefined behavior; typically the derived destructor is skipped",
+   "The program fails to compile"
+  ],
+  "correct": 2,
+  "explanation": "A polymorphic base class needs a virtual destructor for delete through a base pointer to be defined."
+ },
+ {
+  "id": "cpp-073",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "322",
+   "233",
+   "324",
+   "325",
+   "323"
+  ],
+  "correct": 4,
+  "explanation": "a appears 3 times, n twice, and the keys are a, b, n.",
+  "code": "map<char, int> m;\nfor (char c : string(\"banana\")) m[c]++;\ncout << m['a'] << m['n'] << m.size();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-074",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "00",
+   "Runtime error",
+   "51",
+   "2",
+   "01",
+   "0"
+  ],
+  "correct": 4,
+  "explanation": "operator[] inserts a value-initialized element when the key is missing.",
+  "code": "map<int, int> m;\ncout << m[5];\ncout << m.size();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-075",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "0",
+   "4",
+   "3",
+   "8",
+   "6",
+   "7"
+  ],
+  "correct": 5,
+  "explanation": "x is captured by reference, so both calls change the original x.",
+  "code": "int x = 0;\nauto add = [&x](int d) { x += d; };\nadd(3); add(4);\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-076",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "562",
+   "592",
+   "Compilation error",
+   "582",
+   "583"
+  ],
+  "correct": 3,
+  "explanation": "Missing arguments take the defaults: 1*2+3, 1*5+3, 1*1+1.",
+  "code": "int f(int a, int b = 2, int c = 3) { return a * b + c; }\nint main() { cout << f(1) << f(1, 5) << f(1, 1, 1); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-077",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "int",
+   "char",
+   "double",
+   "Compilation error",
+   "itn"
+  ],
+  "correct": 0,
+  "explanation": "'a' + 1 is promoted to int before the addition, so the result is an int.",
+  "code": "void p(int) { cout << \"int\"; }\nvoid p(double) { cout << \"double\"; }\nvoid p(char) { cout << \"char\"; }\nint main() { p('a' + 1); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-078",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "24",
+   "6",
+   "4",
+   "5",
+   "8"
+  ],
+  "correct": 1,
+  "explanation": "The total size divided by the size of one element is the number of elements.",
+  "code": "int arr[] = {1, 2, 3, 4, 5, 6};\ncout << sizeof(arr) / sizeof(arr[0]);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-079",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "0",
+   "1",
+   "10",
+   "Compilation error",
+   "3",
+   "2"
+  ],
+  "correct": 1,
+  "explanation": "An array parameter is really a pointer, so sizeof gives the pointer size.",
+  "code": "void f(int a[]) { cout << (sizeof(a) == sizeof(int*)); }\nint main() {\n    int arr[10];\n    f(arr);\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-080",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "01",
+   "11",
+   "10",
+   "00",
+   "9"
+  ],
+  "correct": 2,
+  "explanation": "As strings \"10\" < \"9\" because '1' < '9'; as numbers 10 < 9 is false.",
+  "code": "string a = \"10\", b = \"9\";\ncout << (a < b) << (stoi(a) < stoi(b));",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-081",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "6",
+   "5"
+  ],
+  "correct": 2,
+  "explanation": "The loop counts set bits; 37 is 100101 in binary.",
+  "code": "int n = 37, c = 0;\nwhile (n) { c += n & 1; n >>= 1; }\ncout << c;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-082",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "0",
+   "Compilation error",
+   "Garbage value",
+   "5",
+   "7"
+  ],
+  "correct": 3,
+  "explanation": "A non-explicit one-argument constructor allows the implicit conversion from 5.",
+  "code": "class A {\n    int v;\npublic:\n    A(int x) : v(x) {}\n    int get() const { return v; }\n};\nint main() {\n    A a = 5;\n    cout << a.get();\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-083",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "Nothing",
+   "5",
+   "Runtime error",
+   "Compilation error"
+  ],
+  "correct": 3,
+  "explanation": "explicit blocks copy-initialization from an int; A a(5) would work.",
+  "code": "class A {\n    int v;\npublic:\n    explicit A(int x) : v(x) {}\n};\nint main() {\n    A a = 5;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-084",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "ckk",
+   "ck",
+   "c",
+   "cc"
+  ],
+  "correct": 1,
+  "explanation": "f takes a copy (copy constructor runs), while g binds a reference with no copy.",
+  "code": "struct P { int x; P(int v) : x(v) { cout << \"c\"; } P(const P &o) : x(o.x) { cout << \"k\"; } };\nvoid f(P p) {}\nvoid g(const P &p) {}\nint main() {\n    P a(1);\n    f(a);\n    g(a);\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-085",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  "correct": 1,
+  "explanation": "The comma operator evaluates left to right and yields the last value; x is 3 by then.",
+  "code": "int x = 1;\nint y = (x++, x++, x);\ncout << y;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-086",
+  "level": "hard",
+  "question": "Which member functions does the compiler declare implicitly for an empty class (since C++11)?",
+  "options": [
+   "Default constructor, copy and move constructors, copy and move assignment, destructor",
+   "Only the default constructor and destructor",
+   "Default constructor, copy constructor and destructor",
+   "None; an empty class has no members"
+  ],
+  "correct": 0,
+  "explanation": "These six special member functions are implicitly declared when needed and not suppressed."
+ },
+ {
+  "id": "cpp-087",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "234",
+   "468",
+   "357",
+   "123",
+   "236"
+  ],
+  "correct": 0,
+  "explanation": "The first loop changes copies only; the second loop uses references and adds 1.",
+  "code": "vector<int> v = {1, 2, 3};\nfor (auto x : v) x *= 2;\nfor (auto &y : v) y += 1;\nfor (int z : v) cout << z;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-088",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "Compilation error",
+   "11",
+   "7",
+   "6"
+  ],
+  "correct": 4,
+  "explanation": "const int* points to a const int, but the pointer itself can be changed.",
+  "code": "const int a = 5;\nconst int *p = &a;\nint b = 6;\np = &b;\ncout << *p;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-089",
+  "level": "hard",
+  "question": "Which declaration makes a pointer that cannot be reseated but whose target can be modified?",
+  "options": [
+   "const int *p = &x;",
+   "int const *p = &x;",
+   "const int *const p = &x;",
+   "const *int p = &x;",
+   "int *const p = &x;"
+  ],
+  "correct": 4,
+  "explanation": "const after * applies to the pointer itself; const before the type applies to the pointee."
+ },
+ {
+  "id": "cpp-090",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "36",
+   "35",
+   "26",
+   "46",
+   "38"
+  ],
+  "correct": 0,
+  "explanation": "There are three commas in a six-character string.",
+  "code": "string s = \"a,b,,c\";\nint n = count(s.begin(), s.end(), ',');\ncout << n << s.length();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-091",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "510",
+   "1010",
+   "55",
+   "105",
+   "104",
+   "106"
+  ],
+  "correct": 3,
+  "explanation": "Only the pointers are swapped; a and b keep their values.",
+  "code": "int a = 5, b = 10;\nint *p = &a, *q = &b;\nswap(p, q);\ncout << *p << a;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-092",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "164",
+   "13",
+   "93",
+   "94",
+   "95"
+  ],
+  "correct": 2,
+  "explanation": "Pushes 1 4 9 16; pop removes 16, leaving 9 on top with 3 elements.",
+  "code": "stack<int> s;\nfor (int i = 1; i <= 4; i++) s.push(i * i);\ns.pop();\ncout << s.top() << s.size();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-093",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1040",
+   "3040",
+   "4020",
+   "2041",
+   "2040",
+   "2042"
+  ],
+  "correct": 4,
+  "explanation": "A queue removes from the front: after pop the front is 20 and the back is 40.",
+  "code": "queue<int> q;\nfor (int i = 1; i <= 4; i++) q.push(i * 10);\nq.pop();\ncout << q.front() << q.back();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-094",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "7",
+   "9",
+   "1",
+   "4",
+   "6",
+   "8"
+  ],
+  "correct": 0,
+  "explanation": "priority_queue is a max-heap by default: 9 is removed, then 7 is on top.",
+  "code": "priority_queue<int> pq;\nfor (int x : {4, 9, 1, 7}) pq.push(x);\npq.pop();\ncout << pq.top();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-095",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "9",
+   "4",
+   "1",
+   "7",
+   "2",
+   "0"
+  ],
+  "correct": 2,
+  "explanation": "With greater<int> the priority_queue becomes a min-heap.",
+  "code": "priority_queue<int, vector<int>, greater<int>> pq;\nfor (int x : {4, 9, 1, 7}) pq.push(x);\ncout << pq.top();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-096",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "14",
+   "13",
+   "03",
+   "24",
+   "15",
+   "16"
+  ],
+  "correct": 0,
+  "explanation": "lower_bound finds the first element >= 3 (index 1); upper_bound finds the first > 3 (index 4).",
+  "code": "vector<int> v = {1, 3, 3, 3, 5, 8};\nauto lo = lower_bound(v.begin(), v.end(), 3) - v.begin();\nauto hi = upper_bound(v.begin(), v.end(), 3) - v.begin();\ncout << lo << hi;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-097",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "6",
+   "1",
+   "Compilation error",
+   "7"
+  ],
+  "correct": 1,
+  "explanation": "A(int) delegates to A() first (x = 1), then adds 5.",
+  "code": "struct A {\n    int x;\n    A() : x(1) {}\n    A(int v) : A() { x += v; }\n};\nint main() { A a(5); cout << a.x; }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-098",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "3.00",
+   "3.3",
+   "3.33",
+   "3",
+   "4.33",
+   "3.83"
+  ],
+  "correct": 2,
+  "explanation": "The cast makes it floating division; fixed with precision 2 shows two decimals.",
+  "code": "int a = 10;\nint b = 3;\ndouble r = (double)a / b;\ncout << fixed << setprecision(2) << r;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-099",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1x",
+   "x1",
+   "2x",
+   "x4",
+   "x2",
+   "x3"
+  ],
+  "correct": 4,
+  "explanation": "get<1> is 'x' and get<0> is 1, so 1 + 1 = 2.",
+  "code": "auto t = make_tuple(1, 'x', 2.5);\ncout << get<1>(t) << get<0>(t) + 1;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-100",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "101",
+   "001",
+   "111",
+   "011",
+   "10",
+   "12"
+  ],
+  "correct": 3,
+  "explanation": "Pairs compare first by .first (equal) then by .second (5 > 3).",
+  "code": "pair<int, int> a = {2, 5}, b = {2, 3};\ncout << (a < b) << (a > b) << (a.first == b.first);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-101",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "HELLO WORLD",
+   "HELLO world",
+   "Hello world",
+   "hello WORLD",
+   "HELLO wordl",
+   "HELLO wolrd"
+  ],
+  "correct": 1,
+  "explanation": "Only the first five characters are transformed.",
+  "code": "string s = \"hello world\";\ntransform(s.begin(), s.begin() + 5, s.begin(), ::toupper);\ncout << s;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-102",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "8",
+   "10",
+   "413",
+   "19",
+   "17",
+   "18"
+  ],
+  "correct": 5,
+  "explanation": "accumulate starts from the initial value 10 and adds 4 + 1 + 3.",
+  "code": "vector<int> v = {4, 1, 3};\nint s = accumulate(v.begin(), v.end(), 10);\ncout << s;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-103",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "0",
+   "Compilation error",
+   "3",
+   "4"
+  ],
+  "correct": 3,
+  "explanation": "inc returns a reference to the same object, so the chained calls all change c.",
+  "code": "class Counter {\npublic:\n    int n = 0;\n    Counter &inc() { n++; return *this; }\n};\nint main() {\n    Counter c;\n    c.inc().inc().inc();\n    cout << c.n;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-104",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "3",
+   "0",
+   "1",
+   "2"
+  ],
+  "correct": 2,
+  "explanation": "inc returns a copy, so only the first call changes c; later calls change temporaries.",
+  "code": "class Counter {\npublic:\n    int n = 0;\n    Counter inc() { n++; return *this; }\n};\nint main() {\n    Counter c;\n    c.inc().inc().inc();\n    cout << c.n;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-105",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "75",
+   "65",
+   "76",
+   "Compilation error",
+   "74"
+  ],
+  "correct": 0,
+  "explanation": "An rvalue reference can bind to the temporary x + 1 and extend its life; x is unchanged.",
+  "code": "int x = 5;\nint &&r = x + 1;\nr++;\ncout << r << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-106",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "349",
+   "341",
+   "441",
+   "449",
+   "340",
+   "343"
+  ],
+  "correct": 1,
+  "explanation": "Copying a vector makes an independent copy, so changes to one do not affect the other.",
+  "code": "vector<int> a = {1, 2, 3};\nvector<int> b = a;\nb.push_back(4);\na[0] = 9;\ncout << a.size() << b.size() << b[0];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-107",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "53",
+   "33",
+   "46",
+   "49",
+   "47"
+  ],
+  "correct": 4,
+  "explanation": "33 multiples of 3 plus 20 of 5 minus 6 of 15 gives 47.",
+  "code": "int count = 0;\nfor (int i = 1; i <= 100; i++)\n    if (i % 3 == 0 || i % 5 == 0) count++;\ncout << count;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-108",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "16",
+   "3",
+   "17",
+   "24",
+   "19"
+  ],
+  "correct": 2,
+  "explanation": "<< binds tighter than |: (2 << 3) | 1 = 16 | 1 = 17.",
+  "code": "int x = 2;\nx = x << 3 | 1;\ncout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-109",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "11",
+   "10",
+   "01",
+   "00",
+   "12"
+  ],
+  "correct": 1,
+  "explanation": "(c > b) is true (1), and 1 > a (1 > 1) is false.",
+  "code": "int a = 1, b = 2, c = 3;\ncout << (a < b < c) << (c > b > a);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-110",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "28",
+   "9875",
+   "30",
+   "29",
+   "31"
+  ],
+  "correct": 3,
+  "explanation": "f adds the digits: 9 + 8 + 7 + 5 = 29.",
+  "code": "int f(int n) { return n == 0 ? 0 : n % 10 + f(n / 10); }\nint main() { cout << f(9875); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-111",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "BB",
+   "AB",
+   "AA",
+   "BA"
+  ],
+  "correct": 1,
+  "explanation": "Inside A's constructor the object is still an A, so the virtual call reaches A::f.",
+  "code": "struct A {\n    A() { f(); }\n    virtual void f() { cout << \"A\"; }\n};\nstruct B : A {\n    void f() override { cout << \"B\"; }\n};\nint main() { B b; b.f(); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-112",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "B1",
+   "B2",
+   "A1",
+   "A2",
+   "B3",
+   "B0"
+  ],
+  "correct": 0,
+  "explanation": "The function is chosen at run time (B::f) but default arguments come from the static type (A).",
+  "code": "struct A { virtual void f(int x = 1) { cout << \"A\" << x; } };\nstruct B : A { void f(int x = 2) override { cout << \"B\" << x; } };\nint main() {\n    A *p = new B;\n    p->f();\n    delete p;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-113",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "04",
+   "10",
+   "Compilation error",
+   "15",
+   "14"
+  ],
+  "correct": 4,
+  "explanation": "Moving a unique_ptr transfers ownership and leaves the source empty.",
+  "code": "unique_ptr<int> a = make_unique<int>(4);\nunique_ptr<int> b = move(a);\ncout << (a == nullptr) << *b;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-114",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "32",
+   "33",
+   "22",
+   "31",
+   "34"
+  ],
+  "correct": 0,
+  "explanation": "Three shared_ptrs share the object inside the block; c is destroyed at the closing brace.",
+  "code": "auto a = make_shared<int>(1);\nauto b = a;\n{\n    auto c = b;\n    cout << a.use_count();\n}\ncout << a.use_count();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-115",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "DCDC",
+   "DCM",
+   "DDCM",
+   "DCDM",
+   "DCMD"
+  ],
+  "correct": 3,
+  "explanation": "push_back(s) copies the lvalue; push_back(S()) moves the temporary after constructing it.",
+  "code": "struct S {\n    S() { cout << \"D\"; }\n    S(const S &) { cout << \"C\"; }\n    S(S &&) noexcept { cout << \"M\"; }\n};\nint main() {\n    vector<S> v;\n    v.reserve(2);\n    S s;\n    v.push_back(s);\n    v.push_back(S());\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-116",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "DM",
+   "DMM",
+   "DC",
+   "D"
+  ],
+  "correct": 3,
+  "explanation": "Since C++17, returning and initializing from a prvalue is guaranteed copy elision: only one construction.",
+  "code": "struct S {\n    S() { cout << \"D\"; }\n    S(const S &) { cout << \"C\"; }\n    S(S &&) { cout << \"M\"; }\n};\nS make() { return S(); }\nint main() { S s = make(); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-117",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "TDT",
+   "IDI",
+   "IDT",
+   "DDT",
+   "ITD"
+  ],
+  "correct": 2,
+  "explanation": "For 1 the template (specialized to int) is an exact match; 1.0 matches the plain function; 'c' uses T = char.",
+  "code": "template <typename T> void f(T) { cout << \"T\"; }\ntemplate <> void f<int>(int) { cout << \"I\"; }\nvoid f(double) { cout << \"D\"; }\nint main() { f(1); f(1.0); f('c'); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-118",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "LRLR",
+   "LRRR",
+   "LRRL",
+   "LLRR"
+  ],
+  "correct": 1,
+  "explanation": "Only the named x is an lvalue; literals, move(x) and x + 0 are rvalues.",
+  "code": "void f(int &) { cout << \"L\"; }\nvoid f(int &&) { cout << \"R\"; }\nint main() {\n    int x = 1;\n    f(x); f(2); f(move(x)); f(x + 0);\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-119",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "01",
+   "11",
+   "00",
+   "10",
+   "9",
+   "12"
+  ],
+  "correct": 3,
+  "explanation": "With a forwarding reference, T is deduced as int& for an lvalue and as int for an rvalue.",
+  "code": "template <typename T> void g(T &&) { cout << is_lvalue_reference<T>::value; }\nint main() {\n    int x = 0;\n    g(x); g(5);\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-120",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "8",
+   "13",
+   "5",
+   "9"
+  ],
+  "correct": 1,
+  "explanation": "fib(6) is evaluated at compile time: 0 1 1 2 3 5 8.",
+  "code": "constexpr int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }\nint main() {\n    int arr[fib(6)];\n    cout << sizeof(arr) / sizeof(int);\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-121",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "X",
+   "55X",
+   "5X",
+   "4X"
+  ],
+  "correct": 3,
+  "explanation": "throw; rethrows the current exception, which the outer catch-all handles.",
+  "code": "try {\n    try { throw 5; }\n    catch (int e) { cout << e; throw; }\n}\ncatch (...) { cout << \"X\"; }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-122",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "F",
+   "EF",
+   "Compilation error",
+   "E"
+  ],
+  "correct": 3,
+  "explanation": "Handlers are tried in order; catch (E&) matches a derived F first.",
+  "code": "struct E {};\nstruct F : E {};\nint main() {\n    try { throw F(); }\n    catch (E &) { cout << \"E\"; }\n    catch (F &) { cout << \"F\"; }\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-123",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "+c-",
+   "+c",
+   "+-c",
+   "c+-"
+  ],
+  "correct": 2,
+  "explanation": "Stack unwinding destroys r before the handler runs.",
+  "code": "struct R { R() { cout << \"+\"; } ~R() { cout << \"-\"; } };\nint main() {\n    try { R r; throw 1; }\n    catch (int) { cout << \"c\"; }\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-124",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "55",
+   "11",
+   "15",
+   "51",
+   "16"
+  ],
+  "correct": 2,
+  "explanation": "[=] copied x when the lambda was created; [&] reads the current x.",
+  "code": "int x = 1;\nauto f = [=]() { return x; };\nauto g = [&]() { return x; };\nx = 5;\ncout << f() << g();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-125",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "4",
+   "10",
+   "24",
+   "Compilation error",
+   "26",
+   "23"
+  ],
+  "correct": 2,
+  "explanation": "Capturing the std::function by reference lets the lambda call itself.",
+  "code": "function<int(int)> fact = [&](int n) { return n <= 1 ? 1 : n * fact(n - 1); };\ncout << fact(4);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-126",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "01",
+   "10",
+   "00",
+   "11",
+   "12"
+  ],
+  "correct": 1,
+  "explanation": "Padding after b keeps c aligned, so the struct takes at least 3 ints and c's offset is a multiple of its alignment.",
+  "code": "struct A { int a; char b; int c; };\ncout << (sizeof(A) >= 3 * sizeof(int)) << (offsetof(A, c) % alignof(int));",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-127",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "0",
+   "Compilation error",
+   "121",
+   "122",
+   "120"
+  ],
+  "correct": 5,
+  "explanation": "The recursion is resolved at compile time and stops at the F<0> specialization.",
+  "code": "template <int N> struct F { static const int v = N * F<N - 1>::v; };\ntemplate <> struct F<0> { static const int v = 1; };\nint main() { cout << F<5>::v; }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-128",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "dog",
+   "Compilation error",
+   "Nothing",
+   "Base",
+   "dgo"
+  ],
+  "correct": 0,
+  "explanation": "This is CRTP: the base knows the derived type and calls it without virtual functions.",
+  "code": "template <typename D> struct Base {\n    void hi() { static_cast<D *>(this)->name(); }\n};\nstruct Dog : Base<Dog> { void name() { cout << \"dog\"; } };\nint main() { Dog d; d.hi(); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-129",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "135",
+   "123456",
+   "2465",
+   "248",
+   "246",
+   "245"
+  ],
+  "correct": 4,
+  "explanation": "remove_if moves the kept (even) elements forward; erase removes the leftover tail.",
+  "code": "vector<int> v = {1, 2, 3, 4, 5, 6};\nv.erase(remove_if(v.begin(), v.end(), [](int x) { return x % 2; }), v.end());\nfor (int x : v) cout << x;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-130",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "55",
+   "66",
+   "56",
+   "67",
+   "65",
+   "64"
+  ],
+  "correct": 4,
+  "explanation": "remove does not change the size; it returns the new logical end (5 kept elements).",
+  "code": "vector<int> v = {1, 2, 3, 4, 5, 6};\nauto it = remove(v.begin(), v.end(), 2);\ncout << v.size() << (it - v.begin());",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-131",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "3",
+   "4",
+   "1",
+   "2"
+  ],
+  "correct": 4,
+  "explanation": "next_permutation walks forward in sorted order and returns false after the last one: only 312 and 321 are visited.",
+  "code": "int a[] = {3, 1, 2};\nint cnt = 0;\ndo { cnt++; } while (next_permutation(a, a + 3));\ncout << cnt;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-132",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "BD",
+   "D",
+   "Compilation error",
+   "B"
+  ],
+  "correct": 0,
+  "explanation": "A pure virtual function can still have a definition and be called explicitly.",
+  "code": "struct B { virtual void f() = 0; };\nvoid B::f() { cout << \"B\"; }\nstruct D : B { void f() override { B::f(); cout << \"D\"; } };\nint main() { D d; d.f(); }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-133",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "Compilation error",
+   "8",
+   "7",
+   "6"
+  ],
+  "correct": 3,
+  "explanation": "With virtual inheritance D has a single shared A subobject.",
+  "code": "struct A { int v = 1; };\nstruct B : virtual A {};\nstruct C : virtual A {};\nstruct D : B, C {};\nint main() {\n    D d;\n    d.B::v = 7;\n    cout << d.C::v;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-134",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "7",
+   "Compilation error",
+   "8",
+   "2",
+   "0",
+   "1"
+  ],
+  "correct": 5,
+  "explanation": "Without virtual inheritance D holds two separate A subobjects.",
+  "code": "struct A { int v = 1; };\nstruct B : A {};\nstruct C : A {};\nstruct D : B, C {};\nint main() {\n    D d;\n    d.B::v = 7;\n    cout << d.C::v;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-135",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "20300",
+   "10200",
+   "11210",
+   "10299",
+   "10300"
+  ],
+  "correct": 4,
+  "explanation": "*p++ reads 10 then moves to arr[1]; *++p moves to arr[2] and reads 30. In C++17 << operands are evaluated left to right.",
+  "code": "int i = 0;\nint arr[3] = {10, 20, 30};\nint *p = arr;\ncout << *p++ << *++p << i;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-136",
+  "level": "expert",
+  "question": "Given short a = 30000, b = 30000; what is the type of a + b ?",
+  "options": [
+   "short",
+   "long",
+   "int",
+   "unsigned short"
+  ],
+  "correct": 2,
+  "explanation": "Operands smaller than int are promoted to int before arithmetic, so no overflow happens in a + b."
+ },
+ {
+  "id": "cpp-137",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "Compilation error",
+   "0",
+   "-1",
+   "2"
+  ],
+  "correct": 2,
+  "explanation": "i is converted to unsigned for the comparison, becoming a huge value, so i < u is false.",
+  "code": "unsigned u = 1;\nint i = -1;\ncout << (i < u);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-138",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "3",
+   "0",
+   "6",
+   "2"
+  ],
+  "correct": 0,
+  "explanation": "The function-local static is constructed once; returned copies use the copy constructor, which does not change n.",
+  "code": "static int n = 0;\nstruct T { T() { n++; } };\nT make() { static T t; return t; }\nint main() { make(); make(); make(); cout << n; }",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-139",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "321",
+   "123",
+   "312",
+   "213",
+   "320",
+   "322"
+  ],
+  "correct": 0,
+  "explanation": "The set orders by the custom operator<, which here means greater value first.",
+  "code": "struct S {\n    int v;\n    bool operator<(const S &o) const { return v > o.v; }\n};\nint main() {\n    set<S> s = {{3}, {1}, {2}};\n    for (auto &x : s) cout << x.v;\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-140",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "15",
+   "54",
+   "41",
+   "51",
+   "50",
+   "52"
+  ],
+  "correct": 3,
+  "explanation": "The comparator sorts in descending order: 5 4 1.",
+  "code": "vector<int> v = {5, 1, 4};\nsort(v.begin(), v.end(), [](int a, int b) { return a > b; });\ncout << v[0] << v[2];",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-141",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "0",
+   "4"
+  ],
+  "correct": 1,
+  "explanation": "Advancing pos by one counts overlapping matches: at index 0 and index 1.",
+  "code": "string s = \"aaa\";\nsize_t pos = 0;\nint cnt = 0;\nwhile ((pos = s.find(\"aa\", pos)) != string::npos) { cnt++; pos++; }\ncout << cnt;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-142",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "13",
+   "34",
+   "31",
+   "12",
+   "14"
+  ],
+  "correct": 0,
+  "explanation": "g is a copy of f made before the calls, so it starts with its own x = 0.",
+  "code": "int x = 0;\nauto f = [x]() mutable { return ++x; };\nauto g = f;\nf(); f();\ncout << g() << f();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-143",
+  "level": "expert",
+  "question": "For this struct, is the value of a well-defined after S s; ?",
+  "options": [
+   "Yes: a is 10",
+   "No: members are initialized in declaration order, so a reads b before b is set",
+   "Yes: a is 0",
+   "It does not compile"
+  ],
+  "correct": 1,
+  "explanation": "The initializer list order does not matter; declaration order (a, then b) does.",
+  "code": "struct S {\n    int a, b;\n    S() : b(5), a(b * 2) {}\n};",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-144",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "044",
+   "149",
+   "049",
+   "099",
+   "51"
+  ],
+  "correct": 2,
+  "explanation": "a is empty, so value_or returns the fallback; b holds 4.",
+  "code": "optional<int> a, b = 4;\ncout << a.has_value() << b.value_or(9) << a.value_or(9);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-145",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "013",
+   "113",
+   "003",
+   "103",
+   "102"
+  ],
+  "correct": 3,
+  "explanation": "A string literal selects the string alternative (index 1); assigning 3 switches to int (index 0).",
+  "code": "variant<int, string> v = \"hi\";\ncout << v.index();\nv = 3;\ncout << v.index() << get<int>(v);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-146",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "1z2",
+   "0a2",
+   "0z2",
+   "1a3",
+   "0a4"
+  ],
+  "correct": 1,
+  "explanation": "insert does not overwrite an existing key; it returns the existing element and false.",
+  "code": "map<int, string> m = {{1, \"a\"}, {2, \"b\"}};\nauto [it, ok] = m.insert({1, \"z\"});\ncout << ok << it->second << m.size();",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-147",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "10",
+   "Compilation error",
+   "30",
+   "21",
+   "20"
+  ],
+  "correct": 4,
+  "explanation": "A const reference cannot change x, but it still sees changes made through x.",
+  "code": "int x = 10;\nconst int &r = x;\nx = 20;\ncout << r;",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-148",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "ncc",
+   "nnc",
+   "ccc",
+   "cnc"
+  ],
+  "correct": 0,
+  "explanation": "The const overload is chosen when the object expression is const.",
+  "code": "struct A { void f() const { cout << \"c\"; } void f() { cout << \"n\"; } };\nint main() {\n    A a;\n    const A ca;\n    a.f(); ca.f();\n    static_cast<const A &>(a).f();\n}",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-149",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "9 2",
+   "9 2.25",
+   "9 2.3",
+   "Compilation error",
+   "2.25 9",
+   "9 2.75"
+  ],
+  "correct": 1,
+  "explanation": "A generic lambda deduces its parameter type at each call.",
+  "code": "auto sq = [](auto x) { return x * x; };\ncout << sq(3) << \" \" << sq(1.5);",
+  "lang": "cpp"
+ },
+ {
+  "id": "cpp-150",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "34",
+   "43",
+   "33",
+   "32",
+   "35"
+  ],
+  "correct": 2,
+  "explanation": "Pointer difference counts elements (3); p[-1] is the element before p, which is 3.",
+  "code": "int arr[] = {1, 2, 3, 4};\nint *p = arr + 3;\ncout << p - arr << p[-1];",
+  "lang": "cpp"
+ }
+]
