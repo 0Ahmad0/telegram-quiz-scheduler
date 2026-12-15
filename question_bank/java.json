@@ -1,0 +1,2409 @@
+[
+ {
+  "id": "java-001",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "4.5 1",
+   "4 1",
+   "4 0",
+   "5 1",
+   "6 1"
+  ],
+  "correct": 1,
+  "explanation": "Integer division drops the fraction; 9 % 2 is the remainder 1.",
+  "code": "int x = 9;\nSystem.out.print(x / 2 + \" \" + x % 2);",
+  "lang": "java"
+ },
+ {
+  "id": "java-002",
+  "level": "easy",
+  "question": "Which method is the entry point of a Java application?",
+  "options": [
+   "public void main(String[] args)",
+   "static int main(String args)",
+   "public static void start(String[] args)",
+   "public static void main(String[] args)"
+  ],
+  "correct": 3,
+  "explanation": "The JVM looks for a public static void main that takes a String array."
+ },
+ {
+  "id": "java-003",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "78",
+   "4J",
+   "4",
+   "J4",
+   "80"
+  ],
+  "correct": 0,
+  "explanation": "length() is 4 and charAt(0) is the char 'J' (code 74); int + char adds numbers: 78.",
+  "code": "String s = \"Java\";\nSystem.out.print(s.length() + s.charAt(0));",
+  "lang": "java"
+ },
+ {
+  "id": "java-004",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "15",
+   "33",
+   "123",
+   "122"
+  ],
+  "correct": 3,
+  "explanation": "Evaluation goes left to right: \"1\" + 2 is \"12\", then \"12\" + 3 is \"123\".",
+  "code": "System.out.print(\"1\" + 2 + 3);",
+  "lang": "java"
+ },
+ {
+  "id": "java-005",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "123",
+   "6",
+   "15",
+   "34",
+   "35",
+   "33"
+  ],
+  "correct": 5,
+  "explanation": "1 + 2 is added first as numbers (3), then joined with \"3\".",
+  "code": "System.out.print(1 + 2 + \"3\");",
+  "lang": "java"
+ },
+ {
+  "id": "java-006",
+  "level": "easy",
+  "question": "Which of these is NOT a primitive type in Java?",
+  "options": [
+   "int",
+   "boolean",
+   "String",
+   "char",
+   "double"
+  ],
+  "correct": 2,
+  "explanation": "String is a class; the eight primitives are byte, short, int, long, float, double, char and boolean."
+ },
+ {
+  "id": "java-007",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "34",
+   "6",
+   "3",
+   "8",
+   "7",
+   "9"
+  ],
+  "correct": 4,
+  "explanation": "length is 3 and a[1] is 4; both are ints, so they are added.",
+  "code": "int[] a = {2, 4, 6};\nSystem.out.print(a.length + a[1]);",
+  "lang": "java"
+ },
+ {
+  "id": "java-008",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "3210",
+   "123",
+   "321",
+   "21",
+   "322",
+   "320"
+  ],
+  "correct": 2,
+  "explanation": "The loop counts down from 3 and stops before 0.",
+  "code": "for (int i = 3; i > 0; i--) System.out.print(i);",
+  "lang": "java"
+ },
+ {
+  "id": "java-009",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "false",
+   "ArithmeticException",
+   "1",
+   "treu",
+   "true"
+  ],
+  "correct": 4,
+  "explanation": "|| short-circuits: the left side is true, so 1 / 0 never runs.",
+  "code": "boolean b = 5 > 3 || 1 / 0 > 0;\nSystem.out.print(b);",
+  "lang": "java"
+ },
+ {
+  "id": "java-010",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "11",
+   "10",
+   "6",
+   "5",
+   "12",
+   "9"
+  ],
+  "correct": 1,
+  "explanation": "x += x++ is x = 5 + 5; the increment is overwritten by the assignment.",
+  "code": "int x = 5;\nx += x++;\nSystem.out.print(x);",
+  "lang": "java"
+ },
+ {
+  "id": "java-011",
+  "level": "easy",
+  "question": "What is the default value of an int field in a Java class?",
+  "options": [
+   "null",
+   "0",
+   "Undefined (garbage)",
+   "-1"
+  ],
+  "correct": 1,
+  "explanation": "Fields get default values: 0 for numbers, false for boolean, null for references. Local variables do not."
+ },
+ {
+  "id": "java-012",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "HELLO",
+   "Hello",
+   "Compilation error",
+   "hello",
+   "helol",
+   "hlelo"
+  ],
+  "correct": 3,
+  "explanation": "Strings are immutable; toUpperCase returns a new string that is discarded here.",
+  "code": "String s = \"hello\";\ns.toUpperCase();\nSystem.out.print(s);",
+  "lang": "java"
+ },
+ {
+  "id": "java-013",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "98",
+   "a1",
+   "b",
+   "Compilation error"
+  ],
+  "correct": 2,
+  "explanation": "++ on a char moves to the next character.",
+  "code": "char c = 'a';\nc++;\nSystem.out.print(c);",
+  "lang": "java"
+ },
+ {
+  "id": "java-014",
+  "level": "easy",
+  "question": "Which keyword is used to inherit from a class in Java?",
+  "options": [
+   "extends",
+   "implements",
+   "inherits",
+   "super"
+  ],
+  "correct": 0,
+  "explanation": "Classes use extends; interfaces are implemented with implements."
+ },
+ {
+  "id": "java-015",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "3.5",
+   "3.0",
+   "3",
+   "4.0",
+   "2.5"
+  ],
+  "correct": 1,
+  "explanation": "7 / 2 is integer division (3), then converted to double 3.0.",
+  "code": "double d = 7 / 2;\nSystem.out.print(d);",
+  "lang": "java"
+ },
+ {
+  "id": "java-016",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "24",
+   "18",
+   "20",
+   "26",
+   "25"
+  ],
+  "correct": 0,
+  "explanation": "n goes 0, 6, 12, 18, 24 and the loop stops.",
+  "code": "int n = 0;\nwhile (n < 20) n += 6;\nSystem.out.print(n);",
+  "lang": "java"
+ },
+ {
+  "id": "java-017",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "bc2",
+   "bc3",
+   "abc2",
+   "b2",
+   "bc1",
+   "bc4"
+  ],
+  "correct": 0,
+  "explanation": "substring(1) starts at index 1; 'c' is at index 2.",
+  "code": "String a = \"abc\";\nSystem.out.print(a.substring(1) + a.indexOf('c'));",
+  "lang": "java"
+ },
+ {
+  "id": "java-018",
+  "level": "easy",
+  "question": "Which access modifier makes a member visible only inside its own class?",
+  "options": [
+   "private",
+   "protected",
+   "public",
+   "default (no modifier)"
+  ],
+  "correct": 0,
+  "explanation": "private members are visible only in the declaring class."
+ },
+ {
+  "id": "java-019",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "odd",
+   "true",
+   "0",
+   "evne",
+   "eevn",
+   "even"
+  ],
+  "correct": 5,
+  "explanation": "4 % 2 is 0, so the ternary picks \"even\".",
+  "code": "int x = 4;\nString r = x % 2 == 0 ? \"even\" : \"odd\";\nSystem.out.print(r);",
+  "lang": "java"
+ },
+ {
+  "id": "java-020",
+  "level": "easy",
+  "question": "What does this program print?",
+  "options": [
+   "82",
+   "10",
+   "6",
+   "11",
+   "9",
+   "12"
+  ],
+  "correct": 1,
+  "explanation": "Math.max gives 8 and Math.abs(-2) gives 2.",
+  "code": "System.out.print(Math.max(3, 8) + Math.abs(-2));",
+  "lang": "java"
+ },
+ {
+  "id": "java-021",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "true true true",
+   "false false true",
+   "true false false",
+   "true false true",
+   "true fales true"
+  ],
+  "correct": 3,
+  "explanation": "Literals share the pool object; new String makes a new object. equals compares contents.",
+  "code": "String a = \"hi\";\nString b = \"hi\";\nString c = new String(\"hi\");\nSystem.out.print((a == b) + \" \" + (a == c) + \" \" + a.equals(c));",
+  "lang": "java"
+ },
+ {
+  "id": "java-022",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "9",
+   "1",
+   "0",
+   "Compilation error",
+   "8",
+   "11"
+  ],
+  "correct": 0,
+  "explanation": "Arrays are objects; a and b refer to the same array.",
+  "code": "int[] a = {1, 2, 3};\nint[] b = a;\nb[0] = 9;\nSystem.out.print(a[0]);",
+  "lang": "java"
+ },
+ {
+  "id": "java-023",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "55",
+   "11",
+   "15",
+   "51",
+   "50",
+   "52"
+  ],
+  "correct": 3,
+  "explanation": "Java passes copies of values; the copied reference still reaches the same array, but v is just a copy.",
+  "code": "class Main {\n    static void change(int[] arr, int v) { arr[0] = 5; v = 5; }\n    public static void main(String[] args) {\n        int[] arr = {1};\n        int v = 1;\n        change(arr, v);\n        System.out.print(arr[0] + \"\" + v);\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-024",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "abcd",
+   "dabc",
+   "dcba",
+   "cbad",
+   "dcab",
+   "dbca"
+  ],
+  "correct": 2,
+  "explanation": "StringBuilder is mutable: append then reverse change the same object.",
+  "code": "StringBuilder sb = new StringBuilder(\"abc\");\nsb.append(\"d\").reverse();\nSystem.out.print(sb);",
+  "lang": "java"
+ },
+ {
+  "id": "java-025",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "[20, 30]",
+   "[10, 20]",
+   "[10, 20, 30]",
+   "[11, 30]",
+   "[10, 30]",
+   "[10, 29]"
+  ],
+  "correct": 4,
+  "explanation": "remove(int) removes by index; to remove the value 20 you would call remove(Integer.valueOf(20)).",
+  "code": "List<Integer> list = new ArrayList<>(List.of(10, 20, 30));\nlist.remove(1);\nSystem.out.print(list);",
+  "lang": "java"
+ },
+ {
+  "id": "java-026",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "024",
+   "0123",
+   "13",
+   "3",
+   "02"
+  ],
+  "correct": 4,
+  "explanation": "Odd values are skipped and the loop ends when i reaches 4.",
+  "code": "for (int i = 0; i < 6; i++) {\n    if (i == 4) break;\n    if (i % 2 == 1) continue;\n    System.out.print(i);\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-027",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "3",
+   "108",
+   "8",
+   "9",
+   "10",
+   "7"
+  ],
+  "correct": 2,
+  "explanation": "Execution starts at case 3 and falls through into case 5, then break stops it.",
+  "code": "int x = 0;\nswitch (3) {\n    case 1: x += 1;\n    case 3: x += 3;\n    case 5: x += 5;\n        break;\n    default: x += 100;\n}\nSystem.out.print(x);",
+  "lang": "java"
+ },
+ {
+  "id": "java-028",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "31",
+   "22",
+   "11",
+   "21",
+   "20",
+   "23"
+  ],
+  "correct": 3,
+  "explanation": "put replaces the value; putIfAbsent does nothing because \"a\" is already present.",
+  "code": "Map<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1);\nm.put(\"a\", 2);\nm.putIfAbsent(\"a\", 3);\nSystem.out.print(m.get(\"a\") + \"\" + m.size());",
+  "lang": "java"
+ },
+ {
+  "id": "java-029",
+  "level": "medium",
+  "question": "Which collection does not allow duplicate elements?",
+  "options": [
+   "ArrayList",
+   "LinkedList",
+   "HashSet",
+   "ArrayDeque",
+   "PriorityQueue"
+  ],
+  "correct": 2,
+  "explanation": "Set implementations store each element at most once."
+ },
+ {
+  "id": "java-030",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "true true",
+   "false false",
+   "false true",
+   "true fasle",
+   "true false",
+   "ture false"
+  ],
+  "correct": 4,
+  "explanation": "Integer caches values from -128 to 127, so 128 creates two different objects; use equals for values.",
+  "code": "Integer a = 127, b = 127, c = 128, d = 128;\nSystem.out.print((a == b) + \" \" + (c == d));",
+  "lang": "java"
+ },
+ {
+  "id": "java-031",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "22 12",
+   "21 12",
+   "22 11",
+   "20 12",
+   "24 12",
+   "23 12"
+  ],
+  "correct": 0,
+  "explanation": "Java evaluates left to right: i++ gives 10 (i is 11), ++i gives 12: 10 + 12 = 22.",
+  "code": "int i = 10;\nint j = i++ + ++i;\nSystem.out.print(j + \" \" + i);",
+  "lang": "java"
+ },
+ {
+  "id": "java-032",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "A",
+   "B",
+   "AB",
+   "Compilation error"
+  ],
+  "correct": 1,
+  "explanation": "Instance methods are virtual in Java: the object's real class decides.",
+  "code": "class A { String name() { return \"A\"; } }\nclass B extends A { String name() { return \"B\"; } }\npublic class Main {\n    public static void main(String[] args) {\n        A x = new B();\n        System.out.print(x.name());\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-033",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "2c",
+   "3b",
+   "5c",
+   "4c",
+   "3c"
+  ],
+  "correct": 4,
+  "explanation": "split on \"-\" gives three parts: a, b, c.",
+  "code": "String s = \"a-b-c\";\nString[] parts = s.split(\"-\");\nSystem.out.print(parts.length + parts[2]);",
+  "lang": "java"
+ },
+ {
+  "id": "java-034",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "2147483648",
+   "2147483647",
+   "Compilation error",
+   "-2147483649",
+   "-2147483647",
+   "-2147483648"
+  ],
+  "correct": 5,
+  "explanation": "The addition happens in int and overflows before it is widened to long.",
+  "code": "long big = Integer.MAX_VALUE + 1;\nSystem.out.print(big);",
+  "lang": "java"
+ },
+ {
+  "id": "java-035",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "-2147483648",
+   "2147483648",
+   "2147483647",
+   "Compilation error",
+   "2147483649",
+   "2147483650"
+  ],
+  "correct": 1,
+  "explanation": "1L makes the addition a long operation, so it does not overflow.",
+  "code": "long big = Integer.MAX_VALUE + 1L;\nSystem.out.print(big);",
+  "lang": "java"
+ },
+ {
+  "id": "java-036",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "43",
+   "12",
+   "33",
+   "35",
+   "34",
+   "36"
+  ],
+  "correct": 4,
+  "explanation": "The first dimension has 3 rows, each with 4 columns.",
+  "code": "int[][] g = new int[3][4];\nSystem.out.print(g.length + \"\" + g[0].length);",
+  "lang": "java"
+ },
+ {
+  "id": "java-037",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "x",
+   "NullPointerException",
+   "Compilation error",
+   "nulxl",
+   "nlulx",
+   "nullx"
+  ],
+  "correct": 5,
+  "explanation": "String concatenation turns null into the text \"null\".",
+  "code": "String s = null;\nSystem.out.print(s + \"x\");",
+  "lang": "java"
+ },
+ {
+  "id": "java-038",
+  "level": "medium",
+  "question": "Which statement about abstract classes is true?",
+  "options": [
+   "They cannot contain any implemented methods",
+   "A class can extend several abstract classes",
+   "Their methods are all implicitly public",
+   "They can have constructors and fields, but cannot be instantiated directly"
+  ],
+  "correct": 3,
+  "explanation": "Abstract classes may mix abstract and concrete methods; Java allows only one superclass."
+ },
+ {
+  "id": "java-039",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "14",
+   "12",
+   "28",
+   "7",
+   "11",
+   "13"
+  ],
+  "correct": 1,
+  "explanation": "7 >> 1 is 3, then 3 << 2 is 12.",
+  "code": "int x = 7;\nx >>= 1;\nx <<= 2;\nSystem.out.print(x);",
+  "lang": "java"
+ },
+ {
+  "id": "java-040",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "dacb",
+   "dcba",
+   "abcd",
+   "[a, b, c, d]",
+   "acbd",
+   "abdc"
+  ],
+  "correct": 2,
+  "explanation": "Arrays.sort orders the chars, and new String turns the array into text.",
+  "code": "char[] c = {'d', 'a', 'c', 'b'};\nArrays.sort(c);\nSystem.out.print(new String(c));",
+  "lang": "java"
+ },
+ {
+  "id": "java-041",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "15",
+   "25",
+   "5",
+   "10",
+   "9",
+   "12"
+  ],
+  "correct": 3,
+  "explanation": "The inner loop runs 0+1+2+3+4 = 10 times.",
+  "code": "int count = 0;\nfor (int i = 0; i < 5; i++)\n    for (int j = 0; j < i; j++)\n        count++;\nSystem.out.print(count);",
+  "lang": "java"
+ },
+ {
+  "id": "java-042",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "false",
+   "racecar",
+   "Compilation error",
+   "true",
+   "treu"
+  ],
+  "correct": 3,
+  "explanation": "racecar reads the same backwards.",
+  "code": "String s = \"racecar\";\nboolean p = new StringBuilder(s).reverse().toString().equals(s);\nSystem.out.print(p);",
+  "lang": "java"
+ },
+ {
+  "id": "java-043",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "5",
+   "1",
+   "Compilation error",
+   "Runtime error",
+   "7",
+   "6"
+  ],
+  "correct": 0,
+  "explanation": "final stops a from pointing to another array, but the array contents can still change.",
+  "code": "final int[] a = {1, 2};\na[0] = 5;\nSystem.out.print(a[0]);",
+  "lang": "java"
+ },
+ {
+  "id": "java-044",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "falsetrue",
+   "truefalse",
+   "falsefalse",
+   "trueture",
+   "truetrue",
+   "treutrue"
+  ],
+  "correct": 4,
+  "explanation": "Numeric comparison promotes both sides: 10 becomes 10.0 and 'a' becomes 97.",
+  "code": "System.out.print(10 == 10.0);\nSystem.out.print('a' == 97);",
+  "lang": "java"
+ },
+ {
+  "id": "java-045",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "abcde",
+   "ace",
+   "ac",
+   "bd",
+   "aec"
+  ],
+  "correct": 1,
+  "explanation": "The loop steps by two characters: a, c, e.",
+  "code": "String s = \"\";\nfor (char ch = 'a'; ch <= 'e'; ch += 2) s += ch;\nSystem.out.print(s);",
+  "lang": "java"
+ },
+ {
+  "id": "java-046",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "E",
+   "F",
+   "EF",
+   "0F"
+  ],
+  "correct": 2,
+  "explanation": "Integer division by zero throws ArithmeticException; finally always runs.",
+  "code": "int a = 5, b = 0;\ntry {\n    System.out.print(a / b);\n} catch (ArithmeticException e) {\n    System.out.print(\"E\");\n} finally {\n    System.out.print(\"F\");\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-047",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "ArithmeticException",
+   "NaN",
+   "0.0",
+   "Infinity",
+   "Infniity",
+   "Infintiy"
+  ],
+  "correct": 3,
+  "explanation": "Floating-point division by zero gives Infinity instead of throwing.",
+  "code": "double d = 5.0 / 0;\nSystem.out.print(d);",
+  "lang": "java"
+ },
+ {
+  "id": "java-048",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "bac2",
+   "abc3",
+   "abc2",
+   "bac1",
+   "acb2",
+   "abc4"
+  ],
+  "correct": 2,
+  "explanation": "add(0, \"a\") inserts at the front, so the list is a, b, c.",
+  "code": "List<String> l = new ArrayList<>();\nl.add(\"b\"); l.add(0, \"a\"); l.add(\"c\");\nSystem.out.print(String.join(\"\", l) + l.indexOf(\"c\"));",
+  "lang": "java"
+ },
+ {
+  "id": "java-049",
+  "level": "medium",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "8",
+   "7",
+   "4",
+   "5"
+  ],
+  "correct": 0,
+  "explanation": "x++ yields 3, so x is assigned 6; the increment is overwritten.",
+  "code": "int x = 3;\nx = x++ * 2;\nSystem.out.print(x);",
+  "lang": "java"
+ },
+ {
+  "id": "java-050",
+  "level": "medium",
+  "question": "Which interface must a class implement to be used in a for-each loop?",
+  "options": [
+   "Iterable",
+   "Iterator",
+   "Collection",
+   "Comparable"
+  ],
+  "correct": 0,
+  "explanation": "The enhanced for loop works on arrays and any Iterable."
+ },
+ {
+  "id": "java-051",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "BB",
+   "AB",
+   "AA",
+   "BA"
+  ],
+  "correct": 1,
+  "explanation": "Static methods are hidden, not overridden: they are chosen by the declared type A.",
+  "code": "class A {\n    static String s() { return \"A\"; }\n    String i() { return \"A\"; }\n}\nclass B extends A {\n    static String s() { return \"B\"; }\n    String i() { return \"B\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        A x = new B();\n        System.out.print(x.s() + x.i());\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-052",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "22",
+   "11",
+   "12",
+   "21",
+   "13"
+  ],
+  "correct": 2,
+  "explanation": "Fields are not polymorphic: x.v uses A's field; get() is overridden and reads B's v.",
+  "code": "class A { int v = 1; int get() { return v; } }\nclass B extends A { int v = 2; int get() { return v; } }\npublic class Main {\n    public static void main(String[] args) {\n        A x = new B();\n        System.out.print(x.v + \"\" + x.get());\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-053",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "5AB",
+   "BA5",
+   "AB5",
+   "A5B",
+   "A7B"
+  ],
+  "correct": 3,
+  "explanation": "super(5) runs A(int), which first calls this() and prints A, then 5; B's body runs last.",
+  "code": "class A {\n    A() { System.out.print(\"A\"); }\n    A(int x) { this(); System.out.print(x); }\n}\nclass B extends A {\n    B() { super(5); System.out.print(\"B\"); }\n}\npublic class Main {\n    public static void main(String[] args) { new B(); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-054",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "sicsic",
+   "sicic",
+   "icic",
+   "scic",
+   "sicci"
+  ],
+  "correct": 1,
+  "explanation": "The static block runs once when the class loads; instance blocks run before each constructor body.",
+  "code": "class P {\n    static { System.out.print(\"s\"); }\n    { System.out.print(\"i\"); }\n    P() { System.out.print(\"c\"); }\n}\npublic class Main {\n    public static void main(String[] args) { new P(); new P(); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-055",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1F",
+   "F1",
+   "1",
+   "F",
+   "F3",
+   "F0"
+  ],
+  "correct": 1,
+  "explanation": "finally runs before the method actually returns, and the value 1 is printed afterwards.",
+  "code": "class Main {\n    static int f() {\n        try { return 1; }\n        finally { System.out.print(\"F\"); }\n    }\n    public static void main(String[] args) { System.out.print(f()); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-056",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "2",
+   "1",
+   "12",
+   "Compilation error",
+   "3",
+   "4"
+  ],
+  "correct": 0,
+  "explanation": "A return in finally overrides the return from try (a bad practice).",
+  "code": "class Main {\n    @SuppressWarnings(\"finally\")\n    static int f() {\n        try { return 1; }\n        finally { return 2; }\n    }\n    public static void main(String[] args) { System.out.print(f()); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-057",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "2",
+   "0",
+   "Compilation error",
+   "3",
+   "1"
+  ],
+  "correct": 4,
+  "explanation": "The parameter x shadows the static field; only the local copy changes.",
+  "code": "class Main {\n    static int x = 1;\n    static void inc(int x) { x++; }\n    public static void main(String[] args) {\n        inc(x);\n        System.out.print(x);\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-058",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "true true",
+   "false false",
+   "true false",
+   "false treu",
+   "flase true",
+   "false true"
+  ],
+  "correct": 5,
+  "explanation": "A string built at run time is a new object; intern() returns the pooled copy.",
+  "code": "String s = \"abc\";\nString t = \"ab\";\nString u = t + \"c\";\nSystem.out.print((s == u) + \" \" + (s == u.intern()));",
+  "lang": "java"
+ },
+ {
+  "id": "java-059",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "false",
+   "true",
+   "Compilation error",
+   "abc",
+   "ture",
+   "treu"
+  ],
+  "correct": 1,
+  "explanation": "t is a compile-time constant, so t + \"c\" is folded into the literal \"abc\" from the pool.",
+  "code": "final String t = \"ab\";\nString u = t + \"c\";\nSystem.out.print(u == \"abc\");",
+  "lang": "java"
+ },
+ {
+  "id": "java-060",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "CME",
+   "[1, 2, 3]",
+   "[3]",
+   "3], [1",
+   "[1, 3]",
+   "3] [1,"
+  ],
+  "correct": 4,
+  "explanation": "Removing the second-to-last element makes hasNext() return false, so no exception is thrown here.",
+  "code": "List<Integer> l = new ArrayList<>(List.of(1, 2, 3));\ntry {\n    for (Integer x : l) if (x == 2) l.remove(x);\n    System.out.print(l);\n} catch (ConcurrentModificationException e) {\n    System.out.print(\"CME\");\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-061",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "CME",
+   "[2, 3]",
+   "[1, 2, 3]",
+   "[3]",
+   "CEM"
+  ],
+  "correct": 0,
+  "explanation": "The list changed during iteration, and the next call to next() detects it.",
+  "code": "List<Integer> l = new ArrayList<>(List.of(1, 2, 3));\ntry {\n    for (Integer x : l) if (x == 1) l.remove(x);\n    System.out.print(l);\n} catch (ConcurrentModificationException e) {\n    System.out.print(\"CME\");\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-062",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "[2, 4]",
+   "[1, 2, 3, 4]",
+   "[1, 3]",
+   "[1]",
+   "3] [1,"
+  ],
+  "correct": 2,
+  "explanation": "removeIf safely removes every element that matches the predicate.",
+  "code": "List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4));\nl.removeIf(x -> x % 2 == 0);\nSystem.out.print(l);",
+  "lang": "java"
+ },
+ {
+  "id": "java-063",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "[apple, fig, pear]",
+   "[pear, apple, fig]",
+   "[fig, pear, apple]",
+   "[pear, fig, apple]",
+   "[apple, fgi, pear]"
+  ],
+  "correct": 0,
+  "explanation": "TreeSet keeps its elements sorted.",
+  "code": "Set<String> s = new TreeSet<>(List.of(\"pear\", \"apple\", \"fig\"));\nSystem.out.print(s);",
+  "lang": "java"
+ },
+ {
+  "id": "java-064",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "23",
+   "13",
+   "21",
+   "33",
+   "22",
+   "24"
+  ],
+  "correct": 0,
+  "explanation": "push adds at the front (2, 1), offerLast adds 3 at the back; pop takes 2 from the front.",
+  "code": "Deque<Integer> d = new ArrayDeque<>();\nd.push(1); d.push(2); d.offerLast(3);\nSystem.out.print(d.pop() + \"\" + d.peekLast());",
+  "lang": "java"
+ },
+ {
+  "id": "java-065",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "51",
+   "54",
+   "14",
+   "13",
+   "11",
+   "12"
+  ],
+  "correct": 5,
+  "explanation": "PriorityQueue is a min-heap by default.",
+  "code": "PriorityQueue<Integer> pq = new PriorityQueue<>(List.of(5, 1, 4));\npq.add(2);\nSystem.out.print(pq.poll() + \"\" + pq.poll());",
+  "lang": "java"
+ },
+ {
+  "id": "java-066",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "55",
+   "35",
+   "9",
+   "25",
+   "37"
+  ],
+  "correct": 1,
+  "explanation": "Odd numbers 1, 3, 5 squared: 1 + 9 + 25 = 35.",
+  "code": "int sum = IntStream.rangeClosed(1, 5).filter(x -> x % 2 == 1).map(x -> x * x).sum();\nSystem.out.print(sum);",
+  "lang": "java"
+ },
+ {
+  "id": "java-067",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "bb,a,ccc",
+   "ccc,bb,a",
+   "a,bb,ccc",
+   "a,ccc,bb"
+  ],
+  "correct": 2,
+  "explanation": "The stream is sorted by string length, then joined with commas.",
+  "code": "List<String> w = List.of(\"bb\", \"a\", \"ccc\");\nString r = w.stream().sorted(Comparator.comparing(String::length)).collect(Collectors.joining(\",\"));\nSystem.out.print(r);",
+  "lang": "java"
+ },
+ {
+  "id": "java-068",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "123!",
+   "102030!",
+   "1!",
+   "!"
+  ],
+  "correct": 3,
+  "explanation": "Streams are lazy: without a terminal operation peek never runs.",
+  "code": "Stream.of(1, 2, 3).peek(System.out::print).map(x -> x * 10);\nSystem.out.print(\"!\");",
+  "lang": "java"
+ },
+ {
+  "id": "java-069",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "32",
+   "25",
+   "23",
+   "14",
+   "24"
+  ],
+  "correct": 2,
+  "explanation": "Two values (4, 5) are greater than 3 and three are not.",
+  "code": "Map<Boolean, Long> m = Stream.of(1, 2, 3, 4, 5).collect(Collectors.partitioningBy(x -> x > 3, Collectors.counting()));\nSystem.out.print(m.get(true) + \"\" + m.get(false));",
+  "lang": "java"
+ },
+ {
+  "id": "java-070",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "0",
+   "NoSuchElementException",
+   "null",
+   "-2",
+   "-1"
+  ],
+  "correct": 4,
+  "explanation": "map on an empty Optional stays empty, so orElse supplies -1.",
+  "code": "Optional<String> o = Optional.empty();\nSystem.out.print(o.map(String::length).orElse(-1));",
+  "lang": "java"
+ },
+ {
+  "id": "java-071",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "Sq",
+   "Compilation error",
+   "null",
+   "shape",
+   "shpae"
+  ],
+  "correct": 3,
+  "explanation": "A default method gives interfaces a body that implementing classes inherit.",
+  "code": "interface Shape { default String name() { return \"shape\"; } }\nclass Sq implements Shape {}\npublic class Main {\n    public static void main(String[] args) { System.out.print(new Sq().name()); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-072",
+  "level": "hard",
+  "question": "What happens when a class implements two interfaces that both declare the same default method?",
+  "options": [
+   "The first interface listed wins",
+   "The method from the last interface wins",
+   "It throws an exception at run time",
+   "It must override the method, or it does not compile"
+  ],
+  "correct": 3,
+  "explanation": "The conflict must be resolved explicitly, for example with X.super.method()."
+ },
+ {
+  "id": "java-073",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "S",
+   "O",
+   "Compilation error",
+   "NullPointerException"
+  ],
+  "correct": 0,
+  "explanation": "The most specific overload is chosen: String is more specific than Object.",
+  "code": "class Main {\n    static void f(Object o) { System.out.print(\"O\"); }\n    static void f(String s) { System.out.print(\"S\"); }\n    public static void main(String[] args) { f(null); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-074",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "I",
+   "Compilation error",
+   "L",
+   "LI"
+  ],
+  "correct": 2,
+  "explanation": "Widening int to long is preferred over boxing int to Integer.",
+  "code": "class Main {\n    static void f(long x) { System.out.print(\"L\"); }\n    static void f(Integer x) { System.out.print(\"I\"); }\n    public static void main(String[] args) { f(5); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-075",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "2V1V0",
+   "V2V1V0",
+   "2V1",
+   "Compilation error",
+   "2V2V0"
+  ],
+  "correct": 0,
+  "explanation": "Fixed-arity overloads win over varargs; the others use the varargs method.",
+  "code": "class Main {\n    static void f(int... xs) { System.out.print(\"V\" + xs.length); }\n    static void f(int a, int b) { System.out.print(\"2\"); }\n    public static void main(String[] args) { f(1, 2); f(1); f(); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-076",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "14 1110",
+   "12 1100",
+   "2 10",
+   "12 1010",
+   "14 1100"
+  ],
+  "correct": 1,
+  "explanation": "XOR keeps the bits that differ: 1010 ^ 0110 = 1100, which is 12.",
+  "code": "int x = 0b1010 ^ 0b0110;\nSystem.out.print(x + \" \" + Integer.toBinaryString(x));",
+  "lang": "java"
+ },
+ {
+  "id": "java-077",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "3 3",
+   "-2 -2",
+   "-2 3",
+   "2 3",
+   "-3 3",
+   "-2 2"
+  ],
+  "correct": 2,
+  "explanation": "% keeps the sign of the dividend; floorMod returns a result with the sign of the divisor.",
+  "code": "System.out.print(-17 % 5 + \" \" + Math.floorMod(-17, 5));",
+  "lang": "java"
+ },
+ {
+  "id": "java-078",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "-4 0",
+   "4 15",
+   "-4 16",
+   "-4 15",
+   "15 -4",
+   "-4 14"
+  ],
+  "correct": 3,
+  "explanation": ">> keeps the sign; >>> shifts in zeros, so the top 4 bits of -8 (all ones) give 15.",
+  "code": "System.out.print(-8 >> 1);\nSystem.out.print(\" \");\nSystem.out.print(-8 >>> 28);",
+  "lang": "java"
+ },
+ {
+  "id": "java-079",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "-56",
+   "200",
+   "56",
+   "127",
+   "-57",
+   "-55"
+  ],
+  "correct": 0,
+  "explanation": "byte holds -128..127; 200 wraps to 200 - 256 = -56.",
+  "code": "byte b = (byte) 200;\nSystem.out.print(b);",
+  "lang": "java"
+ },
+ {
+  "id": "java-080",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "true true",
+   "false false",
+   "true false",
+   "false treu",
+   "false true"
+  ],
+  "correct": 4,
+  "explanation": "0.1 + 0.2 is not exactly 0.3 in binary floating point; compare with a tolerance.",
+  "code": "System.out.print(0.1 + 0.2 == 0.3);\nSystem.out.print(\" \");\nSystem.out.print(Math.abs(0.1 + 0.2 - 0.3) < 1e-9);",
+  "lang": "java"
+ },
+ {
+  "id": "java-081",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "0",
+   "2",
+   "Compilation error",
+   "3"
+  ],
+  "correct": 2,
+  "explanation": "Without equals and hashCode overrides, two Pt objects are always different.",
+  "code": "class Pt {\n    int x;\n    Pt(int x) { this.x = x; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Set<Pt> s = new HashSet<>();\n        s.add(new Pt(1)); s.add(new Pt(1));\n        System.out.print(s.size());\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-082",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "2 Pt[x=3, y=4]",
+   "1 Pt@1b6d3586",
+   "1 (3, 4)",
+   "1 Pt[x=3, y=4]",
+   "1 Pt[x=3, y=3]"
+  ],
+  "correct": 3,
+  "explanation": "Records generate equals, hashCode and a readable toString from their components.",
+  "code": "record Pt(int x, int y) {}\npublic class Main {\n    public static void main(String[] args) {\n        Set<Pt> s = new HashSet<>();\n        s.add(new Pt(1, 2)); s.add(new Pt(1, 2));\n        System.out.print(s.size() + \" \" + new Pt(3, 4));\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-083",
+  "level": "hard",
+  "question": "If a.equals(b) is true, what must be true about their hash codes?",
+  "options": [
+   "They must be different",
+   "a.hashCode() == b.hashCode()",
+   "Nothing; hash codes are independent of equals",
+   "a.hashCode() must be 0"
+  ],
+  "correct": 1,
+  "explanation": "Equal objects must have equal hash codes, or hash-based collections break."
+ },
+ {
+  "id": "java-084",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "96",
+   "97",
+   "116",
+   "95",
+   "98"
+  ],
+  "correct": 0,
+  "explanation": "Both \"ss\" become \"s\" (9 characters); the last 's' in the original is at index 6.",
+  "code": "String s = \"Mississippi\";\nSystem.out.print(s.replace(\"ss\", \"s\").length() + \"\" + s.lastIndexOf('s'));",
+  "lang": "java"
+ },
+ {
+  "id": "java-085",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "X2-345",
+   "X-345",
+   "2-345",
+   "Compilation error",
+   "X-346"
+  ],
+  "correct": 1,
+  "explanation": "12345 -> 12-345 -> 2-345 -> X-345. setCharAt returns void, which is fine because it is the last call in the chain.",
+  "code": "StringBuilder sb = new StringBuilder(\"12345\");\nsb.insert(2, \"-\").deleteCharAt(0).setCharAt(0, 'X');\nSystem.out.print(sb);",
+  "lang": "java"
+ },
+ {
+  "id": "java-086",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "11",
+   "55",
+   "15",
+   "51",
+   "52"
+  ],
+  "correct": 3,
+  "explanation": "clone creates a separate array, so sorting b leaves a unchanged.",
+  "code": "int[] a = {5, 3, 9, 1};\nint[] b = a.clone();\nArrays.sort(b);\nSystem.out.print(a[0] + \"\" + b[0]);",
+  "lang": "java"
+ },
+ {
+  "id": "java-087",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "13",
+   "97",
+   "17",
+   "92",
+   "93"
+  ],
+  "correct": 4,
+  "explanation": "clone of a 2D array is shallow: rows are shared, but replacing b[1] does not touch a.",
+  "code": "int[][] a = {{1, 2}, {3, 4}};\nint[][] b = a.clone();\nb[0][0] = 9;\nb[1] = new int[]{7, 7};\nSystem.out.print(a[0][0] + \"\" + a[1][0]);",
+  "lang": "java"
+ },
+ {
+  "id": "java-088",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "big 421",
+   "other",
+   "Compilation error",
+   "big 43",
+   "big 42",
+   "big 45"
+  ],
+  "correct": 3,
+  "explanation": "Pattern matching for instanceof binds i as an Integer when the test succeeds.",
+  "code": "Object o = 42;\nif (o instanceof Integer i && i > 40) System.out.print(\"big \" + (i + 1));\nelse System.out.print(\"other\");",
+  "lang": "java"
+ },
+ {
+  "id": "java-089",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "weekend",
+   "?",
+   "work",
+   "workweekend",
+   "wrok"
+  ],
+  "correct": 2,
+  "explanation": "Arrow cases in a switch expression do not fall through.",
+  "code": "int day = 3;\nString r = switch (day) {\n    case 1, 7 -> \"weekend\";\n    case 2, 3, 4, 5, 6 -> \"work\";\n    default -> \"?\";\n};\nSystem.out.print(r);",
+  "lang": "java"
+ },
+ {
+  "id": "java-090",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "2M3",
+   "1M2",
+   "1M3",
+   "0M3",
+   "1M5"
+  ],
+  "correct": 2,
+  "explanation": "ordinal is zero-based, so M is 1; there are three constants.",
+  "code": "enum Size { S, M, L }\npublic class Main {\n    public static void main(String[] args) {\n        Size s = Size.valueOf(\"M\");\n        System.out.print(s.ordinal() + s.name() + Size.values().length);\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-091",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "apple",
+   "Compilation error",
+   "applepear",
+   "paer",
+   "pear"
+  ],
+  "correct": 4,
+  "explanation": "Strings compare lexicographically; \"pear\" is greater than \"apple\".",
+  "code": "class Box<T extends Comparable<T>> {\n    T max(T a, T b) { return a.compareTo(b) >= 0 ? a : b; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.print(new Box<String>().max(\"pear\", \"apple\"));\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-092",
+  "level": "hard",
+  "question": "Why does List<Object> x = new ArrayList<String>(); not compile?",
+  "options": [
+   "ArrayList cannot be assigned to List",
+   "String is not a subtype of Object",
+   "The diamond operator is missing",
+   "Generics are invariant: List<String> is not a subtype of List<Object>"
+  ],
+  "correct": 3,
+  "explanation": "Use List<? extends Object> (or List<?>) to accept a list of any element type for reading."
+ },
+ {
+  "id": "java-093",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "U[1, 2, 3]",
+   "[1, 2, 3, 4]",
+   "U[3, 1, 2]",
+   "[1, 2, 3]",
+   "U[1, 2, 5]"
+  ],
+  "correct": 0,
+  "explanation": "Arrays.asList is fixed-size: elements can be changed and sorted, but not added.",
+  "code": "List<Integer> l = Arrays.asList(3, 1, 2);\nCollections.sort(l);\ntry { l.add(4); }\ncatch (UnsupportedOperationException e) { System.out.print(\"U\"); }\nSystem.out.print(l);",
+  "lang": "java"
+ },
+ {
+  "id": "java-094",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "{b=3, a=2, c=1}",
+   "{a=1, b=1, c=1}",
+   "{a=2, b=2, c=1}",
+   "{a=2, b=3, c=1}",
+   "{a=4, b=3, c=1}"
+  ],
+  "correct": 3,
+  "explanation": "merge adds 1 per word; TreeMap prints the keys in sorted order.",
+  "code": "Map<String, Integer> m = new TreeMap<>();\nfor (String w : \"b a b c a b\".split(\" \")) m.merge(w, 1, Integer::sum);\nSystem.out.print(m);",
+  "lang": "java"
+ },
+ {
+  "id": "java-095",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "18",
+   "10",
+   "5",
+   "9",
+   "12"
+  ],
+  "correct": 1,
+  "explanation": "The second computeIfAbsent does nothing; computeIfPresent doubles 5.",
+  "code": "Map<String, Integer> m = new HashMap<>();\nm.computeIfAbsent(\"k\", k -> 5);\nm.computeIfAbsent(\"k\", k -> 9);\nm.computeIfPresent(\"k\", (k, v) -> v * 2);\nSystem.out.print(m.get(\"k\"));",
+  "lang": "java"
+ },
+ {
+  "id": "java-096",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "5 9",
+   "9 9",
+   "9 5",
+   "6 5",
+   "9 4",
+   "9 7"
+  ],
+  "correct": 2,
+  "explanation": "andThen applies add first then mul: (1+2)*3; compose applies mul first: 1*3+2.",
+  "code": "Function<Integer, Integer> add = x -> x + 2;\nFunction<Integer, Integer> mul = x -> x * 3;\nSystem.out.print(add.andThen(mul).apply(1) + \" \" + add.compose(mul).apply(1));",
+  "lang": "java"
+ },
+ {
+  "id": "java-097",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "Compilation error",
+   "0",
+   "Nothing",
+   "6",
+   "5",
+   "7"
+  ],
+  "correct": 4,
+  "explanation": "Lambdas may read local variables that are effectively final; x is never changed.",
+  "code": "int x = 5;\nRunnable r = () -> System.out.print(x);\nr.run();",
+  "lang": "java"
+ },
+ {
+  "id": "java-098",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "Compilation error",
+   "5",
+   "Nothing"
+  ],
+  "correct": 1,
+  "explanation": "x is changed, so it is not effectively final and cannot be used inside a lambda.",
+  "code": "int x = 5;\nx++;\nRunnable r = () -> System.out.print(x);",
+  "lang": "java"
+ },
+ {
+  "id": "java-099",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "false",
+   "Compilation error",
+   "The program crashes without output",
+   "treu",
+   "ture",
+   "true"
+  ],
+  "correct": 5,
+  "explanation": "StackOverflowError is an Error but can still be caught; recursion went far past 100 calls.",
+  "code": "class Main {\n    static int depth = 0;\n    static void down() { depth++; down(); }\n    public static void main(String[] args) {\n        try { down(); }\n        catch (StackOverflowError e) { System.out.print(depth > 100); }\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-100",
+  "level": "hard",
+  "question": "Which of these is a checked exception?",
+  "options": [
+   "NullPointerException",
+   "ArithmeticException",
+   "IOException",
+   "IllegalArgumentException",
+   "ArrayIndexOutOfBoundsException"
+  ],
+  "correct": 2,
+  "explanation": "Checked exceptions must be caught or declared; RuntimeException subclasses are unchecked."
+ },
+ {
+  "id": "java-101",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "E",
+   "RE",
+   "R",
+   "Compilation error"
+  ],
+  "correct": 2,
+  "explanation": "IllegalStateException is a RuntimeException, so the first matching handler runs.",
+  "code": "try {\n    throw new IllegalStateException(\"x\");\n} catch (RuntimeException e) {\n    System.out.print(\"R\");\n} catch (Exception e) {\n    System.out.print(\"E\");\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-102",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "o1o2-c1c2",
+   "o1o2-c2c1",
+   "o1-c1o2c2",
+   "o1o2c2c1-",
+   "o1o1-c2c1",
+   "o2o2-c2c1"
+  ],
+  "correct": 1,
+  "explanation": "try-with-resources closes resources in reverse order of opening.",
+  "code": "class Res implements AutoCloseable {\n    String n;\n    Res(String n) { this.n = n; System.out.print(\"o\" + n); }\n    public void close() { System.out.print(\"c\" + n); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        try (Res a = new Res(\"1\"); Res b = new Res(\"2\")) { System.out.print(\"-\"); }\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-103",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "Hello|world",
+   "Hello World|world",
+   "Hello|World",
+   "hello|world",
+   "Hello|wordl",
+   "Helol|world"
+  ],
+  "correct": 0,
+  "explanation": "Each call returns a new string; a itself is never changed.",
+  "code": "String a = \"Hello\";\nString b = a.concat(\" World\").substring(6).toLowerCase();\nSystem.out.print(a + \"|\" + b);",
+  "lang": "java"
+ },
+ {
+  "id": "java-104",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "1",
+   "2",
+   "0",
+   "3"
+  ],
+  "correct": 0,
+  "explanation": "The first i++ gives 0 (i becomes 1), the second gives 1 (i becomes 2); then i = 0 + 1.",
+  "code": "int i = 0;\ni = i++ + i++;\nSystem.out.print(i);",
+  "lang": "java"
+ },
+ {
+  "id": "java-105",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "C",
+   "Compilation error",
+   "B",
+   "66.7"
+  ],
+  "correct": 2,
+  "explanation": "Compound assignment includes a cast: (char)('A' + 1.7) is (char)66.7, which is 'B'.",
+  "code": "char c = 'A';\nc += 1.7;\nSystem.out.print(c);",
+  "lang": "java"
+ },
+ {
+  "id": "java-106",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "25510",
+   "26",
+   "NumberFormatException",
+   "267",
+   "265",
+   "264"
+  ],
+  "correct": 4,
+  "explanation": "\"ff\" in base 16 is 255, and the Integer 10 is unboxed for the addition.",
+  "code": "System.out.print(Integer.parseInt(\"ff\", 16) + Integer.valueOf(\"10\"));",
+  "lang": "java"
+ },
+ {
+  "id": "java-107",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "3.1|a|ff",
+   "003.14|  a|FF",
+   "0003.1|a  |ff",
+   "003.1|a  |ff",
+   "2.6|a  |ff"
+  ],
+  "correct": 3,
+  "explanation": "%05.1f pads to width 5 with zeros, %-3s left-aligns in width 3, %x prints lowercase hex.",
+  "code": "String s = String.format(\"%05.1f|%-3s|%x\", 3.14159, \"a\", 255);\nSystem.out.print(s);",
+  "lang": "java"
+ },
+ {
+  "id": "java-108",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "[10, 2, 30, 4]",
+   "[1, 2, 3, 4]",
+   "[20, 40]",
+   "[1, 20, 3, 40]",
+   "[2, 20, 3, 40]",
+   "[1, 3, 20, 40]"
+  ],
+  "correct": 3,
+  "explanation": "ListIterator.set replaces the element just returned by next().",
+  "code": "List<Integer> l = new LinkedList<>(List.of(1, 2, 3, 4));\nListIterator<Integer> it = l.listIterator();\nwhile (it.hasNext()) { int x = it.next(); if (x % 2 == 0) it.set(x * 10); }\nSystem.out.print(l);",
+  "lang": "java"
+ },
+ {
+  "id": "java-109",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "meow ...",
+   "meow",
+   "...",
+   "... meow",
+   "mewo ..."
+  ],
+  "correct": 0,
+  "explanation": "super.sound() calls the parent version from inside the override.",
+  "code": "class Animal { String sound() { return \"...\"; } }\nclass Cat extends Animal { @Override String sound() { return \"meow \" + super.sound(); } }\npublic class Main {\n    public static void main(String[] args) { System.out.print(new Cat().sound()); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-110",
+  "level": "hard",
+  "question": "What does this program print?",
+  "options": [
+   "ok",
+   "Compilation error",
+   "ClassCastException",
+   "AES",
+   "ASE"
+  ],
+  "correct": 4,
+  "explanation": "Arrays are covariant but check element types at run time; an Integer cannot go in a String[].",
+  "code": "Object[] arr = new String[2];\ntry { arr[0] = 1; System.out.print(\"ok\"); }\ncatch (ArrayStoreException e) { System.out.print(\"ASE\"); }",
+  "lang": "java"
+ },
+ {
+  "id": "java-111",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "null",
+   "NPE",
+   "0",
+   "Compilation error",
+   "NEP"
+  ],
+  "correct": 1,
+  "explanation": "The ternary mixes Integer and int, so a is unboxed to int, which throws on null.",
+  "code": "Integer a = null;\ntry {\n    int b = true ? a : 0;\n    System.out.print(b);\n} catch (NullPointerException e) {\n    System.out.print(\"NPE\");\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-112",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "00 01 02 10 11 12",
+   "00 01 10 11 20",
+   "00 01",
+   "00 01 12 11",
+   "00 01 11 10",
+   "00 01 10 11"
+  ],
+  "correct": 5,
+  "explanation": "continue outer skips j = 2 for each i; at i = 2 the first check breaks out of both loops.",
+  "code": "outer:\nfor (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 3; j++) {\n        if (j == 2) continue outer;\n        if (i == 2) break outer;\n        System.out.print(i + \"\" + j + \" \");\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-113",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "Compilation error",
+   "5"
+  ],
+  "correct": 1,
+  "explanation": "An inner class keeps a reference to its outer object, reachable as Outer.this.",
+  "code": "class Outer {\n    int v = 1;\n    class Inner {\n        int v = 2;\n        int sum() { return v + Outer.this.v; }\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Outer o = new Outer();\n        Outer.Inner in = o.new Inner();\n        System.out.print(in.sum());\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-114",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "false",
+   "Compilation error",
+   "true",
+   "ClassCastException",
+   "ture",
+   "treu"
+  ],
+  "correct": 2,
+  "explanation": "Generic type arguments are erased at run time; both are plain ArrayList.",
+  "code": "List<String> a = new ArrayList<>();\nList<Integer> b = new ArrayList<>();\nSystem.out.print(a.getClass() == b.getClass());",
+  "lang": "java"
+ },
+ {
+  "id": "java-115",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "20",
+   "0",
+   "-8",
+   "2",
+   "-1",
+   "1"
+  ],
+  "correct": 1,
+  "explanation": "Sequential reduce folds left: ((((10-1)-2)-3)-4) = 0.",
+  "code": "int r = Stream.of(1, 2, 3, 4).reduce(10, (x, y) -> x - y);\nSystem.out.print(r);",
+  "lang": "java"
+ },
+ {
+  "id": "java-116",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "{1=[b], 2=[aa, cc], 3=[ddd]}",
+   "{2=[aa, cc], 1=[b], 3=[ddd]}",
+   "{1=b, 2=aa, 3=ddd}",
+   "{1=[b], 2=[cc, aa], 3=[ddd]}",
+   "2=[aa, {1=[b], cc], 3=[ddd]}"
+  ],
+  "correct": 0,
+  "explanation": "groupingBy keeps encounter order inside each group; TreeMap sorts the keys.",
+  "code": "Map<Integer, List<String>> g = Stream.of(\"aa\", \"b\", \"cc\", \"ddd\")\n    .collect(Collectors.groupingBy(String::length, TreeMap::new, Collectors.toList()));\nSystem.out.print(g);",
+  "lang": "java"
+ },
+ {
+  "id": "java-117",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "U",
+   "[9, 1, 2]",
+   "[3, 1, 2]",
+   "Compilation error"
+  ],
+  "correct": 0,
+  "explanation": "List.of returns an unmodifiable list: even set is not allowed.",
+  "code": "List<Integer> l = List.of(3, 1, 2);\ntry { l.set(0, 9); System.out.print(l); }\ncatch (UnsupportedOperationException e) { System.out.print(\"U\"); }",
+  "lang": "java"
+ },
+ {
+  "id": "java-118",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "B",
+   "BC",
+   "BCD",
+   "D"
+  ],
+  "correct": 1,
+  "explanation": "Classic colon-style switch on strings still falls through until break.",
+  "code": "String s = \"b\";\nswitch (s) {\n    case \"a\": System.out.print(\"A\");\n    case \"b\": System.out.print(\"B\");\n    case \"c\": System.out.print(\"C\"); break;\n    default: System.out.print(\"D\");\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-119",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "1",
+   "5"
+  ],
+  "correct": 2,
+  "explanation": "| evaluates both sides even for booleans; || stops after the first true.",
+  "code": "class Main {\n    static int calls = 0;\n    static boolean t() { calls++; return true; }\n    public static void main(String[] args) {\n        boolean a = t() | t();\n        boolean b = t() || t();\n        System.out.print(calls);\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-120",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "true 1000",
+   "false 1",
+   "true 1",
+   "false 1000",
+   "1000 false",
+   "flase 1000"
+  ],
+  "correct": 3,
+  "explanation": "The first product overflows in int before being stored; the second is computed in long.",
+  "code": "long a = 1_000_000 * 1_000_000;\nlong b = 1_000_000L * 1_000_000;\nSystem.out.print((a == b) + \" \" + (b / 1_000_000_000));",
+  "lang": "java"
+ },
+ {
+  "id": "java-121",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "true true",
+   "false false",
+   "true false",
+   "false true",
+   "false treu"
+  ],
+  "correct": 3,
+  "explanation": "0.1f widened to double differs from the double nearest to 0.1; narrowing d to float matches.",
+  "code": "float f = 0.1f;\ndouble d = 0.1;\nSystem.out.print((f == d) + \" \" + (f == (float) d));",
+  "lang": "java"
+ },
+ {
+  "id": "java-122",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "false true true",
+   "true true true",
+   "false true false",
+   "false false false",
+   "fasle true true",
+   "fales true true"
+  ],
+  "correct": 0,
+  "explanation": "NaN is never == to itself, but Double.equals treats two NaN values as equal.",
+  "code": "double nan = 0.0 / 0.0;\nSystem.out.print((nan == nan) + \" \" + Double.isNaN(nan) + \" \" + Double.valueOf(nan).equals(nan));",
+  "lang": "java"
+ },
+ {
+  "id": "java-123",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "-3 3 -3",
+   "-2 3 -2",
+   "-2 2 -2",
+   "-3 3 -2",
+   "3 -2 -2",
+   "-2 4 -2"
+  ],
+  "correct": 1,
+  "explanation": "Math.round rounds half up (toward positive infinity); a cast truncates toward zero.",
+  "code": "System.out.print(Math.round(-2.5) + \" \" + Math.round(2.5) + \" \" + (int) -2.7);",
+  "lang": "java"
+ },
+ {
+  "id": "java-124",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "false false",
+   "true false",
+   "false true",
+   "treu true",
+   "true treu",
+   "true true"
+  ],
+  "correct": 5,
+  "explanation": "The negation of MIN_VALUE does not fit in int and wraps back to MIN_VALUE.",
+  "code": "int x = Integer.MIN_VALUE;\nSystem.out.print((Math.abs(x) < 0) + \" \" + (-x == x));",
+  "lang": "java"
+ },
+ {
+  "id": "java-125",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "B",
+   "A",
+   "Compilation error",
+   "nlul",
+   "null"
+  ],
+  "correct": 4,
+  "explanation": "A's constructor calls the override before B's fields are initialized, so name is still null.",
+  "code": "class A {\n    A() { init(); }\n    void init() { System.out.print(\"A\"); }\n}\nclass B extends A {\n    String name = \"B\";\n    void init() { System.out.print(name); }\n}\npublic class Main {\n    public static void main(String[] args) { new B(); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-126",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "6",
+   "5",
+   "Compilation error",
+   "1",
+   "0"
+  ],
+  "correct": 3,
+  "explanation": "Static fields initialize in textual order; when x is set, z still has its default 0.",
+  "code": "class Main {\n    static int x = y() + 1;\n    static int z = 5;\n    static int y() { return z; }\n    public static void main(String[] args) { System.out.print(x); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-127",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "S2C3",
+   "C3S2",
+   "S2.0C3.0",
+   "Compilation error",
+   "S3C3"
+  ],
+  "correct": 0,
+  "explanation": "The switch is exhaustive because the sealed interface permits only these two records.",
+  "code": "sealed interface Shape permits Circle, Square {}\nrecord Circle(double r) implements Shape {}\nrecord Square(double s) implements Shape {}\npublic class Main {\n    static String kind(Shape sh) {\n        return switch (sh) {\n            case Circle c -> \"C\" + (int) c.r();\n            case Square s -> \"S\" + (int) s.s();\n        };\n    }\n    public static void main(String[] args) { System.out.print(kind(new Square(2)) + kind(new Circle(3))); }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-128",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "cba",
+   "abc",
+   "bac",
+   "cab"
+  ],
+  "correct": 3,
+  "explanation": "Sort by value first (c has 1), then ties by key (a before b).",
+  "code": "var list = new ArrayList<Map.Entry<String, Integer>>();\nlist.add(Map.entry(\"b\", 2));\nlist.add(Map.entry(\"a\", 2));\nlist.add(Map.entry(\"c\", 1));\nlist.sort(Map.Entry.<String, Integer>comparingByValue().thenComparing(Map.Entry.comparingByKey()));\nlist.forEach(e -> System.out.print(e.getKey()));",
+  "lang": "java"
+ },
+ {
+  "id": "java-129",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "[ccc, dd, bb, a]",
+   "[a, bb, dd, ccc]",
+   "[ccc, bb, dd, a]",
+   "[a, dd, bb, ccc]",
+   "bb, [ccc, dd, a]",
+   "[ccc, bb, a], dd"
+  ],
+  "correct": 2,
+  "explanation": "List.sort is stable, so bb and dd keep their original order.",
+  "code": "Comparator<String> byLen = Comparator.comparingInt(String::length);\nList<String> l = new ArrayList<>(List.of(\"ccc\", \"a\", \"bb\", \"dd\"));\nl.sort(byLen.reversed());\nSystem.out.print(l);",
+  "lang": "java"
+ },
+ {
+  "id": "java-130",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "true true true",
+   "false false true",
+   "false true false",
+   "false true treu",
+   "false true true",
+   "flase true true"
+  ],
+  "correct": 4,
+  "explanation": "StringBuilder does not override equals, but it is Comparable since Java 11.",
+  "code": "StringBuilder a = new StringBuilder(\"x\");\nStringBuilder b = new StringBuilder(\"x\");\nSystem.out.print(a.equals(b) + \" \" + a.toString().equals(b.toString()) + \" \" + (a.compareTo(b) == 0));",
+  "lang": "java"
+ },
+ {
+  "id": "java-131",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "true true true",
+   "false false false",
+   "true true false",
+   "true false false",
+   "true true flase"
+  ],
+  "correct": 2,
+  "explanation": "<= and >= unbox the values; == compares two different Integer objects.",
+  "code": "Integer a = 1000, b = 1000;\nSystem.out.print((a <= b) + \" \" + (a >= b) + \" \" + (a == b));",
+  "lang": "java"
+ },
+ {
+  "id": "java-132",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "123abc",
+   "abc123",
+   "a1b2c3",
+   "Compilation error",
+   "acb123",
+   "abc124"
+  ],
+  "correct": 1,
+  "explanation": "The ternary picks which builder receives each character.",
+  "code": "String s = \"a1b2c3\";\nStringBuilder d = new StringBuilder(), l = new StringBuilder();\nfor (char c : s.toCharArray()) (Character.isDigit(c) ? d : l).append(c);\nSystem.out.print(l.append(d));",
+  "lang": "java"
+ },
+ {
+  "id": "java-133",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "[1, 2, 2]",
+   "[1, 2, 3]",
+   "[2, 2, 2]",
+   "[2, 3] 2,",
+   "[2, 2, 3]"
+  ],
+  "correct": 4,
+  "explanation": "The array index is evaluated first (i is 0), then the right side assigns i = 2 and stores 2 at a[0].",
+  "code": "int[] a = {1, 2, 3};\nint i = 0;\na[i] = i = 2;\nSystem.out.print(Arrays.toString(a));",
+  "lang": "java"
+ },
+ {
+  "id": "java-134",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "117",
+   "1111",
+   "37",
+   "77",
+   "118",
+   "116"
+  ],
+  "correct": 0,
+  "explanation": "Integers compare numerically (11), strings lexicographically (\"7\").",
+  "code": "class Main {\n    static <T extends Comparable<T>> T max(List<T> l) {\n        T best = l.get(0);\n        for (T x : l) if (x.compareTo(best) > 0) best = x;\n        return best;\n    }\n    public static void main(String[] args) {\n        System.out.print(max(List.of(3, 11, 7)) + max(List.of(\"3\", \"11\", \"7\")));\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-135",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "246",
+   "0246",
+   "012",
+   "024",
+   "25",
+   "26"
+  ],
+  "correct": 3,
+  "explanation": "The anonymous class yields 0, 2, 4 and then reports no more elements.",
+  "code": "Iterator<Integer> it = new Iterator<>() {\n    int n = 0;\n    public boolean hasNext() { return n < 3; }\n    public Integer next() { return n++ * 2; }\n};\nwhile (it.hasNext()) System.out.print(it.next());",
+  "lang": "java"
+ },
+ {
+  "id": "java-136",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "1000",
+   "A value up to 4000 that varies",
+   "0",
+   "3999",
+   "4000",
+   "4001"
+  ],
+  "correct": 4,
+  "explanation": "incrementAndGet is atomic, and join waits for every thread to finish.",
+  "code": "AtomicInteger c = new AtomicInteger();\nThread[] ts = new Thread[4];\nfor (int i = 0; i < 4; i++) {\n    ts[i] = new Thread(() -> { for (int k = 0; k < 1000; k++) c.incrementAndGet(); });\n    ts[i].start();\n}\nfor (Thread t : ts) t.join();\nSystem.out.print(c.get());",
+  "lang": "java"
+ },
+ {
+  "id": "java-137",
+  "level": "expert",
+  "question": "Four threads each run count++ 1000 times on a shared plain int field, then all are joined. What is printed?",
+  "options": [
+   "Always 4000",
+   "Always 1000",
+   "Always 0",
+   "A value of at most 4000 that can vary between runs"
+  ],
+  "correct": 3,
+  "explanation": "count++ is read-modify-write, not atomic, so updates can be lost; use AtomicInteger or synchronized."
+ },
+ {
+  "id": "java-138",
+  "level": "expert",
+  "question": "What does the volatile keyword guarantee?",
+  "options": [
+   "Operations like count++ on the field become atomic",
+   "Reads and writes of the field are visible to all threads and not reordered around it",
+   "Only one thread can access the field at a time",
+   "The field cannot be changed after construction"
+  ],
+  "correct": 1,
+  "explanation": "volatile gives visibility and ordering, but not atomicity of compound actions."
+ },
+ {
+  "id": "java-139",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "null",
+   "A Future object",
+   "42",
+   "0",
+   "44",
+   "41"
+  ],
+  "correct": 2,
+  "explanation": "get() waits for the Callable's result.",
+  "code": "ExecutorService ex = Executors.newFixedThreadPool(2);\nFuture<Integer> f = ex.submit(() -> 6 * 7);\nSystem.out.print(f.get());\nex.shutdown();",
+  "lang": "java"
+ },
+ {
+  "id": "java-140",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "10",
+   "11",
+   "6",
+   "12",
+   "13"
+  ],
+  "correct": 1,
+  "explanation": "5 is doubled to 10, then combined with 1 by addition.",
+  "code": "CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> 5).thenApply(x -> x * 2).thenCombine(CompletableFuture.completedFuture(1), Integer::sum);\nSystem.out.print(cf.join());",
+  "lang": "java"
+ },
+ {
+  "id": "java-141",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "[1, 2, 3]",
+   "[3, 1, 2]",
+   "[3, 1, 3, 2, 1]",
+   "[2, 1, 3]",
+   "[3, 3, 2]"
+  ],
+  "correct": 1,
+  "explanation": "LinkedHashSet removes duplicates but keeps insertion order.",
+  "code": "Set<Integer> s = new LinkedHashSet<>(List.of(3, 1, 3, 2, 1));\nSystem.out.print(s);",
+  "lang": "java"
+ },
+ {
+  "id": "java-142",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "[a, b, c]",
+   "[c, b, a]",
+   "[a, c, b]",
+   "[b, a], c",
+   "[b, c, a]"
+  ],
+  "correct": 4,
+  "explanation": "With accessOrder = true, reading a moves it to the end (the basis of an LRU cache).",
+  "code": "Map<String, Integer> m = new LinkedHashMap<>(16, 0.75f, true);\nm.put(\"a\", 1); m.put(\"b\", 2); m.put(\"c\", 3);\nm.get(\"a\");\nSystem.out.print(m.keySet());",
+  "lang": "java"
+ },
+ {
+  "id": "java-143",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "20 30 [10, 20]",
+   "20 30 [10, 20, 30]",
+   "30 20 [10, 20]",
+   "25 25 [10, 20]",
+   "20 30 [9, 20]"
+  ],
+  "correct": 0,
+  "explanation": "floor is the greatest element <= 25, ceiling the least >= 25; headSet excludes 30.",
+  "code": "NavigableSet<Integer> s = new TreeSet<>(List.of(10, 20, 30, 40));\nSystem.out.print(s.floor(25) + \" \" + s.ceiling(25) + \" \" + s.headSet(30));",
+  "lang": "java"
+ },
+ {
+  "id": "java-144",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "2 -1",
+   "2 -2",
+   "3 -3",
+   "2 -4",
+   "-3 2",
+   "2 -3"
+  ],
+  "correct": 5,
+  "explanation": "A missing key returns -(insertion point) - 1; 4 would be inserted at index 2, so -3.",
+  "code": "int[] a = {1, 3, 5, 7};\nSystem.out.print(Arrays.binarySearch(a, 5) + \" \" + Arrays.binarySearch(a, 4));",
+  "lang": "java"
+ },
+ {
+  "id": "java-145",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "[a, b, c]3",
+   "[a, b, c]4",
+   "[a, b, , c]3",
+   "[a, b, , c]4",
+   "[a, , b, c]4"
+  ],
+  "correct": 3,
+  "explanation": "The empty string between two X's is kept; only trailing empty strings are removed.",
+  "code": "String s = \"aXbXXc\";\nSystem.out.print(Arrays.toString(s.split(\"X\")) + s.split(\"X\").length);",
+  "lang": "java"
+ },
+ {
+  "id": "java-146",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "[hi][6][false]",
+   "[  hi  ][2][false]",
+   "[hi][2][false]",
+   "[hi][2][true]",
+   "[hi][2][fales]"
+  ],
+  "correct": 2,
+  "explanation": "strip and trim remove the surrounding spaces; the string has letters, so it is not blank.",
+  "code": "String t = \"  hi  \";\nSystem.out.print(\"[\" + t.strip() + \"][\" + t.trim().length() + \"][\" + t.isBlank() + \"]\");",
+  "lang": "java"
+ },
+ {
+  "id": "java-147",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "true false",
+   "true true",
+   "false false",
+   "Compilation error",
+   "true fales"
+  ],
+  "correct": 0,
+  "explanation": "An int[] is an Object but not an Object[], since int is a primitive type.",
+  "code": "Object o = new int[]{1, 2};\nSystem.out.print((o instanceof int[]) + \" \" + (o instanceof Object[]));",
+  "lang": "java"
+ },
+ {
+  "id": "java-148",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "V0VnullVnull",
+   "V0V1V1",
+   "Compilation error",
+   "V0V3Vnull",
+   "V0V1Vnull"
+  ],
+  "correct": 4,
+  "explanation": "Casting null to Object passes one element; casting to Object[] passes the array itself as null.",
+  "code": "class Main {\n    static String f(Object... xs) { return \"V\" + (xs == null ? \"null\" : xs.length); }\n    public static void main(String[] args) {\n        System.out.print(f() + f((Object) null) + f((Object[]) null));\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-149",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "2",
+   "14",
+   "-2",
+   "86",
+   "16"
+  ],
+  "correct": 1,
+  "explanation": "twice(abs(-4)) = 8 and abs(twice(-3)) = 6, so 8 + 6 = 14.",
+  "code": "class Main {\n    interface Calc { int run(int x); }\n    public static void main(String[] args) {\n        Calc twice = x -> x * 2;\n        Calc plus = Math::abs;\n        System.out.print(twice.run(plus.run(-4)) + plus.run(twice.run(-3)));\n    }\n}",
+  "lang": "java"
+ },
+ {
+  "id": "java-150",
+  "level": "expert",
+  "question": "What does this program print?",
+  "options": [
+   "xyxytrue",
+   "xyxyfalse",
+   "xyxtrue",
+   "xyxflase",
+   "xyfxalse",
+   "xyxfalse"
+  ],
+  "correct": 5,
+  "explanation": "+= creates a new string for a; b still refers to the original \"x\".",
+  "code": "String a = \"x\";\nString b = a;\na += \"y\";\nSystem.out.print(a + b + (a == b));",
+  "lang": "java"
+ }
+]

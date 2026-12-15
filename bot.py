@@ -17,6 +17,7 @@ from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import ChatMemberUpdated, ErrorEvent, InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.utils.token import TokenValidationError
 
+from quiz_bank import BankSettings, plain_markup, setup_bank
 from quiz_ai import (HISTORY_TURNS, LIMITS, AISetup, GenerationError, clean_code, clean_options, clean_text, make_ai,
                      split_code, split_options, text_units)
 from quiz_schedule import (MAX_BATCH, REFUSED, SLOTS, code_html, display_time, forget_target, group_ok, make_plan, migrate,
@@ -64,7 +65,7 @@ TEXT = {
     'site': ('🌐 الموقع والأعمال', '🌐 Website & portfolio'),
     'dev_tg': ('💬 راسله على تيليغرام', '💬 Message on Telegram'),
     'dev_channel': ('📢 قناته', '📢 Channel'),
-    'student': ('الكويزات بينزلها صاحب البوت بالغروب. هون فيك تغيّر اللغة وتشوف معلومات المطوّر.', 'The bot owner posts quizzes in the group. Here you can switch language or view developer info.'),
+    'student': ('🧠 جرّب «اختبارات البرمجة»: C++ وJava وPython والخوارزميات وحل المشكلات، كل قسم 150 سؤال من السهل للصعب جداً، وتقدّمك محفوظ.\n\nوفيك تغيّر اللغة أو تشوف معلومات المطوّر.', '🧠 Try the programming quizzes: C++, Java, Python, algorithms and problem solving, 150 questions each from easy to expert, with your progress saved.\n\nYou can also switch language or view developer info.'),
     'new': ('✍️ اكتب سؤال جديد بإيدك', '✍️ Write a new quiz'),
     'draft': ('📝 شوف آخر سؤال جهّزته', '📝 View my current draft'),
     'back': ('⬅ رجوع للقائمة', '⬅ Back to menu'),
@@ -283,7 +284,9 @@ def button(label, data):
 
 
 def keyboard(*rows):
-    return InlineKeyboardMarkup(inline_keyboard=[[button(label, data) for label, data in row] for row in rows if row])
+    """Rows of (label, data) pairs; a ready InlineKeyboardButton (styled, premium icon) passes through as is."""
+    return InlineKeyboardMarkup(inline_keyboard=[[x if isinstance(x, InlineKeyboardButton) else button(*x) for x in row]
+                                                 for row in rows if row])
 
 
 TG_LIMIT = 4000  # Telegram allows 4096 per message; keep a margin
@@ -330,9 +333,12 @@ async def keep_typing(bot, chat_id, work):
             await ticker
 
 
-def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time, bot_username='your_bot'):
+def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time, bot_username='your_bot',
+                     bank_settings=None, bank=None):
     ai = ai or AISetup()
     dp = Dispatcher()
+    # Programming quiz bank (open to everyone), visitor count and paid unlock live in quiz_bank.py.
+    bank_router = setup_bank(dp, store, owner_ids, bank_settings, clock, zone, bank)
     private = Router(name='private')
     groups_router = Router(name='groups')
     # Menus, answers, and publishing happen in private only; groups get only native polls.
@@ -525,6 +531,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
     def menu_view(user, note='', top=()):
         """Main menu. With a note (a result or a hint) the note goes first and the help text is left out."""
         rows = [list(top)] if top else []
+        rows += bank_router.menu_rows(user)
         if user in owner_ids:
             rows.append([(say(user, 'new'), 'new')])
             if ai.drafter is not None:
@@ -540,13 +547,18 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         return text, keyboard(*rows)
 
     async def menu(message, user, note='', top=()):
-        text, markup = menu_view(user, note, top)
-        await message.answer(text, reply_markup=markup, link_preview_options={'is_disabled': True})
+        await tell(message.bot, user, note, top)
 
     async def tell(sender, user, note='', top=()):
-        """Same menu, sent by the bot itself (no message to answer)."""
+        """The menu, sent to the user's private chat. Premium icons fall back to ordinary emoji if refused."""
         text, markup = menu_view(user, note, top)
-        await sender.send_message(user, text, reply_markup=markup, link_preview_options={'is_disabled': True})
+        try:
+            await sender.send_message(user, text, reply_markup=markup, link_preview_options={'is_disabled': True})
+        except TelegramBadRequest:
+            if not bank_router.settings.emoji:
+                raise
+            await sender.send_message(user, text, reply_markup=plain_markup(markup, bank_router.settings),
+                                      link_preview_options={'is_disabled': True})
 
     def quiz_text(d, user=None, inline_code=False):
         parts = [d['question']]
@@ -1369,6 +1381,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         return True
 
     dp.include_router(groups_router)
+    dp.include_router(bank_router)
     dp.include_router(private)
     dp['background'] = background
     dp['report'] = report
@@ -1393,6 +1406,15 @@ async def refresh_groups(bot, store):
     store.save()
 
 
+async def webhook_elsewhere(bot):
+    """Host of a webhook set on this token by some other program, or None. Polling cannot run beside it, and
+    two programs on one token both receive group messages, which is how a stray copy ends up repeating them."""
+    info = await bot.get_webhook_info()
+    if not info.url:
+        return None
+    return re.sub(r'^https?://([^/:?#]+).*$', r'\1', info.url)
+
+
 async def run(env):
     token = env.get('BOT_TOKEN', '')
     if not token:
@@ -1411,8 +1433,17 @@ async def run(env):
         raise SystemExit(f'AI settings problem ({exc}). AI_PROVIDER is ollama or gemini; model names use lowercase '
                          'letters, digits, dots and dashes; GEMINI_THINKING is minimal/low/medium/high/default.') from None
     try:
+        bank_settings = BankSettings.from_env(env, DEV_LINKS['telegram'])
+    except ValueError as exc:
+        raise SystemExit(f'Quiz bank settings problem: {exc}.') from None
+    try:
         async with Bot(token=token) as bot:
             me = await bot.get_me()
+            other = await webhook_elsewhere(bot)
+            if other:
+                raise SystemExit(f'This bot token is also connected to another program (a webhook at {other}). '
+                                 'That program receives the same messages and may answer in groups. Remove it, or '
+                                 'revoke the token in @BotFather and put the new one in .env, then start again.')
             with only_instance(BASE_DIR / 'data' / f'{me.id}.lock'):
                 store = Store(BASE_DIR / 'data' / f'{me.id}.json')
                 owners = {int(x) for x in raw_ids.split(',')}
@@ -1420,7 +1451,8 @@ async def run(env):
                 seed_groups(env, store)
                 await refresh_groups(bot, store)
                 changed = restore(store, time())
-                dp = build_dispatcher(owners, store, ai, zone, lock, bot_username=me.username or 'your_bot')
+                dp = build_dispatcher(owners, store, ai, zone, lock, bot_username=me.username or 'your_bot',
+                                      bank_settings=bank_settings)
                 await dp['startup_report'](bot, changed)
 
                 async def run_queue():

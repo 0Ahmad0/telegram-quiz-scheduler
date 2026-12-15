@@ -333,7 +333,7 @@ class PrivateChatNeverSilent(unittest.IsolatedAsyncioTestCase):
     async def test_student_gets_student_menu(self):
         h = Harness()
         await h.text('hi', uid=STRANGER)
-        self.assertEqual(h.buttons(), ['language', 'developer'])
+        self.assertEqual(h.buttons(), ['bank', 'language', 'developer'])  # the quiz bank is open to everyone
 
     async def test_developer_card_has_html_and_links(self):
         h = Harness()
