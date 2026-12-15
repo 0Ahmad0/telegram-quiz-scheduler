@@ -253,7 +253,7 @@ Everyone who opens the bot in private gets **Programming quizzes** on the menu: 
 - Questions come as quiz polls with 4 to 6 close options and the right answer in a different place each time. Code goes first in its own code block. Progress per section and level is saved.
 - **Free limit:** 50 questions in total across all sections. Then the student can pay with **Telegram Stars** (`STARS_PRICE`, unlocked at once) or tap **Ask the developer to activate**, which sends you their id with an **Activate** button. Owners are never limited.
 - **Visitors:** owners see a **Statistics** button with total users, active today and this week, and new today and this week.
-- **Premium look:** buttons use Telegram's colored styles. Set `EMOJI_<NAME>` ids to show premium emoji (the bot's owner account needs Telegram Premium); if Telegram refuses them, the bot falls back to normal emoji by itself.
+- **Premium look:** buttons use Telegram's colored styles. Set `EMOJI_<NAME>` ids to show premium emoji (the bot's owner account needs Telegram Premium); if Telegram refuses them, the bot falls back to normal emoji by itself. `/emoji` also sends a test button, so you see at once whether Telegram accepts premium emoji from your bot, and every refusal is written to the logs with Telegram's reason. Premium emoji only show after you set the `EMOJI_<NAME>` ids and restart or redeploy; with none set the bot prints that at start-up.
 
 The questions live in `question_bank/*.json`. Every code question was run with the real compiler or interpreter and its printed output matched the right option. Read through the concept questions before going live.
 

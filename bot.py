@@ -554,9 +554,10 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         text, markup = menu_view(user, note, top)
         try:
             await sender.send_message(user, text, reply_markup=markup, link_preview_options={'is_disabled': True})
-        except TelegramBadRequest:
+        except TelegramBadRequest as error:
             if not bank_router.settings.emoji:
                 raise
+            logging.warning('Telegram refused premium emoji in the menu, sending ordinary emoji instead: %s', error)
             await sender.send_message(user, text, reply_markup=plain_markup(markup, bank_router.settings),
                                       link_preview_options={'is_disabled': True})
 
@@ -1461,6 +1462,10 @@ async def run(env):
                                        report=lambda item: dp['report'](bot, item))
                         await asyncio.sleep(1)
                 print(f'@{me.username} is running. Press Ctrl+C to stop.', flush=True)
+                count = len(bank_settings.emoji)
+                print(f'Premium emoji: {count} set from EMOJI_* settings.' if count else
+                      'Premium emoji: none set, so buttons use ordinary emoji. Send /emoji with premium emoji to the '
+                      'bot to get ids, put them in EMOJI_* settings, and restart.', flush=True)
                 worker = asyncio.create_task(run_queue())
                 # handle_as_tasks stays False (ordered, simple state); slow AI calls run as background tasks instead.
                 poller = asyncio.create_task(dp.start_polling(bot, close_bot_session=False, handle_as_tasks=False))

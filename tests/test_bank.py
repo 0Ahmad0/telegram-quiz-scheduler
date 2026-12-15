@@ -314,9 +314,31 @@ class PremiumLookTests(unittest.IsolatedAsyncioTestCase):
         text = '/emoji ⭐'
         entity = MessageEntity(type='custom_emoji', offset=7, length=1, custom_emoji_id='5368324170671202286')
         await h.private(uid=OWNER, text=text, entities=[entity])
-        self.assertIn('<code>5368324170671202286</code>', h.last_text())
+        ids_msg, result = h.session.sent()[-2:]
+        self.assertIn('<code>5368324170671202286</code>', ids_msg.text)
+        self.assertEqual(ids_msg.reply_markup.inline_keyboard[0][0].icon_custom_emoji_id, '5368324170671202286')
+        self.assertIn('✅', result.text)
         await h.private(uid=OWNER, text='/emoji')
         self.assertIn('EMOJI_BANK', h.last_text())
+
+    async def test_emoji_test_shows_telegram_refusal(self):
+        h = BankHarness()
+        h.session.fail[SendMessage] = [lambda m: TelegramBadRequest(m, 'Bad Request: custom emoji not available')]
+        entity = MessageEntity(type='custom_emoji', offset=7, length=1, custom_emoji_id='5368324170671202286')
+        await h.private(uid=OWNER, text='/emoji ⭐', entities=[entity])
+        ids_msg, result = h.session.sent()[-2:]
+        self.assertIsNone(ids_msg.reply_markup)
+        self.assertIn('<code>5368324170671202286</code>', ids_msg.text)
+        self.assertIn('custom emoji not available', result.text)
+        self.assertIn('Premium', result.text)
+
+    async def test_refused_icons_are_logged(self):
+        settings = QB.BankSettings(emoji={'bank': '5368324170671202286'})
+        h = BankHarness(settings=settings)
+        h.session.fail[SendMessage] = [lambda m: TelegramBadRequest(m, 'custom emoji not allowed')]
+        with self.assertLogs(level='WARNING') as logs:
+            await h.press('bank', uid=STRANGER)
+        self.assertIn('custom emoji not allowed', logs.output[0])
 
 
 class GroupSilenceTests(unittest.IsolatedAsyncioTestCase):

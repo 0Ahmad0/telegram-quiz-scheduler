@@ -2,6 +2,7 @@
 a visitor count for the owners, and a paid unlock after the free questions (Telegram Stars or manual activation)."""
 import html
 import json
+import logging
 import random
 import re
 from contextlib import suppress
@@ -155,6 +156,10 @@ TEXT = {
               '• For any payment problem use /paysupport.'),
     'emoji_ids': ('معرّفات الإيموجي البريميوم:\n{ids}\n\nحطّ المعرّف بملف .env مكان المفتاح المناسب، مثلاً EMOJI_BANK=المعرّف، وبعدين أعد تشغيل البوت.',
                   'Premium emoji ids:\n{ids}\n\nPut an id in .env under the matching key, e.g. EMOJI_BANK=the_id, then restart the bot.'),
+    'emoji_test_ok': ('✅ تيليغرام قبل الإيموجي البريميوم على الزر فوق، يعني اشتراك Premium عند صاحب البوت شغّال.',
+                      '✅ Telegram accepted the premium emoji on the button above, so the bot owner\'s Premium works.'),
+    'emoji_test_bad': ('⚠️ تيليغرام رفض الإيموجي البريميوم: {error}\nلازم الحساب اللي عامل البوت بـ @BotFather يكون مشترك بـ Telegram Premium.',
+                       '⚠️ Telegram refused the premium emoji: {error}\nThe account that created the bot in @BotFather needs Telegram Premium.'),
     'emoji_none': ('ابعت الأمر مع إيموجي بريميوم بنفس الرسالة، مثلاً: /emoji ⭐\nالمفاتيح المتاحة: {keys}',
                    'Send the command with premium emoji in the same message, e.g. /emoji ⭐\nAvailable keys: {keys}'),
 }
@@ -225,14 +230,20 @@ def plain_html(text):
     return re.sub(r'<tg-emoji emoji-id="[0-9]+">(.*?)</tg-emoji>', r'\1', text)
 
 
+def refused(error):
+    """Write Telegram's reason to the log, so a hosting platform's logs show why premium emoji fell back."""
+    logging.warning('Telegram refused premium emoji, sending ordinary emoji instead: %s', error)
+
+
 async def send_fancy(bot, chat_id, text, markup, settings, parse_mode='HTML'):
     """Send with premium emoji; if Telegram refuses them, send the ordinary-emoji version instead."""
     try:
         return await bot.send_message(chat_id, text, reply_markup=markup, parse_mode=parse_mode,
                                       link_preview_options={'is_disabled': True})
-    except TelegramBadRequest:
+    except TelegramBadRequest as error:
         if not settings.emoji:
             raise
+        refused(error)
         return await bot.send_message(chat_id, plain_html(text), reply_markup=plain_markup(markup, settings),
                                       parse_mode=parse_mode, link_preview_options={'is_disabled': True})
 
@@ -433,9 +444,10 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
                     explanation=q['explanation'] or None, reply_markup=markup)
         try:
             sent = await bot.send_poll(**poll)
-        except TelegramBadRequest:
+        except TelegramBadRequest as error:
             if not settings.emoji:
                 raise
+            refused(error)
             sent = await bot.send_poll(**dict(poll, reply_markup=plain_markup(markup, settings)))
         p['pos'] += 1
         profile(user)['served'] += 1
@@ -614,7 +626,15 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
             await message.answer(say(user, 'emoji_none', keys=', '.join(f'EMOJI_{k.upper()}' for k in FALLBACK)))
             return
         ids = '\n'.join(f'{html.escape(ch)} <code>{cid}</code>' for ch, cid in found)
-        await message.answer(say(user, 'emoji_ids', ids=ids), parse_mode='HTML')
+        test = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(
+            text='Premium', callback_data='bank', icon_custom_emoji_id=found[0][1], style='success')]])
+        try:
+            await message.answer(say(user, 'emoji_ids', ids=ids), parse_mode='HTML', reply_markup=test)
+        except TelegramBadRequest as error:
+            await message.answer(say(user, 'emoji_ids', ids=ids), parse_mode='HTML')
+            await message.answer(say(user, 'emoji_test_bad', error=error.message))
+        else:
+            await message.answer(say(user, 'emoji_test_ok'))
 
     @dp.poll_answer()
     async def answered(answer):
