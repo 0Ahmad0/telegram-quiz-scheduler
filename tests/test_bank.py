@@ -13,9 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from aiogram.exceptions import TelegramBadRequest
-from aiogram.methods import (AnswerCallbackQuery, AnswerPreCheckoutQuery, GetWebhookInfo, SendInvoice, SendMessage,
+from aiogram.methods import (AnswerCallbackQuery, AnswerPreCheckoutQuery, GetStickerSet, GetWebhookInfo, SendInvoice, SendMessage,
                              SendPoll)
-from aiogram.types import (Chat, Message, MessageEntity, Poll, PollAnswer, PreCheckoutQuery, SuccessfulPayment,
+from aiogram.types import (Chat, Message, MessageEntity, Poll, PollAnswer, PreCheckoutQuery, Sticker, StickerSet, SuccessfulPayment,
                            WebhookInfo)
 
 import bot as B
@@ -35,12 +35,18 @@ class PollSession(FakeSession):
     def __init__(self):
         super().__init__()
         self.webhook = ''
+        self.packs = {}
 
     async def make_request(self, bot, method, timeout=None):
         result = await super().make_request(bot, method, timeout)
         if isinstance(method, SendPoll):
             poll = Poll.model_construct(id=f'poll{len(self.calls)}', question=method.question)
             return result.model_copy(update={'poll': poll})
+        if isinstance(method, GetStickerSet):
+            if method.name not in self.packs:
+                raise TelegramBadRequest(method, 'Bad Request: STICKERSET_INVALID')
+            stickers = [Sticker.model_construct(emoji=e, custom_emoji_id=i) for e, i in self.packs[method.name]]
+            return StickerSet.model_construct(name=method.name, stickers=stickers)
         if isinstance(method, GetWebhookInfo):
             return WebhookInfo(url=self.webhook, has_custom_certificate=False, pending_update_count=0)
         return result
@@ -394,6 +400,33 @@ class PremiumLookTests(unittest.IsolatedAsyncioTestCase):
         text = '/emoji ⭐'
         await h.private(uid=OWNER, text=text, entities=custom(text, ('⭐', ID1)))
         self.assertIn('custom emoji not available', h.last_text())
+        self.assertEqual(h.store.data['emoji_map'], {})
+
+
+class EmojiPackTests(unittest.IsolatedAsyncioTestCase):
+    async def test_pack_link_maps_matching_emoji(self):
+        h = BankHarness()
+        h.session.packs['cool_pack'] = [('🧠', ID1), ('🧠', ID3), ('⭐️', ID2), ('🦄', '777')]
+        await h.private(uid=OWNER, text='/emoji https://t.me/addemoji/cool_pack')
+        self.assertEqual(h.store.data['emoji_map'], {'🧠': ID1, '⭐': ID2})
+        self.assertIn(f'EMOJI_MAP=🧠:{ID1},⭐:{ID2}', h.last_text())
+        await h.private(uid=OWNER, text='/emoji cool_pack')  # a bare name works too
+        self.assertEqual(h.store.data['emoji_map'], {'🧠': ID1, '⭐': ID2})
+
+    async def test_bad_or_useless_pack(self):
+        h = BankHarness()
+        await h.private(uid=OWNER, text='/emoji t.me/addemoji/missing')
+        self.assertIn('STICKERSET_INVALID', h.last_text())
+        h.session.packs['animals'] = [('🦄', '777')]
+        await h.private(uid=OWNER, text='/emoji t.me/addemoji/animals')
+        self.assertIn('animals', h.last_text())
+        self.assertEqual(h.store.data['emoji_map'], {})
+
+    async def test_pack_refused_saves_nothing(self):
+        h = BankHarness()
+        h.session.packs['p'] = [('🧠', ID1)]
+        h.session.fail[SendMessage] = [lambda m: TelegramBadRequest(m, 'custom emoji not available')]
+        await h.private(uid=OWNER, text='/emoji p')
         self.assertEqual(h.store.data['emoji_map'], {})
 
 

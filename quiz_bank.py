@@ -18,6 +18,8 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, LabeledPri
 from premium_emoji import EmojiMap, norm as norm_emoji, parse_map, used_emoji
 from quiz_schedule import code_html
 
+PACK_RE = re.compile(r'(?:https?://)?(?:t\.me/|telegram\.me/)?(?:addemoji/)?([A-Za-z0-9_]{1,64})/?')
+
 BANK_DIR = Path(__file__).resolve().parent / 'question_bank'
 LEVELS = ('easy', 'medium', 'hard', 'expert')
 LEVEL_ICON = {'easy': '🟢', 'medium': '🟡', 'hard': '🟠', 'expert': '🔴'}
@@ -166,10 +168,16 @@ TEXT = {
     'emoji_all': ('🎉 كل إيموجي بالبوت صار إله نسخة بريميوم.', '🎉 Every emoji in the bot has a premium version now.'),
     'emoji_status': ('<b>{e_star} الإيموجي البريميوم</b>\nمفعّل: {count} من {total} إيموجي بيستعملهن البوت.\n\n{missing}\n\n'
                      'ابعت <code>/emoji</code> ومعه إيموجي بريميوم من حساب صاحب البوت (لازم يكون Premium). كل واحد بيحلّ محل '
-                     'الإيموجي العادي اللي بيشبهه بكل البوت. <code>/emoji reset</code> بيرجّعهن عاديين.',
+                     'الإيموجي العادي اللي بيشبهه بكل البوت. أو ابعت <code>/emoji</code> ومعه رابط حزمة إيموجي '
+                     '(https://t.me/addemoji/...) وأنا بختار منها لحالي. <code>/emoji reset</code> بيرجّعهن عاديين.',
                      '<b>{e_star} Premium emoji</b>\nSet: {count} of the {total} emoji the bot uses.\n\n{missing}\n\n'
                      'Send <code>/emoji</code> with premium emoji from the bot owner\'s account (it needs Premium). Each one replaces '
-                     'the matching ordinary emoji everywhere in the bot. <code>/emoji reset</code> turns them back to ordinary.'),
+                     'the matching ordinary emoji everywhere in the bot. Or send <code>/emoji</code> with an emoji pack link '
+                     '(https://t.me/addemoji/...) and the bot picks from it. <code>/emoji reset</code> turns them back to ordinary.'),
+    'emoji_pack_bad': ('⚠️ ما قدرت جيب حزمة الإيموجي «{name}»: {error}\nتأكد من الرابط، لازم يكون متل https://t.me/addemoji/اسم_الحزمة',
+                       '⚠️ Could not get the emoji pack "{name}": {error}\nCheck the link; it should look like https://t.me/addemoji/pack_name'),
+    'emoji_pack_none': ('الحزمة «{name}» فيها {count} إيموجي، بس ولا واحد منهن بيقابل إيموجي بيستعمله البوت. جرّب حزمة تانية.',
+                        'The pack "{name}" has {count} emoji, but none of them stands for an emoji the bot uses. Try another pack.'),
     'emoji_reset': ('رجّعت الإيموجي لعادية، إلا اللي بإعدادات الاستضافة (EMOJI_MAP وEMOJI_*).',
                     'Emoji are ordinary again, except those in the hosting settings (EMOJI_MAP and EMOJI_*).'),
     'stats_more': ('تفاصيل الاختبارات', 'Quiz details'),
@@ -660,8 +668,25 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
         for e in message.entities or ():
             if e.type == 'custom_emoji' and e.custom_emoji_id not in [x[1] for x in found]:
                 found.append((e.extract_from(raw), e.custom_emoji_id))
+        arg = (command.args or '').strip()
+        pack = PACK_RE.fullmatch(arg) if arg and arg.lower() != 'reset' and not found else None
+        if pack:
+            name = pack.group(1)
+            try:
+                stickers = (await message.bot.get_sticker_set(name)).stickers
+            except TelegramBadRequest as error:
+                return await message.answer(say(user, 'emoji_pack_bad', name=name, error=error.message))
+            wanted = {norm_emoji(x): x for x in used_emoji()}
+            taken = set()
+            for s in stickers:
+                key = norm_emoji(s.emoji or '')
+                if s.custom_emoji_id and key in wanted and key not in taken:
+                    taken.add(key)
+                    found.append((wanted[key], s.custom_emoji_id))
+            if not found:
+                return await message.answer(say(user, 'emoji_pack_none', name=name, count=len(stickers)))
         if not found:
-            if (command.args or '').strip().lower() == 'reset':
+            if arg.lower() == 'reset':
                 emoji_map.forget()
                 return await message.answer(say(user, 'emoji_reset'))
             note, _ = emoji_missing(user)
