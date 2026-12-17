@@ -175,7 +175,8 @@ All settings live in the local `.env` file. Restart the bot after changing it.
 | `COURSE_CONTEXT` | | | Short note about your audience or subject (up to 500 characters) added to the AI prompt, e.g. "first-year students, biology chapter 3". |
 | `STARS_PRICE` | | `100` | Price in Telegram Stars to unlock the quiz bank after the free 50 questions. |
 | `PAY_CONTACT` | | developer's Telegram | `https://` link students open to ask you for manual activation. |
-| `EMOJI_<NAME>` | | | Optional premium (custom) emoji id for a button or title, e.g. `EMOJI_BANK=5368324170671202286`. Get ids with `/emoji`. Names: `BANK`, `CPP`, `JAVA`, `PYTHON`, `ALGORITHMS`, `PROBLEM_SOLVING`, `NEXT`, `START`, `SECTIONS`, `RESTART`, `STAR`, `CONTACT`, `REQUEST`, `STATS`, `LOCK`, `TROPHY`, `CHECK`, `BACK`, `GIFT`, `CHART`, `USERS`, `NEW`, `FIRE`. |
+| `EMOJI_MAP` | | | Optional premium emoji for any ordinary emoji the bot uses, as `emoji:id` pairs separated by commas, e.g. `EMOJI_MAP=⭐:5368324170671202286,📅:5368324170671202287`. `/emoji` prints this line for you. |
+| `EMOJI_<NAME>` | | | Optional premium (custom) emoji id for one button emoji, e.g. `EMOJI_BANK=5368324170671202286`. `/emoji` is easier. Names: `BANK`, `CPP`, `JAVA`, `PYTHON`, `ALGORITHMS`, `PROBLEM_SOLVING`, `NEXT`, `START`, `SECTIONS`, `RESTART`, `STAR`, `CONTACT`, `REQUEST`, `STATS`, `LOCK`, `TROPHY`, `CHECK`, `BACK`, `GIFT`, `CHART`, `USERS`, `NEW`, `FIRE`. |
 
 <details>
 <summary>Upgrading from the old fixed-group setup</summary>
@@ -197,7 +198,7 @@ Older versions used `TEST_GROUP_ID`, `COURSE_GROUP_ID` (with `ALLOW_COURSE_PUBLI
 | Private chat | `/quiz` | Opens the programming quiz bank (everyone). |
 | Private chat | `/stats` | Visitor numbers (owners only). |
 | Private chat | `/activate <user id>` / `/deactivate <user id>` | Unlocks or locks the quiz bank for a student (owners only). |
-| Private chat | `/emoji` + premium emoji | Lists the ids of the custom emoji in your message, for `EMOJI_<NAME>` (owners only). |
+| Private chat | `/emoji` + premium emoji | Makes each premium emoji replace the ordinary emoji it stands for, everywhere the bot writes, at once (owners only). `/emoji https://t.me/addemoji/<pack>` takes them from a public premium emoji pack instead, matching each pack emoji to the ordinary emoji it stands for. `/emoji` alone shows which emoji are still ordinary; `/emoji reset` goes back to ordinary emoji. |
 | Private chat | `/paysupport`, `/terms` | Payment help and terms, as Telegram asks of bots that sell with Stars. |
 
 ## 🤖 AI drafting (optional)
@@ -253,7 +254,8 @@ Everyone who opens the bot in private gets **Programming quizzes** on the menu: 
 - Questions come as quiz polls with 4 to 6 close options and the right answer in a different place each time. Code goes first in its own code block. Progress per section and level is saved.
 - **Free limit:** 50 questions in total across all sections. Then the student can pay with **Telegram Stars** (`STARS_PRICE`, unlocked at once) or tap **Ask the developer to activate**, which sends you their id with an **Activate** button. Owners are never limited.
 - **Visitors:** owners see a **Statistics** button with total users, active today and this week, and new today and this week.
-- **Premium look:** buttons use Telegram's colored styles. Set `EMOJI_<NAME>` ids to show premium emoji (the bot's owner account needs Telegram Premium); if Telegram refuses them, the bot falls back to normal emoji by itself.
+- **Quiz details:** under Statistics, **Quiz details** shows for each section how many students started it, how many questions they got and how many they answered right; answers and right answers per level; the average per student; and how many reached the free limit, how many of them were activated, and how many activation requests came in.
+- **Premium look:** buttons use Telegram's colored styles, and every emoji the bot writes (messages, buttons, quiz questions and options) can be premium. From the owner account (it needs Telegram Premium), send `/emoji` followed by the premium emoji you want: each one replaces the ordinary emoji it is based on, straight away and without a redeploy. Or send `/emoji` with the link of any public premium emoji pack (`https://t.me/addemoji/...`) and the bot picks, for every emoji it uses, the first pack emoji made for it. The bot first sends a test button, and saves nothing if Telegram refuses. The choice is kept in `data/`; to keep it after a data reset, put the `EMOJI_MAP` line that `/emoji` prints into your settings. If Telegram ever refuses a message with premium emoji, the bot sends it with ordinary emoji and writes Telegram's reason to the logs. Code blocks are never changed.
 
 The questions live in `question_bank/*.json`. Every code question was run with the real compiler or interpreter and its printed output matched the right option. Read through the concept questions before going live.
 

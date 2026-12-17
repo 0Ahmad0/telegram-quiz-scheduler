@@ -13,12 +13,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from aiogram.exceptions import TelegramBadRequest
-from aiogram.methods import (AnswerCallbackQuery, AnswerPreCheckoutQuery, GetWebhookInfo, SendInvoice, SendMessage,
+from aiogram.methods import (AnswerCallbackQuery, AnswerPreCheckoutQuery, GetStickerSet, GetWebhookInfo, SendInvoice, SendMessage,
                              SendPoll)
-from aiogram.types import (Chat, Message, MessageEntity, Poll, PollAnswer, PreCheckoutQuery, SuccessfulPayment,
+from aiogram.types import (Chat, Message, MessageEntity, Poll, PollAnswer, PreCheckoutQuery, Sticker, StickerSet, SuccessfulPayment,
                            WebhookInfo)
 
 import bot as B
+import premium_emoji as PE
 import quiz_bank as QB
 from quiz_ai import text_units
 from quiz_schedule import code_html
@@ -34,12 +35,18 @@ class PollSession(FakeSession):
     def __init__(self):
         super().__init__()
         self.webhook = ''
+        self.packs = {}
 
     async def make_request(self, bot, method, timeout=None):
         result = await super().make_request(bot, method, timeout)
         if isinstance(method, SendPoll):
             poll = Poll.model_construct(id=f'poll{len(self.calls)}', question=method.question)
             return result.model_copy(update={'poll': poll})
+        if isinstance(method, GetStickerSet):
+            if method.name not in self.packs:
+                raise TelegramBadRequest(method, 'Bad Request: STICKERSET_INVALID')
+            stickers = [Sticker.model_construct(emoji=e, custom_emoji_id=i) for e, i in self.packs[method.name]]
+            return StickerSet.model_construct(name=method.name, stickers=stickers)
         if isinstance(method, GetWebhookInfo):
             return WebhookInfo(url=self.webhook, has_custom_certificate=False, pending_update_count=0)
         return result
@@ -54,6 +61,7 @@ class BankHarness(Harness):
         clock = lambda: datetime(*self.day, 9, 0, tzinfo=ZONE).timestamp()
         self.dp = B.build_dispatcher({OWNER}, self.store, None, ZONE, asyncio.Lock(), clock=clock,
                                      bot_username='quiz_bot', bank_settings=settings, bank=bank)
+        self.session.middleware(PE.PremiumEmoji(self.dp['emoji_map']))
 
     def polls(self):
         return self.session.sent(SendPoll)
@@ -287,36 +295,162 @@ class BankFlowTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('50', h.last_text())
 
 
+ID1, ID2, ID3 = '5368324170671202286', '5368324170671202287', '5368324170671202288'
+
+
+def custom(text, *pairs):
+    """Entities for premium emoji inside text: pairs of (emoji, id)."""
+    out = []
+    for emoji, cid in pairs:
+        start = text.index(emoji)
+        out.append(MessageEntity(type='custom_emoji', offset=text_units(text[:start]), length=text_units(emoji),
+                                 custom_emoji_id=cid))
+    return out
+
+
 class PremiumLookTests(unittest.IsolatedAsyncioTestCase):
     def test_settings_from_env(self):
-        s = QB.BankSettings.from_env({'STARS_PRICE': '250', 'EMOJI_BANK': '5368324170671202286'}, 'https://t.me/x')
+        s = QB.BankSettings.from_env({'STARS_PRICE': '250', 'EMOJI_BANK': ID1, 'EMOJI_MAP': '⭐:' + ID2 + ', 📅 : ' + ID3},
+                                     'https://t.me/x')
         self.assertEqual((s.price, s.contact), (250, 'https://t.me/x'))
+        self.assertEqual(s.premium_ids(), {'🧠': ID1, '⭐': ID2, '📅': ID3})
         b = s.button('bank', 'Quizzes', 'bank', 'success')
-        self.assertEqual((b.icon_custom_emoji_id, b.text, b.style), ('5368324170671202286', 'Quizzes', 'success'))
-        self.assertEqual(s.button('cpp', 'C++', 'bs:cpp').text, '💠 C++')
-        for bad in ({'STARS_PRICE': '0'}, {'STARS_PRICE': '1.5'}, {'EMOJI_BANK': 'abc'}, {'PAY_CONTACT': 'http://x'}):
+        self.assertEqual((b.text, b.style, b.icon_custom_emoji_id), ('🧠 Quizzes', 'success', None))
+        for bad in ({'STARS_PRICE': '0'}, {'STARS_PRICE': '1.5'}, {'EMOJI_BANK': 'abc'}, {'PAY_CONTACT': 'http://x'},
+                    {'EMOJI_MAP': '⭐'}, {'EMOJI_MAP': ':123456'}):
             with self.assertRaises(ValueError):
                 QB.BankSettings.from_env(bad, 'https://t.me/x')
 
-    async def test_refused_icons_fall_back_to_plain_emoji(self):
-        settings = QB.BankSettings(emoji={'bank': '5368324170671202286', 'cpp': '5368324170671202287'})
-        h = BankHarness(settings=settings)
-        h.session.fail[SendMessage] = [lambda m: TelegramBadRequest(m, 'custom emoji not allowed')]
+    def test_every_emoji_in_the_bot_is_listed(self):
+        used = PE.used_emoji()
+        for emoji in ('🧠', '🟢', '🔴', '🏆', '📅', '✅', '⚠️'):
+            self.assertIn(emoji, used)
+        self.assertEqual(len(used), len({PE.norm(x) for x in used}))
+
+    async def test_messages_and_buttons_turn_premium(self):
+        h = BankHarness(settings=QB.BankSettings(emoji={'bank': ID1, 'cpp': ID2}))
         await h.press('bank', uid=STRANGER)
         sent = h.session.sent()[-1]
-        self.assertNotIn('tg-emoji', sent.text)
-        first = sent.reply_markup.inline_keyboard[0][0]
-        self.assertIsNone(first.icon_custom_emoji_id)
-        self.assertTrue(first.text.startswith('💠 '))
+        self.assertIn(f'<tg-emoji emoji-id="{ID1}">🧠</tg-emoji>', sent.text)
+        cpp = sent.reply_markup.inline_keyboard[0][0]
+        self.assertEqual(cpp.icon_custom_emoji_id, ID2)
+        self.assertTrue(cpp.text.startswith('C++'))
+        java = sent.reply_markup.inline_keyboard[1][0]
+        self.assertTrue(java.text.startswith('☕ '))  # no id for it: stays ordinary
+        self.assertIsNone(java.icon_custom_emoji_id)
 
-    async def test_emoji_ids_for_owner(self):
+    async def test_plain_text_gets_entities_at_the_right_place(self):
         h = BankHarness()
-        text = '/emoji ⭐'
-        entity = MessageEntity(type='custom_emoji', offset=7, length=1, custom_emoji_id='5368324170671202286')
-        await h.private(uid=OWNER, text=text, entities=[entity])
-        self.assertIn('<code>5368324170671202286</code>', h.last_text())
+        await h.private(uid=OWNER, text='/emoji 🧠 ✅', entities=custom('/emoji 🧠 ✅', ('🧠', ID1), ('✅', ID2)))
+        await h.text('/start', uid=STRANGER)
+        menu = h.session.sent()[-1]
+        self.assertIsNone(menu.parse_mode)
+        for e in menu.entities or ():
+            self.assertEqual(e.type, 'custom_emoji')
+        bank_button = menu.reply_markup.inline_keyboard[0][0]
+        self.assertEqual(bank_button.icon_custom_emoji_id, ID1)
+        text = 'a ✅ b 🧠'
+        ents = PE.EmojiMap({'✅': ID2, '🧠': ID1}).entities(text)
+        self.assertEqual([(e.offset, e.length, e.custom_emoji_id) for e in ents], [(2, 1, ID2), (6, 2, ID1)])
+
+    def test_code_and_tags_are_left_alone(self):
+        m = PE.EmojiMap({'🧠': ID1, '➡️': ID2})
+        out = m.html('<b>🧠 hi</b> <pre><code>s = "🧠"</code></pre> ➡ <a href="x">➡️</a>')
+        self.assertEqual(out.count('<tg-emoji'), 3)
+        self.assertIn('<pre><code>s = "🧠"</code></pre>', out)
+        self.assertEqual(m.html(out), out)  # already premium: unchanged
+
+    async def test_polls_turn_premium(self):
+        h = BankHarness()
+        h.dp['emoji_map'].remember([('🟢', ID1), ('🟡', ID1), ('🟠', ID1), ('🔴', ID1), ('➡️', ID2)])
+        await h.press('bq:cpp', uid=STRANGER)
+        poll = h.polls()[-1]
+        self.assertEqual(poll.question_entities[0].custom_emoji_id, ID1)
+        self.assertEqual(poll.reply_markup.inline_keyboard[0][0].icon_custom_emoji_id, ID2)
+
+    async def test_refused_premium_falls_back_and_is_logged(self):
+        h = BankHarness(settings=QB.BankSettings(emoji={'bank': ID1}))
+        h.session.fail[SendMessage] = [lambda m: TelegramBadRequest(m, 'custom emoji not allowed')]
+        with self.assertLogs(level='WARNING') as logs:
+            await h.press('bank', uid=STRANGER)
+        self.assertIn('custom emoji not allowed', logs.output[0])
+        sent = h.session.sent()[-1]
+        self.assertNotIn('tg-emoji', sent.text)
+        self.assertTrue(sent.reply_markup.inline_keyboard[0][0].text.startswith('💠 '))
+
+    async def test_emoji_command_saves_and_reports(self):
+        h = BankHarness()
+        text = '/emoji 🧠 ⭐'
+        await h.private(uid=OWNER, text=text, entities=custom(text, ('🧠', ID1), ('⭐', ID2)))
+        probe, saved = h.session.sent()[-2:]
+        self.assertEqual(probe.reply_markup.inline_keyboard[0][0].icon_custom_emoji_id, ID1)
+        self.assertEqual(h.store.data['emoji_map'], {'🧠': ID1, '⭐': ID2})
+        self.assertIn(f'EMOJI_MAP=🧠:{ID1},⭐:{ID2}', saved.text)
+        self.assertIn('🔴', saved.text)  # still ordinary, listed
         await h.private(uid=OWNER, text='/emoji')
-        self.assertIn('EMOJI_BANK', h.last_text())
+        self.assertIn('2 ', h.last_text())
+        await h.private(uid=OWNER, text='/emoji reset')
+        self.assertEqual(h.store.data['emoji_map'], {})
+        await h.private(uid=STRANGER, text=text, entities=custom(text, ('🧠', ID1)))
+        self.assertEqual(h.store.data['emoji_map'], {})  # not an owner
+
+    async def test_emoji_command_refused_saves_nothing(self):
+        h = BankHarness()
+        h.session.fail[SendMessage] = [lambda m: TelegramBadRequest(m, 'Bad Request: custom emoji not available')]
+        text = '/emoji ⭐'
+        await h.private(uid=OWNER, text=text, entities=custom(text, ('⭐', ID1)))
+        self.assertIn('custom emoji not available', h.last_text())
+        self.assertEqual(h.store.data['emoji_map'], {})
+
+
+class EmojiPackTests(unittest.IsolatedAsyncioTestCase):
+    async def test_pack_link_maps_matching_emoji(self):
+        h = BankHarness()
+        h.session.packs['cool_pack'] = [('🧠', ID1), ('🧠', ID3), ('⭐️', ID2), ('🦄', '777')]
+        await h.private(uid=OWNER, text='/emoji https://t.me/addemoji/cool_pack')
+        self.assertEqual(h.store.data['emoji_map'], {'🧠': ID1, '⭐': ID2})
+        self.assertIn(f'EMOJI_MAP=🧠:{ID1},⭐:{ID2}', h.last_text())
+        await h.private(uid=OWNER, text='/emoji cool_pack')  # a bare name works too
+        self.assertEqual(h.store.data['emoji_map'], {'🧠': ID1, '⭐': ID2})
+
+    async def test_bad_or_useless_pack(self):
+        h = BankHarness()
+        await h.private(uid=OWNER, text='/emoji t.me/addemoji/missing')
+        self.assertIn('STICKERSET_INVALID', h.last_text())
+        h.session.packs['animals'] = [('🦄', '777')]
+        await h.private(uid=OWNER, text='/emoji t.me/addemoji/animals')
+        self.assertIn('animals', h.last_text())
+        self.assertEqual(h.store.data['emoji_map'], {})
+
+    async def test_pack_refused_saves_nothing(self):
+        h = BankHarness()
+        h.session.packs['p'] = [('🧠', ID1)]
+        h.session.fail[SendMessage] = [lambda m: TelegramBadRequest(m, 'custom emoji not available')]
+        await h.private(uid=OWNER, text='/emoji p')
+        self.assertEqual(h.store.data['emoji_map'], {})
+
+
+class BankStatsTests(unittest.IsolatedAsyncioTestCase):
+    async def test_quiz_details_for_owner(self):
+        h = BankHarness()
+        await h.press('bq:cpp', uid=STRANGER)
+        poll = h.polls()[-1]
+        await h.answer(f'poll{h.session.calls.index(poll) + 1}', poll.correct_option_ids[0])
+        await h.press('bq:cpp', uid=STRANGER)
+        await h.press('bq:java', uid=OTHER)
+        h.store.data['bank'][str(OTHER)]['served'] = QB.FREE_LIMIT
+        h.store.data['premium'][str(OTHER)] = {'via': 'manual'}
+        await h.press('stats')
+        self.assertIn('stats:bank', h.buttons())
+        await h.press('stats:bank', uid=STRANGER)
+        self.assertNotIn('C++', h.last_text())
+        await h.press('stats:bank')
+        text = h.last_text()
+        self.assertIn('C++:</b> 1 طالب، 2 سؤال، صح 100%', text)
+        self.assertIn('Java:</b> 1 طالب، 1 سؤال، صح 0%', text)
+        self.assertIn('أجوبة:</b> 1، صح 100%', text)
+        self.assertIn('وصلوا لآخر سؤال مجاني:</b> 1', text)
+        self.assertIn('منهم فعّلوا:</b> 1', text)
 
 
 class GroupSilenceTests(unittest.IsolatedAsyncioTestCase):
