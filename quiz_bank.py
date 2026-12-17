@@ -15,6 +15,7 @@ from aiogram.exceptions import TelegramAPIError, TelegramBadRequest
 from aiogram.filters import Command, CommandObject
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, LabeledPrice, Message
 
+from premium_emoji import EmojiMap, norm as norm_emoji, parse_map, used_emoji
 from quiz_schedule import code_html
 
 BANK_DIR = Path(__file__).resolve().parent / 'question_bank'
@@ -154,22 +155,52 @@ TEXT = {
               'there is no subscription or repeat charge.\n'
               '• The questions are for learning and practice, not an official certificate.\n'
               '• For any payment problem use /paysupport.'),
-    'emoji_ids': ('معرّفات الإيموجي البريميوم:\n{ids}\n\nحطّ المعرّف بملف .env مكان المفتاح المناسب، مثلاً EMOJI_BANK=المعرّف، وبعدين أعد تشغيل البوت.',
-                  'Premium emoji ids:\n{ids}\n\nPut an id in .env under the matching key, e.g. EMOJI_BANK=the_id, then restart the bot.'),
-    'emoji_test_ok': ('✅ تيليغرام قبل الإيموجي البريميوم على الزر فوق، يعني اشتراك Premium عند صاحب البوت شغّال.',
-                      '✅ Telegram accepted the premium emoji on the button above, so the bot owner\'s Premium works.'),
-    'emoji_test_bad': ('⚠️ تيليغرام رفض الإيموجي البريميوم: {error}\nلازم الحساب اللي عامل البوت بـ @BotFather يكون مشترك بـ Telegram Premium.',
-                       '⚠️ Telegram refused the premium emoji: {error}\nThe account that created the bot in @BotFather needs Telegram Premium.'),
-    'emoji_none': ('ابعت الأمر مع إيموجي بريميوم بنفس الرسالة، مثلاً: /emoji ⭐\nالمفاتيح المتاحة: {keys}',
-                   'Send the command with premium emoji in the same message, e.g. /emoji ⭐\nAvailable keys: {keys}'),
+    'emoji_test_bad': ('⚠️ تيليغرام رفض الإيموجي البريميوم: {error}\nلازم الحساب اللي عامل البوت بـ @BotFather يكون مشترك بـ Telegram Premium. ما حفظت شي.',
+                       '⚠️ Telegram refused the premium emoji: {error}\nThe account that created the bot in @BotFather needs Telegram Premium. Nothing was saved.'),
+    'emoji_saved': ('{e_check} <b>حفظت {count} إيموجي بريميوم</b>، وصار البوت يستعملهن بكل الرسائل والأزرار والاختبارات:\n{saved}\n\n{missing}\n\n'
+                    'لتضل محفوظة حتى لو انمسحت بيانات الاستضافة، حط هالسطر بإعداداتها:\n<code>EMOJI_MAP={line}</code>',
+                    '{e_check} <b>Saved {count} premium emoji</b>. The bot now uses them in every message, button and quiz:\n{saved}\n\n{missing}\n\n'
+                    'To keep them if the hosting data is reset, add this line to its settings:\n<code>EMOJI_MAP={line}</code>'),
+    'emoji_missing': ('<b>لسا عادية ({count}):</b> {list}\nابعت /emoji مع النسخة البريميوم منهن.',
+                      '<b>Still ordinary ({count}):</b> {list}\nSend /emoji with premium versions of them.'),
+    'emoji_all': ('🎉 كل إيموجي بالبوت صار إله نسخة بريميوم.', '🎉 Every emoji in the bot has a premium version now.'),
+    'emoji_status': ('<b>{e_star} الإيموجي البريميوم</b>\nمفعّل: {count} من {total} إيموجي بيستعملهن البوت.\n\n{missing}\n\n'
+                     'ابعت <code>/emoji</code> ومعه إيموجي بريميوم من حساب صاحب البوت (لازم يكون Premium). كل واحد بيحلّ محل '
+                     'الإيموجي العادي اللي بيشبهه بكل البوت. <code>/emoji reset</code> بيرجّعهن عاديين.',
+                     '<b>{e_star} Premium emoji</b>\nSet: {count} of the {total} emoji the bot uses.\n\n{missing}\n\n'
+                     'Send <code>/emoji</code> with premium emoji from the bot owner\'s account (it needs Premium). Each one replaces '
+                     'the matching ordinary emoji everywhere in the bot. <code>/emoji reset</code> turns them back to ordinary.'),
+    'emoji_reset': ('رجّعت الإيموجي لعادية، إلا اللي بإعدادات الاستضافة (EMOJI_MAP وEMOJI_*).',
+                    'Emoji are ordinary again, except those in the hosting settings (EMOJI_MAP and EMOJI_*).'),
+    'stats_more': ('تفاصيل الاختبارات', 'Quiz details'),
+    'stats_bank': ('<b>{e_chart} تفاصيل الاختبارات</b>\n\n{sections}\n\n<b>حسب الصعوبة:</b>\n{levels}\n\n'
+                   '✍️ <b>أجوبة:</b> {answered}، صح {pct}%\n'
+                   '{e_users} <b>معدّل الأجوبة لكل طالب:</b> {avg}\n'
+                   '{e_lock} <b>وصلوا لآخر سؤال مجاني:</b> {limit}\n'
+                   '{e_star} <b>منهم فعّلوا:</b> {converted}\n'
+                   '{e_request} <b>طلبوا تفعيل يدوي:</b> {requests}',
+                   '<b>{e_chart} Quiz details</b>\n\n{sections}\n\n<b>By difficulty:</b>\n{levels}\n\n'
+                   '✍️ <b>Answers:</b> {answered}, {pct}% right\n'
+                   '{e_users} <b>Average answers per student:</b> {avg}\n'
+                   '{e_lock} <b>Reached the last free question:</b> {limit}\n'
+                   '{e_star} <b>Of them unlocked:</b> {converted}\n'
+                   '{e_request} <b>Asked for manual activation:</b> {requests}'),
+    'stats_section': ('{icon} <b>{name}:</b> {started} طالب، {served} سؤال، صح {pct}%',
+                      '{icon} <b>{name}:</b> {started} students, {served} questions, {pct}% right'),
+    'stats_level': ('{icon} {name}: {answered} جواب، صح {pct}%', '{icon} {name}: {answered} answers, {pct}% right'),
 }
 
 
 class BankSettings:
-    def __init__(self, price=DEFAULT_STARS_PRICE, contact='https://t.me/Ahmad_Alhariri', emoji=None):
+    def __init__(self, price=DEFAULT_STARS_PRICE, contact='https://t.me/Ahmad_Alhariri', emoji=None, extra=None):
         self.price = price
         self.contact = contact
         self.emoji = {k: v for k, v in (emoji or {}).items() if k in FALLBACK and v}
+        self.extra = dict(extra or {})  # EMOJI_MAP: ordinary emoji -> premium id
+
+    def premium_ids(self):
+        """Ordinary emoji -> premium id from the settings (EMOJI_<NAME> and EMOJI_MAP)."""
+        return {**{FALLBACK[k]: v for k, v in self.emoji.items()}, **self.extra}
 
     @classmethod
     def from_env(cls, env, contact):
@@ -186,20 +217,16 @@ class BankSettings:
                 if not re.fullmatch(r'[0-9]{5,25}', value):
                     raise ValueError(f'EMOJI_{key.upper()} must be a custom emoji id (digits only)')
                 emoji[key] = value
-        return cls(int(raw) if raw else DEFAULT_STARS_PRICE, link, emoji)
+        return cls(int(raw) if raw else DEFAULT_STARS_PRICE, link, emoji, parse_map(env.get('EMOJI_MAP')))
 
     def e(self, key):
-        """Emoji for message text (HTML): premium if configured, else the ordinary one."""
-        if key in self.emoji:
-            return f'<tg-emoji emoji-id="{self.emoji[key]}">{FALLBACK[key]}</tg-emoji>'
+        """Emoji for message text. It turns premium on the way out (premium_emoji.PremiumEmoji)."""
         return FALLBACK[key]
 
     def button(self, key, text, data, style=None):
-        """A button with a premium icon when configured, otherwise the ordinary emoji in its text."""
+        """A colored button that starts with its emoji; a premium id for that emoji makes it the button's icon."""
         args = dict(style=style)
-        if key and key in self.emoji:
-            args['icon_custom_emoji_id'] = self.emoji[key]
-        elif key:
+        if key:
             text = f'{FALLBACK[key]} {text}'
         if data.startswith('https://'):
             return InlineKeyboardButton(text=text, url=data, **args)
@@ -209,43 +236,14 @@ class BankSettings:
         return {f'e_{k}': self.e(k) for k in FALLBACK}
 
 
-def plain_markup(markup, settings):
-    """Same keyboard with premium icons turned back into ordinary emoji (if Telegram refuses the icons)."""
-    if markup is None or not settings.emoji:
-        return markup
-    back = {v: FALLBACK[k] for k, v in settings.emoji.items()}
-    rows = []
-    for row in markup.inline_keyboard:
-        out = []
-        for b in row:
-            if b.icon_custom_emoji_id:
-                b = b.model_copy(update=dict(icon_custom_emoji_id=None,
-                                             text=f'{back.get(b.icon_custom_emoji_id, "")} {b.text}'.strip()))
-            out.append(b)
-        rows.append(out)
-    return InlineKeyboardMarkup(inline_keyboard=rows)
-
-
 def plain_html(text):
     return re.sub(r'<tg-emoji emoji-id="[0-9]+">(.*?)</tg-emoji>', r'\1', text)
 
 
-def refused(error):
-    """Write Telegram's reason to the log, so a hosting platform's logs show why premium emoji fell back."""
-    logging.warning('Telegram refused premium emoji, sending ordinary emoji instead: %s', error)
-
-
-async def send_fancy(bot, chat_id, text, markup, settings, parse_mode='HTML'):
-    """Send with premium emoji; if Telegram refuses them, send the ordinary-emoji version instead."""
-    try:
-        return await bot.send_message(chat_id, text, reply_markup=markup, parse_mode=parse_mode,
-                                      link_preview_options={'is_disabled': True})
-    except TelegramBadRequest as error:
-        if not settings.emoji:
-            raise
-        refused(error)
-        return await bot.send_message(chat_id, plain_html(text), reply_markup=plain_markup(markup, settings),
-                                      parse_mode=parse_mode, link_preview_options={'is_disabled': True})
+async def send_fancy(bot, chat_id, text, markup, settings=None, parse_mode='HTML'):
+    """Send an HTML message without a link preview (premium emoji are added on the way out)."""
+    return await bot.send_message(chat_id, text, reply_markup=markup, parse_mode=parse_mode,
+                                  link_preview_options={'is_disabled': True})
 
 
 def load_bank(folder=BANK_DIR):
@@ -316,8 +314,9 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
     total_all = sum(len(v) for v in bank.values())
     zone = zone or ZoneInfo('Asia/Damascus')
     clock = clock or (lambda: datetime.now().timestamp())
-    for key in ('visitors', 'bank', 'bank_polls', 'premium', 'payments', 'pay_requests'):
+    for key in ('visitors', 'bank', 'bank_polls', 'premium', 'payments', 'pay_requests', 'emoji_map'):
         store.data.setdefault(key, {} if key != 'payments' else [])
+    emoji_map = EmojiMap(settings.premium_ids(), store)
     router = Router(name='bank')
     router.message.filter(F.chat.type == 'private')
     router.callback_query.filter(F.message.chat.type == 'private')
@@ -442,13 +441,7 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
                     question=header(section, p['pos'] + 1, len(items), q['level'], lang(user)) + '\n\n' + q['question'],
                     options=[{'text': x} for x in q['options']], correct_option_ids=[q['correct']],
                     explanation=q['explanation'] or None, reply_markup=markup)
-        try:
-            sent = await bot.send_poll(**poll)
-        except TelegramBadRequest as error:
-            if not settings.emoji:
-                raise
-            refused(error)
-            sent = await bot.send_poll(**dict(poll, reply_markup=plain_markup(markup, settings)))
+        sent = await bot.send_poll(**poll)
         p['pos'] += 1
         profile(user)['served'] += 1
         polls = store.data['bank_polls']
@@ -475,7 +468,7 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
 
     BANK_DATA = {'bank', 'stats', 'buy', 'payreq'}
 
-    @router.callback_query(F.data.func(lambda d: d in BANK_DATA or (d or '').startswith(('bs:', 'bq:', 'br:', 'bry:', 'act:'))))
+    @router.callback_query(F.data.func(lambda d: d in BANK_DATA or (d or '').startswith(('bs:', 'bq:', 'br:', 'bry:', 'act:', 'stats:'))))
     async def bank_callback(cb, bot: Bot):
         user, data = cb.from_user.id, cb.data
         kind, _, arg = data.partition(':')
@@ -531,7 +524,7 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
             await activate(bot, int(arg), user)
             await send_fancy(bot, user, say(user, 'activated_owner', uid=arg), None, settings)
         elif kind == 'stats':
-            await show(bot, user, stats_view(user))
+            await show(bot, user, bank_stats_view(user) if arg == 'bank' else stats_view(user))
 
     def stats_view(user):
         s = visitor_stats(store.data['visitors'], today())
@@ -541,8 +534,46 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
                    premium=len(store.data['premium']), by_stars=sum(p.get('via') == 'stars' for p in premium),
                    by_hand=sum(p.get('via') == 'manual' for p in premium),
                    stars=sum(x.get('amount', 0) for x in store.data['payments']))
-        rows = [[settings.button('restart', say(user, 'refresh'), 'stats')],
+        rows = [[settings.button('chart', say(user, 'stats_more'), 'stats:bank', 'primary')],
+                [settings.button('restart', say(user, 'refresh'), 'stats')],
                 [settings.button('back', say(user, 'back_menu'), 'menu')]]
+        return text, InlineKeyboardMarkup(inline_keyboard=rows)
+
+    def bank_stats_view(user):
+        """Owners: how the quiz bank is used, per section and per level, and how many reach the paywall."""
+        en = lang(user) == 'en'
+        people = store.data['bank']
+        level_sum = {lv: [0, 0] for lv in LEVELS}
+        lines = []
+        for section in SECTIONS:
+            started = served = 0
+            answered = right = 0
+            for p in people.values():
+                sp = p['sections'].get(section)
+                if not sp or not sp.get('pos'):
+                    continue
+                started += 1
+                served += sp['pos']
+                for lv, (a, r) in sp['levels'].items():
+                    answered += a
+                    right += r
+                    if lv in level_sum:
+                        level_sum[lv][0] += a
+                        level_sum[lv][1] += r
+            lines.append(say(user, 'stats_section', icon=settings.e(section), name=SECTIONS[section][en],
+                             started=started, served=served, pct=pct(right, answered)))
+        levels = '\n'.join(say(user, 'stats_level', icon=LEVEL_ICON[lv], name=LEVEL_NAME[lv][en],
+                                answered=a, pct=pct(r, a)) for lv, (a, r) in level_sum.items())
+        answered = sum(a for a, _ in level_sum.values())
+        right = sum(r for _, r in level_sum.values())
+        reached = [uid for uid, p in people.items() if p['served'] >= FREE_LIMIT and int(uid) not in owner_ids]
+        text = say(user, 'stats_bank', sections='\n'.join(lines), levels=levels, answered=answered,
+                   pct=pct(right, answered), avg=round(answered / len(people), 1) if people else 0,
+                   limit=len(reached), converted=sum(uid in store.data['premium'] for uid in reached),
+                   requests=len(store.data['pay_requests']))
+        rows = [[settings.button('restart', say(user, 'refresh'), 'stats:bank')],
+                [settings.button('stats', say(user, 'menu_stats'), 'stats'),
+                 settings.button('back', say(user, 'back_menu'), 'menu')]]
         return text, InlineKeyboardMarkup(inline_keyboard=rows)
 
     @router.pre_checkout_query()
@@ -611,9 +642,16 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
         user = message.from_user.id
         await message.answer(plain_html(say(user, 'terms', limit=FREE_LIMIT, price=settings.price)), parse_mode='HTML')
 
+    def emoji_missing(user):
+        table = emoji_map.table()
+        missing = [x for x in used_emoji() if norm_emoji(x) not in table]
+        if not missing:
+            return say(user, 'emoji_all'), missing
+        return say(user, 'emoji_missing', count=len(missing), list=' '.join(missing)), missing
+
     @router.message(Command('emoji'))
-    async def emoji_ids(message: Message):
-        """Owners send /emoji with premium emoji; the bot answers with their ids for .env."""
+    async def emoji_cmd(message: Message, command: CommandObject):
+        """Owners send /emoji with premium emoji: each replaces the matching ordinary emoji everywhere."""
         user = message.from_user.id
         if user not in owner_ids:
             return await bank_home(message, message.bot)
@@ -623,18 +661,27 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
             if e.type == 'custom_emoji' and e.custom_emoji_id not in [x[1] for x in found]:
                 found.append((e.extract_from(raw), e.custom_emoji_id))
         if not found:
-            await message.answer(say(user, 'emoji_none', keys=', '.join(f'EMOJI_{k.upper()}' for k in FALLBACK)))
+            if (command.args or '').strip().lower() == 'reset':
+                emoji_map.forget()
+                return await message.answer(say(user, 'emoji_reset'))
+            note, _ = emoji_missing(user)
+            total = len(used_emoji())
+            await message.answer(say(user, 'emoji_status', count=total - len(_), total=total, missing=note),
+                                 parse_mode='HTML')
             return
-        ids = '\n'.join(f'{html.escape(ch)} <code>{cid}</code>' for ch, cid in found)
         test = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(
             text='Premium', callback_data='bank', icon_custom_emoji_id=found[0][1], style='success')]])
         try:
-            await message.answer(say(user, 'emoji_ids', ids=ids), parse_mode='HTML', reply_markup=test)
+            await message.answer('🧪', reply_markup=test)
         except TelegramBadRequest as error:
-            await message.answer(say(user, 'emoji_ids', ids=ids), parse_mode='HTML')
             await message.answer(say(user, 'emoji_test_bad', error=error.message))
-        else:
-            await message.answer(say(user, 'emoji_test_ok'))
+            return
+        emoji_map.remember(found)
+        saved = ' '.join(html.escape(ch) for ch, _ in found)
+        line = ','.join(f'{norm_emoji(k)}:{v}' for k, v in emoji_map.saved.items())
+        note, _ = emoji_missing(user)
+        await message.answer(say(user, 'emoji_saved', count=len(found), saved=saved, missing=note, line=html.escape(line)),
+                             parse_mode='HTML')
 
     @dp.poll_answer()
     async def answered(answer):
@@ -658,4 +705,5 @@ def setup_bank(dp, store, owner_ids, settings=None, clock=None, zone=None, bank=
 
     router.menu_rows = menu_rows
     router.settings = settings
+    router.emoji_map = emoji_map
     return router

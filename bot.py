@@ -17,7 +17,8 @@ from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import ChatMemberUpdated, ErrorEvent, InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.utils.token import TokenValidationError
 
-from quiz_bank import BankSettings, plain_markup, setup_bank
+from premium_emoji import PremiumEmoji
+from quiz_bank import BankSettings, setup_bank
 from quiz_ai import (HISTORY_TURNS, LIMITS, AISetup, GenerationError, clean_code, clean_options, clean_text, make_ai,
                      split_code, split_options, text_units)
 from quiz_schedule import (MAX_BATCH, REFUSED, SLOTS, code_html, display_time, forget_target, group_ok, make_plan, migrate,
@@ -550,16 +551,9 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
         await tell(message.bot, user, note, top)
 
     async def tell(sender, user, note='', top=()):
-        """The menu, sent to the user's private chat. Premium icons fall back to ordinary emoji if refused."""
+        """The menu, sent to the user's private chat."""
         text, markup = menu_view(user, note, top)
-        try:
-            await sender.send_message(user, text, reply_markup=markup, link_preview_options={'is_disabled': True})
-        except TelegramBadRequest as error:
-            if not bank_router.settings.emoji:
-                raise
-            logging.warning('Telegram refused premium emoji in the menu, sending ordinary emoji instead: %s', error)
-            await sender.send_message(user, text, reply_markup=plain_markup(markup, bank_router.settings),
-                                      link_preview_options={'is_disabled': True})
+        await sender.send_message(user, text, reply_markup=markup, link_preview_options={'is_disabled': True})
 
     def quiz_text(d, user=None, inline_code=False):
         parts = [d['question']]
@@ -1387,6 +1381,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
     dp['background'] = background
     dp['report'] = report
     dp['startup_report'] = startup_report
+    dp['emoji_map'] = bank_router.emoji_map
     return dp
 
 
@@ -1454,6 +1449,7 @@ async def run(env):
                 changed = restore(store, time())
                 dp = build_dispatcher(owners, store, ai, zone, lock, bot_username=me.username or 'your_bot',
                                       bank_settings=bank_settings)
+                bot.session.middleware(PremiumEmoji(dp['emoji_map']))
                 await dp['startup_report'](bot, changed)
 
                 async def run_queue():
@@ -1462,10 +1458,10 @@ async def run(env):
                                        report=lambda item: dp['report'](bot, item))
                         await asyncio.sleep(1)
                 print(f'@{me.username} is running. Press Ctrl+C to stop.', flush=True)
-                count = len(bank_settings.emoji)
-                print(f'Premium emoji: {count} set from EMOJI_* settings.' if count else
-                      'Premium emoji: none set, so buttons use ordinary emoji. Send /emoji with premium emoji to the '
-                      'bot to get ids, put them in EMOJI_* settings, and restart.', flush=True)
+                count = len(dp['emoji_map'].table())
+                print(f'Premium emoji: {count} set.' if count else
+                      'Premium emoji: none set, so the bot uses ordinary emoji. Send /emoji to the bot from the '
+                      'owner account with the premium emoji you want.', flush=True)
                 worker = asyncio.create_task(run_queue())
                 # handle_as_tasks stays False (ordered, simple state); slow AI calls run as background tasks instead.
                 poller = asyncio.create_task(dp.start_polling(bot, close_bot_session=False, handle_as_tasks=False))
