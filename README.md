@@ -193,7 +193,7 @@ Older versions used `TEST_GROUP_ID`, `COURSE_GROUP_ID` (with `ALLOW_COURSE_PUBLI
 | Private chat | `/menu` or `/help` | Opens the main menu with the help text. Any other text with no step waiting also brings the menu back. |
 | Group | `/start@your_bot` or `/menu@your_bot` | Opens the menu in the owner's private chat; nothing is posted in the group. |
 | Group | `/register@your_bot` | Adds a group the bot was already in before this version. Send it from an owner account. |
-| Forum topic | `/here@your_bot [name]` | Adds an existing topic to the list. Send it inside the topic. New topics are picked up on their own. |
+| Forum topic | `/here@your_bot [name]` | Adds an existing topic to the list under its real name (read from the topic itself), or under `[name]` if you give one. Send it inside the topic. New topics are picked up on their own, and a listed topic still shown as a number gets its name from the next message posted in it. |
 | Private chat | `/quiz` | Opens the programming quiz bank (everyone). |
 | Private chat | `/stats` | Visitor numbers (owners only). |
 | Private chat | `/activate <user id>` / `/deactivate <user id>` | Unlocks or locks the quiz bank for a student (owners only). |
@@ -310,7 +310,7 @@ telegram-quiz-scheduler/
 4. جرّب `python -m unittest discover -s tests -v`، وبعدين حط `MOCK_TELEGRAM=false` وشغّل `python bot.py`.
 5. ضيف البوت لغروب من حسابك (عضو عادي بيكفي، بس لازم الغروب يسمح بالتصويتات)، وابعت `/start` بالخاص وابدأ.
 
-غروب كان فيه البوت من قبل: ابعت فيه `/register@اسم_بوتك`. موضوع قديم: ادخل عليه وابعت `/here@اسم_بوتك`.
+غروب كان فيه البوت من قبل: ابعت فيه `/register@اسم_بوتك`. موضوع قديم أو طالع برقم: ادخل عليه وابعت `/here@اسم_بوتك` وبيطلع باسمه، أو `/here@اسم_بوتك الاسم` لتسمّيه بإيدك.
 
 **وقت النشر:** خلي الكمبيوتر صاحي ومتصل والبوت شغّال. الموعد اللي بيفوت ما بينبعت تلقائياً، وفيك ترجّعه لقائمة الجدولة وتختار موعد جديد.
 

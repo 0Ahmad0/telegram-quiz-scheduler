@@ -346,6 +346,53 @@ class DispatcherTests(unittest.IsolatedAsyncioTestCase):
         await h.feed(message=reg2)
         self.assertNotIn('-1006', h.store.data['groups'])
 
+    async def test_topic_names_replace_numbers(self):
+        h = Harness()
+        await h.member(FORUM, OWNER, forum=True)
+        topics = h.store.data['groups'][str(FORUM)]['topics']
+        topics.update({'102': '#102', '1577': '#1577', '1572': '#1572'})
+        chat = Chat(id=FORUM, type='supergroup', title='F', is_forum=True)
+
+        def in_topic(tid, name, **kw):
+            root = Message(message_id=tid, date=now_utc(), chat=chat, message_thread_id=tid,
+                           forum_topic_created=ForumTopicCreated(name=name, icon_color=0))
+            return Message(message_id=h.nid(), date=now_utc(), chat=chat, message_thread_id=tid,
+                           is_topic_message=True, reply_to_message=root, **kw)
+
+        # /here with no name reads the topic's own name, even over an old '#102'.
+        await h.feed(message=in_topic(102, 'واجبات C++', from_user=user(OWNER), text='/here@quiz_bot',
+                                      entities=[{'type': 'bot_command', 'offset': 0, 'length': 14}]))
+        self.assertEqual(topics['102'], 'واجبات C++')
+        self.assertIn('واجبات C++', h.last_text())
+        # Anyone's ordinary message in a listed topic fills in a missing name, silently.
+        calls = len(h.session.calls)
+        await h.feed(message=in_topic(1577, 'Java', from_user=user(STRANGER), text='hi'))
+        self.assertEqual(topics['1577'], 'Java')
+        self.assertEqual(len(h.session.calls), calls)
+        # ...but never renames a topic that already has a name, and never lists a new topic by itself.
+        await h.feed(message=in_topic(102, 'Other', from_user=user(STRANGER), text='hi'))
+        await h.feed(message=in_topic(999, 'Unlisted', from_user=user(STRANGER), text='hi'))
+        self.assertEqual(topics['102'], 'واجبات C++')
+        self.assertNotIn('999', topics)
+        # /here with a name sets it by hand.
+        await h.feed(message=in_topic(1572, 'Python', from_user=user(OWNER), text='/here@quiz_bot أسئلة بايثون',
+                                      entities=[{'type': 'bot_command', 'offset': 0, 'length': 14}]))
+        self.assertEqual(topics['1572'], 'أسئلة بايثون')
+        # The picker shows names; a still-unknown topic shows its number once, not '# #'.
+        topics['1566'] = '#1566'
+        await h.manual_quiz()
+        await h.press(h.find('pub:')[0])
+        await h.press(f'g:{h.find("g:")[0].split(":")[1]}:{FORUM}')
+        for call in reversed(h.session.calls):
+            if getattr(call, 'reply_markup', None) is not None:
+                labels = [b.text for row in call.reply_markup.inline_keyboard for b in row]
+                break
+        self.assertIn('# واجبات C++', labels)
+        self.assertIn('# Java', labels)
+        self.assertIn('# أسئلة بايثون', labels)
+        self.assertIn('# 1566', labels)
+        self.assertFalse([t for t in labels if '# #' in t])
+
     async def test_publish_now_visible_then_anonymous_toggle(self):
         h = Harness()
         await h.member(FORUM, OWNER, forum=True)
