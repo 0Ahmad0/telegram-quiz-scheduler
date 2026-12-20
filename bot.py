@@ -152,7 +152,8 @@ TEXT = {
     'no_groups': ('البوت مو موجود بأي غروب لسا. ضيفه لغروب من حسابك (عضو عادي بيكفي، بس لازم الغروب يسمح بالتصويتات) وبيطلع هون تلقائياً. إذا كان مضاف من قبل، ابعت بالغروب /register@{bot}', 'The bot is not in any group yet. Add it to a group from your account (a regular member is enough, but the group must allow polls) and it shows up here. If it was added earlier, send /register@{bot} in that group.'),
     'pick_topic': ('غروب «{title}» فيه مواضيع. اختار الموضوع:', '«{title}» has topics. Choose one:'),
     'general_topic': ('💬 العام (General)', '💬 General'),
-    'topic_hint': ('ما لقيت الموضوع؟ ادخل عليه بالغروب وابعت /here@{bot} وبيطلع هون.', 'Topic missing? Open it in the group and send /here@{bot}.'),
+    'topic_hint': ('ما لقيت الموضوع أو طالع برقم؟ ادخل عليه بالغروب وابعت /here@{bot} وبيطلع هون باسمه. لتسمّيه بإيدك: /here@{bot} الاسم',
+                   'Topic missing or shown as a number? Open it in the group and send /here@{bot}; it shows up by name. To name it yourself: /here@{bot} name'),
     'visible_warn': ('👁 التصويت ظاهر: أعضاء الغروب رح يشوفوا مين صوّت وشو اختار. إذا بدك ما حدا يعرف، كبّس «خليه مجهول» قبل التأكيد.', '👁 Visible poll: group members will see who voted and what they chose. Tap Make anonymous before confirming if you prefer.'),
     'anon_note': ('🕶 التصويت مجهول: ما حدا بيشوف مين صوّت.', '🕶 Anonymous poll: nobody sees who voted.'),
     'make_anon': ('🕶 خليه مجهول', '🕶 Make anonymous'),
@@ -256,6 +257,22 @@ def seed_groups(env, store):
 def post_key(chat_id, thread_id=None):
     """Dedupe identity: a poll in one topic never collides with the same chat's other topics."""
     return f'{chat_id}:{thread_id or 0}'
+
+
+def topic_name(message):
+    """Telegram has no "list topics" call. Inside a topic, a message that is not an explicit reply
+    carries the topic's creation message as reply_to_message, which holds the topic's name."""
+    created = getattr(getattr(message, 'reply_to_message', None), 'forum_topic_created', None)
+    return plain(getattr(created, 'name', None), 48)
+
+
+def is_placeholder(name, thread_id):
+    """Topics listed before their name was known are stored as '#<id>'."""
+    return not name or name == f'#{thread_id}'
+
+
+def topic_label(name, thread_id):
+    return f'# {thread_id}' if is_placeholder(name, thread_id) else f'# {name}'
 
 
 def plain(value, limit=64):
@@ -500,7 +517,9 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
                 await tell(bot, user, say(user, 'topic_outside'))
             return
         entry = register(message.chat)
-        name = plain(command.args, 48) or entry['topics'].get(str(thread)) or f'#{thread}'
+        known = entry['topics'].get(str(thread))
+        name = (plain(command.args, 48) or topic_name(message)
+                or (None if is_placeholder(known, thread) else known) or f'#{thread}')
         entry['topics'][str(thread)] = name
         entry['forum'] = True
         store.save()
@@ -519,6 +538,21 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
             entry['topics'][str(thread)] = name or f'#{thread}'
         entry['forum'] = True
         store.save()
+
+    @groups_router.message.outer_middleware()
+    async def learn_topic_names(handler, message, data):
+        """Any message seen in a listed topic whose name is still a number fills the name in.
+        Passive: it never answers, and the message still reaches its handler."""
+        with suppress(Exception):
+            thread = message.message_thread_id if message.is_topic_message else None
+            entry = groups.get(str(message.chat.id))
+            if thread and entry and str(thread) in entry.get('topics', {}) \
+                    and is_placeholder(entry['topics'][str(thread)], thread):
+                name = topic_name(message)
+                if name:
+                    entry['topics'][str(thread)] = name
+                    store.save()
+        return await handler(message, data)
 
     @groups_router.message(F.migrate_to_chat_id)
     async def migrated(message):
@@ -1133,7 +1167,7 @@ def build_dispatcher(owner_ids, store, ai=None, zone=None, lock=None, clock=time
                 entry['stage'] = 'topic'
                 flow = entry['flow']
                 rows = [[(say(user, 'general_topic'), f't:{flow}:0')]]
-                rows += [[('# ' + name, f't:{flow}:{tid}')] for tid, name in list(group.get('topics', {}).items())[:30]]
+                rows += [[(topic_label(name, tid), f't:{flow}:{tid}')] for tid, name in list(group.get('topics', {}).items())[:30]]
                 rows.append([(say(user, 'back'), 'batch' if entry['purpose'] == 'plan' else 'draft')])
                 await message.answer(say(user, 'pick_topic', title=group.get('title') or chat_id) + '\n\n'
                                      + say(user, 'topic_hint', bot=bot_username), reply_markup=keyboard(*rows))
